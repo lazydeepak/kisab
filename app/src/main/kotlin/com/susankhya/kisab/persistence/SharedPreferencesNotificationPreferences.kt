@@ -19,6 +19,7 @@ class SharedPreferencesNotificationPreferences(context: Context) : NotificationP
     private fun defaultEnabled(category: NotificationCategory): Boolean = when (category) {
         NotificationCategory.APP_UPDATES -> true
         NotificationCategory.BACKUP_REMINDERS -> true
+        NotificationCategory.PAYMENT_REMINDERS -> true
     }
 
     companion object {

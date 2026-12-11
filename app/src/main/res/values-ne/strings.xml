@@ -25,6 +25,10 @@
     <string name="quick_sale_product">उत्पादन</string>
     <string name="quick_sale_quantity">मात्रा</string>
     <string name="quick_sale_rate">प्रति एकाइ दर</string>
+    <string name="due_date_not_set">भुक्तानी मिति तय गर्नुहोस् (ऐच्छिक)</string>
+    <string name="due_date_set_format">भुक्तानी मिति: %1$s</string>
+    <string name="interest_rate_hint">ब्याज दर %/वर्ष (ऐच्छिक)</string>
+    <string name="error_interest_rate_invalid">ब्याज दर ० देखि १०० बीच लेख्नुहोस्</string>
     <string name="quick_sale_last_rate_format">पछिल्लो दर: %1$s, %2$s मा</string>
     <string name="quick_sale_total_format">जम्मा: %1$s</string>
     <string name="quick_sale_paid">पूरै पैसा आयो</string>
@@ -355,6 +359,8 @@
     <string name="khata_headline_to_receive_format">अहिले लिन बाँकी: %1$s</string>
     <string name="khata_headline_to_pay_format">अहिले तिर्न बाँकी: %1$s</string>
     <string name="khata_headline_settled_format">हिसाब चुक्ता (%1$s)</string>
+    <string name="khata_interest_to_receive_format">अनुमानित ब्याज (लिन बाँकी): %1$s</string>
+    <string name="khata_interest_to_pay_format">अनुमानित ब्याज (तिर्न बाँकी): %1$s</string>
     <string name="share_khata_action">खाता पठाउनुहोस्</string>
     <string name="khata_share_title_format">%1$s — खाता विवरण</string>
     <string name="share_failed">खाता पठाउन सकिएन</string>
@@ -780,6 +786,9 @@
     <string name="settings_notifications_explanation">किसाबले एप अद्यावधिक र ब्याकअप सम्झनाका बारेमा सूचित गर्न सक्छ। सूचना अफ भए पनि फार्म काम चल्छ।</string>
     <string name="settings_notifications_category_updates">एप अद्यावधिक</string>
     <string name="settings_notifications_category_reminders">ब्याकअप सम्झना</string>
+    <string name="settings_notifications_category_payments">भुक्तानी सम्झनाहरू</string>
+    <string name="due_reminder_title_format">भुक्तानी बाँकी: %1$s</string>
+    <string name="due_reminder_body_format">%1$s — मिति: %2$s</string>
     <string name="notification_channel_updates_name">एप अद्यावधिक</string>
     <string name="notification_channel_updates_description">महत्वपूर्ण किसाब संस्करण र अद्यावधिक सूचनाहरू।</string>
     <string name="notification_channel_reminders_name">सम्झनाहरू</string>

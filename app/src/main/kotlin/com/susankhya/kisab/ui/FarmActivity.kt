@@ -133,6 +133,7 @@ import com.susankhya.kisab.account.UnavailableAccountApi
 import com.susankhya.kisab.notifications.NotificationCategory
 import com.susankhya.kisab.notifications.NotificationChannels
 import com.susankhya.kisab.notifications.NotificationCoordinator
+import com.susankhya.kisab.notifications.DueReminderScheduler
 import com.susankhya.kisab.notifications.NotificationDeepLink
 import com.susankhya.kisab.notifications.NotificationPermission
 import com.susankhya.kisab.notifications.NotificationPermissionPresentation
@@ -313,6 +314,7 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var partyKhataToReceiveText: TextView
     private lateinit var partyKhataToPayText: TextView
     private lateinit var partyKhataNetText: TextView
+    private lateinit var partyKhataInterestText: TextView
     private lateinit var khataNewSaleButton: Button
     private lateinit var khataNewPurchaseButton: Button
     private lateinit var khataEditPartyButton: Button
@@ -366,6 +368,8 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var tradeDescriptionInput: EditText
     private lateinit var tradeDateTimeText: TextView
     private lateinit var changeTradeDateTimeButton: Button
+    private lateinit var tradeDueDateButton: Button
+    private lateinit var tradeInterestInput: EditText
     private lateinit var tradeValidationMessageText: TextView
     private lateinit var saveTradeButton: Button
     private lateinit var cancelTradeButton: Button
@@ -421,6 +425,8 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var notificationUpdatesOffRadio: RadioButton
     private lateinit var notificationRemindersOnRadio: RadioButton
     private lateinit var notificationRemindersOffRadio: RadioButton
+    private lateinit var notificationPaymentsOnRadio: RadioButton
+    private lateinit var notificationPaymentsOffRadio: RadioButton
     private lateinit var notificationPreferences: NotificationPreferences
     private var notificationSelectionSuppressed = false
     private lateinit var requestNotificationPermissionLauncher: ActivityResultLauncher<String>
@@ -1054,6 +1060,7 @@ class FarmActivity : AppCompatActivity() {
         partyKhataToReceiveText = findViewById(R.id.partyKhataToReceiveText)
         partyKhataToPayText = findViewById(R.id.partyKhataToPayText)
         partyKhataNetText = findViewById(R.id.partyKhataNetText)
+        partyKhataInterestText = findViewById(R.id.partyKhataInterestText)
         khataNewSaleButton = findViewById(R.id.khataNewSaleButton)
         khataNewPurchaseButton = findViewById(R.id.khataNewPurchaseButton)
         khataEditPartyButton = findViewById(R.id.khataEditPartyButton)
@@ -1101,6 +1108,8 @@ class FarmActivity : AppCompatActivity() {
         notificationUpdatesOffRadio = findViewById(R.id.notificationUpdatesOffRadio)
         notificationRemindersOnRadio = findViewById(R.id.notificationRemindersOnRadio)
         notificationRemindersOffRadio = findViewById(R.id.notificationRemindersOffRadio)
+        notificationPaymentsOnRadio = findViewById(R.id.notificationPaymentsOnRadio)
+        notificationPaymentsOffRadio = findViewById(R.id.notificationPaymentsOffRadio)
         farmsScreen = findViewById(R.id.farmsScreen)
         farmsListContainer = findViewById(R.id.farmsListContainer)
         farmsEmptyText = findViewById(R.id.farmsEmptyText)
@@ -1292,6 +1301,8 @@ class FarmActivity : AppCompatActivity() {
         tradeDescriptionInput = findViewById(R.id.tradeDescriptionInput)
         tradeDateTimeText = findViewById(R.id.tradeDateTimeText)
         changeTradeDateTimeButton = findViewById(R.id.changeTradeDateTimeButton)
+        tradeDueDateButton = findViewById(R.id.tradeDueDateButton)
+        tradeInterestInput = findViewById(R.id.tradeInterestInput)
         tradeValidationMessageText = findViewById(R.id.tradeValidationMessageText)
         saveTradeButton = findViewById(R.id.saveTradeButton)
         cancelTradeButton = findViewById(R.id.cancelTradeButton)
@@ -1453,6 +1464,16 @@ class FarmActivity : AppCompatActivity() {
                 notificationPreferences.setCategoryEnabled(NotificationCategory.BACKUP_REMINDERS, false)
             }
         }
+        notificationPaymentsOnRadio.setOnCheckedChangeListener { _, isChecked ->
+            if (!notificationSelectionSuppressed && isChecked) {
+                notificationPreferences.setCategoryEnabled(NotificationCategory.PAYMENT_REMINDERS, true)
+            }
+        }
+        notificationPaymentsOffRadio.setOnCheckedChangeListener { _, isChecked ->
+            if (!notificationSelectionSuppressed && isChecked) {
+                notificationPreferences.setCategoryEnabled(NotificationCategory.PAYMENT_REMINDERS, false)
+            }
+        }
         addFarmButton.setOnClickListener { openAddFarmScreen() }
         farmDetailsRenameButton.setOnClickListener { showRenameFarmDialog() }
         farmDetailsChangeCurrencyButton.setOnClickListener { showManagedFarmCurrencyChooser() }
@@ -1574,6 +1595,23 @@ class FarmActivity : AppCompatActivity() {
             override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
         }
         changeTradeDateTimeButton.setOnClickListener { showTradeDateTimePickers() }
+        tradeDueDateButton.setOnClickListener {
+            val state = tradeEditorState ?: return@setOnClickListener
+            showRecordDateTimePicker(state.dueAt ?: OffsetDateTime.now(deviceZone)) { picked ->
+                tradeEditorState = state.copy(dueAt = picked)
+                updateTradeDueDisplay()
+            }
+        }
+        tradeDueDateButton.setOnLongClickListener {
+            val state = tradeEditorState ?: return@setOnLongClickListener false
+            if (state.dueAt == null) {
+                false
+            } else {
+                tradeEditorState = state.copy(dueAt = null)
+                updateTradeDueDisplay()
+                true
+            }
+        }
         tradeStatusPaidRadio.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) onTradePaymentStatusChanged(PaymentStatus.PAID)
         }
@@ -2448,7 +2486,9 @@ class FarmActivity : AppCompatActivity() {
                     paidText = "",
                     description = trade.description,
                     occurredAt = trade.occurredAt,
-                    activity = trade.activity
+                    activity = trade.activity,
+                    dueAt = trade.dueAt,
+                    interestRateText = formatInterestPercent(trade.interestAnnualRateBps)
                 )
                 applyTradeEditorState(state, baseline = state)
             }
@@ -2475,8 +2515,10 @@ class FarmActivity : AppCompatActivity() {
         state.paidStatus.let { updateTradePaymentVisibility(it) }
         tradePaidInput.setText(state.paidText)
         tradeDescriptionInput.setText(state.description)
+        tradeInterestInput.setText(state.interestRateText)
         refreshTradeEditorPaymentSection(state)
         updateTradeDateTimeDisplay()
+        updateTradeDueDisplay()
         saveTradeButton.text = string(tradeSaveActionRes(state))
         deleteTradeButton.visibility = if (state.mode == TradeEditorMode.EDIT) View.VISIBLE else View.GONE
         tradeValidationMessageText.visibility = View.GONE
@@ -2608,7 +2650,8 @@ class FarmActivity : AppCompatActivity() {
             paidStatus = if (editMode) state.paidStatus else selectedTradePaymentStatus(),
             paidText = if (editMode) state.paidText else tradePaidInput.text?.toString().orEmpty(),
             description = tradeDescriptionInput.text?.toString().orEmpty(),
-            activity = selectedTradeActivity()
+            activity = selectedTradeActivity(),
+            interestRateText = tradeInterestInput.text?.toString().orEmpty()
         )
     }
 
@@ -2621,6 +2664,7 @@ class FarmActivity : AppCompatActivity() {
         tradeTotalInput.setText("")
         tradePaidInput.setText("")
         tradeDescriptionInput.setText("")
+        tradeInterestInput.setText("")
         if (currentDestination == Destination.KHATA && khataPartyId != null) {
             refreshKhataView()
         }
@@ -2687,6 +2731,8 @@ class FarmActivity : AppCompatActivity() {
                 }
             }
         }
+        val interestBps = parseInterestRateBps(tradeInterestInput.text?.toString().orEmpty())
+            ?: return showTradeEditorError(FarmUiError.INTEREST_RATE_INVALID, tradeInterestInput)
         val partyId = selectedTradePartyId()
         if (paid < total && partyId == null) {
             return showTradeEditorError(FarmUiError.TRADE_PARTY_REQUIRED, tradePartySpinner)
@@ -2709,16 +2755,19 @@ class FarmActivity : AppCompatActivity() {
             totalMinor = total,
             description = state.description,
             occurredAt = occurredAt,
-            activity = state.activity
+            activity = state.activity,
+            dueAt = state.dueAt?.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+            interestAnnualRateBps = interestBps
         )
         try {
-            if (state.mode == TradeEditorMode.CREATE) {
+            val savedTrade = if (state.mode == TradeEditorMode.CREATE) {
                 service.addTradeWithInitialSettlement(farmId, draft, initialSettlementMinor = paid.takeIf { it > 0 })
-                showToast(R.string.toast_trade_created)
+                    .also { showToast(R.string.toast_trade_created) }
             } else {
                 service.updateTrade(farmId, state.tradeId!!, draft)
-                showToast(R.string.toast_trade_updated)
+                    .also { showToast(R.string.toast_trade_updated) }
             }
+            syncDueReminder(farmId, savedTrade.id)
             closeTradeEditor()
             renderHisabKitab()
         } catch (exception: Exception) {
@@ -2742,6 +2791,7 @@ class FarmActivity : AppCompatActivity() {
             .setPositiveButton(string(R.string.delete_trade_action)) { _, _ ->
                 try {
                     service.deleteTrade(farmId, tradeId)
+                    syncDueReminder(farmId, tradeId)
                     closeTradeEditor()
                     renderHisabKitab()
                     showToast(R.string.toast_trade_deleted)
@@ -3107,6 +3157,7 @@ class FarmActivity : AppCompatActivity() {
                 service.updateSettlement(farmId, state.settlementId!!, SettlementDraft(tradeId = tradeId, amountMinor = amount, occurredAt = occurredAt, note = note))
                 showToast(R.string.toast_settlement_updated)
             }
+            syncDueReminder(farmId, tradeId)
             cancelSettlementForm()
             renderSettlementEditor()
         } catch (exception: Exception) {
@@ -3125,7 +3176,9 @@ class FarmActivity : AppCompatActivity() {
             .setMessage(string(R.string.dialog_delete_payment_message))
             .setPositiveButton(string(R.string.delete_payment_action)) { _, _ ->
                 try {
+                    val deletedTradeId = service.settlement(farmId, settlementId)?.tradeId
                     service.deleteSettlement(farmId, settlementId)
+                    if (deletedTradeId != null) syncDueReminder(farmId, deletedTradeId)
                     showToast(R.string.toast_settlement_deleted)
                     cancelSettlementForm()
                     renderSettlementEditor()
@@ -3500,6 +3553,9 @@ class FarmActivity : AppCompatActivity() {
             R.string.net_position_format,
             partyBalanceSemantics(currency, ledger.summary.netMinor)
         )
+        val interestLines = khataInterestLines(farmId, party.id, currency)
+        partyKhataInterestText.text = interestLines.joinToString("\n")
+        partyKhataInterestText.visibility = if (interestLines.isEmpty()) View.GONE else View.VISIBLE
 
         khataNewSaleButton.visibility =
             if (party.role.compatibleWith(TradeType.SALE)) View.VISIBLE else View.GONE
@@ -3571,6 +3627,63 @@ class FarmActivity : AppCompatActivity() {
             }
             khataEntriesContainer.addView(row)
         }
+    }
+
+    private fun parseInterestRateBps(text: String): Int? {
+        val trimmed = text.trim().replace(",", ".")
+        if (trimmed.isEmpty()) return 0
+        val percent = runCatching { java.math.BigDecimal(trimmed) }.getOrNull() ?: return null
+        val bps = (percent * java.math.BigDecimal(100)).setScale(0, java.math.RoundingMode.HALF_UP).toInt()
+        return bps.takeIf { it in 0..TradeDraft.MAX_INTEREST_BPS }
+    }
+
+    private fun formatInterestPercent(bps: Int): String =
+        if (bps <= 0) "" else java.math.BigDecimal(bps).movePointLeft(2).stripTrailingZeros().toPlainString()
+
+    private fun updateTradeDueDisplay() {
+        val dueAt = tradeEditorState?.dueAt
+        tradeDueDateButton.text = if (dueAt != null) {
+            string(
+                R.string.due_date_set_format,
+                timePresentation.displayDate(presentationLocale, deviceZone, dueAt) +
+                    timePresentation.bsDateSuffix(presentationLocale, deviceZone, dueAt),
+            )
+        } else {
+            string(R.string.due_date_not_set)
+        }
+    }
+
+    private fun syncDueReminder(farmId: String, tradeId: String) {
+        val trade = service.trade(farmId, tradeId)
+        val dueAt = trade?.dueAt
+        if (trade == null || dueAt == null) {
+            DueReminderScheduler.cancel(this, tradeId)
+            return
+        }
+        val outstanding = service.tradePaymentSummary(farmId, trade).outstandingMinor
+        if (outstanding > 0) {
+            DueReminderScheduler.schedule(this, farmId, tradeId, dueAt, deviceZone)
+        } else {
+            DueReminderScheduler.cancel(this, tradeId)
+        }
+    }
+
+    private fun khataInterestLines(farmId: String, partyId: String, currency: String): List<String> {
+        val projection = service.partyInterestProjection(farmId, partyId, OffsetDateTime.now(deviceZone))
+        val lines = mutableListOf<String>()
+        if (projection.toReceiveInterestMinor > 0) {
+            lines += string(
+                R.string.khata_interest_to_receive_format,
+                formatMoney(currency, projection.toReceiveInterestMinor),
+            )
+        }
+        if (projection.toPayInterestMinor > 0) {
+            lines += string(
+                R.string.khata_interest_to_pay_format,
+                formatMoney(currency, projection.toPayInterestMinor),
+            )
+        }
+        return lines
     }
 
     private fun sharePartyKhata() {
@@ -3648,6 +3761,7 @@ class FarmActivity : AppCompatActivity() {
             subtitle = subtitle,
             balanceLine = balanceLine,
             entries = entryLines,
+            interestLines = khataInterestLines(farmId, party.id, currency),
         )
         val sendIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
@@ -4067,6 +4181,42 @@ class FarmActivity : AppCompatActivity() {
             setTextColor(getColor(R.color.textSecondary))
             setPadding(0, dp(2), 0, dp(2))
         }
+        var saleDueAt: OffsetDateTime? = null
+        fun refreshDueButton(button: Button) {
+            val due = saleDueAt
+            button.text = if (due != null) {
+                string(
+                    R.string.due_date_set_format,
+                    timePresentation.displayDate(presentationLocale, deviceZone, due) +
+                        timePresentation.bsDateSuffix(presentationLocale, deviceZone, due),
+                )
+            } else {
+                string(R.string.due_date_not_set)
+            }
+        }
+        val dueButton = Button(this).apply {
+            minHeight = dp(44)
+            setOnClickListener {
+                showRecordDateTimePicker(saleDueAt ?: OffsetDateTime.now(deviceZone)) { picked ->
+                    saleDueAt = picked
+                    refreshDueButton(this)
+                }
+            }
+            setOnLongClickListener {
+                if (saleDueAt == null) {
+                    false
+                } else {
+                    saleDueAt = null
+                    refreshDueButton(this)
+                    true
+                }
+            }
+        }
+        refreshDueButton(dueButton)
+        val interestInput = EditText(this).apply {
+            hint = string(R.string.interest_rate_hint)
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+        }
         val unitText = TextView(this).apply {
             textSize = 13f
             setTextColor(getColor(R.color.textSecondary))
@@ -4127,6 +4277,8 @@ class FarmActivity : AppCompatActivity() {
         content.addView(unitText)
         content.addView(rateInput)
         content.addView(lastRateText)
+        content.addView(dueButton)
+        content.addView(interestInput)
         content.addView(summaryTile)
         content.addView(paymentGroup)
         content.addView(partialInput)
@@ -4274,8 +4426,10 @@ class FarmActivity : AppCompatActivity() {
                         ?: return@setOnClickListener showToast(R.string.quick_sale_partial_invalid)
                 }
                 if (paid > total) return@setOnClickListener showToast(R.string.quick_sale_partial_invalid)
+                val interestBps = parseInterestRateBps(interestInput.text?.toString().orEmpty())
+                    ?: return@setOnClickListener showToast(R.string.error_interest_rate_invalid)
                 try {
-                    service.addProductSale(
+                    val savedTrade = service.addProductSale(
                         farmId = farmId,
                         partyId = selectedCustomer()!!.id,
                         productId = product.id,
@@ -4283,8 +4437,11 @@ class FarmActivity : AppCompatActivity() {
                         rateMinor = rate.amountMinor,
                         initialPaymentMinor = paid,
                         occurredAt = saleOccurredAt.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                        activity = saleActivityChoices.getOrNull(saleActivitySpinner.selectedItemPosition)
+                        activity = saleActivityChoices.getOrNull(saleActivitySpinner.selectedItemPosition),
+                        dueAt = saleDueAt?.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                        interestAnnualRateBps = interestBps,
                     )
+                    syncDueReminder(farmId, savedTrade.id)
                     dialog.dismiss()
                     render()
                     showQuickSaleSavedDialog(selectedCustomer()!!.id, product.id, rate.amountMinor)
@@ -4420,13 +4577,46 @@ class FarmActivity : AppCompatActivity() {
         val quantityInput = EditText(this).apply { hint = string(R.string.supply_quantity); inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL }
         val costInput = EditText(this).apply { hint = string(R.string.supply_cost); inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL }
         val paidInput = EditText(this).apply { hint = string(R.string.supplier_payment_now); inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL; visibility = View.GONE }
+        var purchaseDueAt: OffsetDateTime? = null
+        fun refreshPurchaseDueButton(button: Button) {
+            val due = purchaseDueAt
+            button.text = if (due != null) {
+                string(
+                    R.string.due_date_set_format,
+                    timePresentation.displayDate(presentationLocale, deviceZone, due) +
+                        timePresentation.bsDateSuffix(presentationLocale, deviceZone, due),
+                )
+            } else {
+                string(R.string.due_date_not_set)
+            }
+        }
+        val purchaseDueButton = Button(this).apply {
+            minHeight = dp(44)
+            setOnClickListener {
+                showRecordDateTimePicker(purchaseDueAt ?: OffsetDateTime.now(deviceZone)) { picked ->
+                    purchaseDueAt = picked
+                    refreshPurchaseDueButton(this)
+                }
+            }
+            setOnLongClickListener {
+                if (purchaseDueAt == null) {
+                    false
+                } else {
+                    purchaseDueAt = null
+                    refreshPurchaseDueButton(this)
+                    true
+                }
+            }
+        }
+        refreshPurchaseDueButton(purchaseDueButton)
+        val purchaseInterestInput = EditText(this).apply { hint = string(R.string.interest_rate_hint); inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL }
         val stateGroup = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
         val paid = RadioButton(this).apply { text = string(R.string.supplier_payment_state_paid) }
         val credit = RadioButton(this).apply { text = string(R.string.supplier_payment_state_credit) }
         val partial = RadioButton(this).apply { text = string(R.string.supplier_payment_state_partial) }
         stateGroup.addView(paid); stateGroup.addView(credit); stateGroup.addView(partial); paid.isChecked = true
         val summary = TextView(this).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
-        content.addView(supplierSpinner); content.addView(supplySpinner); content.addView(labelText(R.string.transaction_activity_label)); content.addView(purchaseActivitySpinner); content.addView(quantityInput); content.addView(costInput); content.addView(stateGroup); content.addView(paidInput); content.addView(summary)
+        content.addView(supplierSpinner); content.addView(supplySpinner); content.addView(labelText(R.string.transaction_activity_label)); content.addView(purchaseActivitySpinner); content.addView(quantityInput); content.addView(costInput); content.addView(stateGroup); content.addView(paidInput); content.addView(purchaseDueButton); content.addView(purchaseInterestInput); content.addView(summary)
         fun refreshSummary() {
             val cost = (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), costInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return
             val paidNow = if (paid.isChecked) cost else if (credit.isChecked) 0L else (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), paidInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: 0L
@@ -4442,7 +4632,8 @@ class FarmActivity : AppCompatActivity() {
                 val quantity = parseSaleQuantity(quantityInput.text?.toString().orEmpty()) ?: return@setOnClickListener showToast(R.string.supply_quantity_invalid)
                 val cost = (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), costInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return@setOnClickListener showToast(R.string.supply_cost_invalid)
                 val paidNow = if (paid.isChecked) cost else if (credit.isChecked) 0L else (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), paidInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return@setOnClickListener showToast(R.string.supply_cost_invalid)
-                try { service.addSupplierPurchase(farmId, suppliers[supplierSpinner.selectedItemPosition].id, supply.id, quantity, supply.unit, cost, paidNow, OffsetDateTime.now(deviceZone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME), supply.name, purchaseActivityChoices.getOrNull(purchaseActivitySpinner.selectedItemPosition)); dialog.dismiss(); render(); showToast(R.string.supply_saved) } catch (exception: Exception) { Toast.makeText(this, exception.message ?: string(R.string.error_unexpected), Toast.LENGTH_SHORT).show() }
+                val interestBps = parseInterestRateBps(purchaseInterestInput.text?.toString().orEmpty()) ?: return@setOnClickListener showToast(R.string.error_interest_rate_invalid)
+                try { val savedTrade = service.addSupplierPurchase(farmId, suppliers[supplierSpinner.selectedItemPosition].id, supply.id, quantity, supply.unit, cost, paidNow, OffsetDateTime.now(deviceZone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME), supply.name, purchaseActivityChoices.getOrNull(purchaseActivitySpinner.selectedItemPosition), dueAt = purchaseDueAt?.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME), interestAnnualRateBps = interestBps); syncDueReminder(farmId, savedTrade.id); dialog.dismiss(); render(); showToast(R.string.supply_saved) } catch (exception: Exception) { Toast.makeText(this, exception.message ?: string(R.string.error_unexpected), Toast.LENGTH_SHORT).show() }
             }
         }
         dialog.show()
@@ -4474,7 +4665,7 @@ class FarmActivity : AppCompatActivity() {
         fun refresh() { val value = service.partyLedgerSummary(farmId, suppliers[spinner.selectedItemPosition].id).toPayMinor; balance.text = string(R.string.supplier_payment_balance_format, formatMoney(currentFarmCurrency(), value)); full.isEnabled = value > 0; full.setOnClickListener { amount.setText(moneyFormatter.toEditFieldValue(presentationLocale, currentFarmCurrency(), value)); amount.setSelection(amount.text?.length ?: 0) } }
         spinner.onItemSelectedListener = simpleItemSelectedListener { refresh() }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.supplier_payment_title).setView(content).setPositiveButton(R.string.action_ok, null).setNegativeButton(R.string.action_cancel, null).create()
-        dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { val value = (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), amount.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return@setOnClickListener showToast(R.string.received_money_amount_invalid); try { service.recordSupplierPayment(farmId, suppliers[spinner.selectedItemPosition].id, value, OffsetDateTime.now(deviceZone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)); dialog.dismiss(); render(); showToast(R.string.supplier_payment_saved) } catch (exception: Exception) { val message = if (exception.message?.contains("exceeds") == true) string(R.string.supplier_overpayment) else string(R.string.supplier_payment_failed); Toast.makeText(this, message, Toast.LENGTH_SHORT).show() } } }
+        dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { val value = (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), amount.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return@setOnClickListener showToast(R.string.received_money_amount_invalid); try { val recorded = service.recordSupplierPayment(farmId, suppliers[spinner.selectedItemPosition].id, value, OffsetDateTime.now(deviceZone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)); recorded.map { it.tradeId }.distinct().forEach { syncDueReminder(farmId, it) }; dialog.dismiss(); render(); showToast(R.string.supplier_payment_saved) } catch (exception: Exception) { val message = if (exception.message?.contains("exceeds") == true) string(R.string.supplier_overpayment) else string(R.string.supplier_payment_failed); Toast.makeText(this, message, Toast.LENGTH_SHORT).show() } } }
         dialog.show(); refresh()
     }
 
@@ -6207,6 +6398,9 @@ class FarmActivity : AppCompatActivity() {
         val remindersOn = notificationPreferences.isCategoryEnabled(NotificationCategory.BACKUP_REMINDERS)
         notificationRemindersOnRadio.isChecked = remindersOn
         notificationRemindersOffRadio.isChecked = !remindersOn
+        val paymentsOn = notificationPreferences.isCategoryEnabled(NotificationCategory.PAYMENT_REMINDERS)
+        notificationPaymentsOnRadio.isChecked = paymentsOn
+        notificationPaymentsOffRadio.isChecked = !paymentsOn
         notificationSelectionSuppressed = false
     }
 
@@ -6253,6 +6447,11 @@ class FarmActivity : AppCompatActivity() {
                 pendingSettingsScrollToSection = settingsNotificationsSection
                 showDestination(Destination.SETTINGS)
                 scrollSettingsToPendingSection()
+            }
+            NotificationDeepLink.KHATA_PARTY -> {
+                val partyId = intent.getStringExtra(NotificationCoordinator.EXTRA_PARTY_ID)
+                intent.removeExtra(NotificationCoordinator.EXTRA_PARTY_ID)
+                if (partyId != null) openPartyKhataFor(partyId)
             }
         }
     }

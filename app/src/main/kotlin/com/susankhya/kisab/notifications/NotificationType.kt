@@ -7,6 +7,7 @@ package com.susankhya.kisab.notifications
 enum class NotificationType {
     APP_UPDATE,
     BACKUP_REMINDER,
+    DUE_REMINDER,
     GENERAL_OPERATIONAL_NOTICE;
 
     companion object {

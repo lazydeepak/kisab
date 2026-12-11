@@ -58,6 +58,21 @@ class PartyKhataShareTextTest {
     }
 
     @Test
+    fun `interest lines follow the balance line`() {
+        val text = buildPartyKhataShareText(
+            title = "Ram Dai — Khata statement",
+            subtitle = "Customer",
+            balanceLine = "Outstanding to receive: NPR 300.00",
+            entries = emptyList(),
+            interestLines = listOf("Estimated interest to receive: NPR 12.50"),
+        )
+        assertEquals(
+            "Ram Dai — Khata statement\nCustomer\nOutstanding to receive: NPR 300.00\nEstimated interest to receive: NPR 12.50",
+            text,
+        )
+    }
+
+    @Test
     fun `blank subtitle is omitted`() {
         val text = buildPartyKhataShareText(
             title = "Title",

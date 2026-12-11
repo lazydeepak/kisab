@@ -28,7 +28,7 @@ class NotificationCoordinator(
         NotificationChannels.ensureCreated(context)
         val channelId = NotificationChannels.channelIdFor(message.type)
         val notificationId = notificationIdFor(message)
-        val contentIntent = contentPendingIntent(message.type.deepLink())
+        val contentIntent = contentPendingIntent(message.type.deepLink(), message.partyId)
 
         val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_kisab_logo)
@@ -54,10 +54,11 @@ class NotificationCoordinator(
         return key.hashCode()
     }
 
-    private fun contentPendingIntent(deepLink: NotificationDeepLink): PendingIntent {
+    private fun contentPendingIntent(deepLink: NotificationDeepLink, partyId: String?): PendingIntent {
         val intent = Intent(context, FarmActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra(EXTRA_NOTIFICATION_DEEP_LINK, deepLink.name)
+            if (partyId != null) putExtra(EXTRA_PARTY_ID, partyId)
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         return PendingIntent.getActivity(context, deepLink.ordinal, intent, flags)
@@ -65,5 +66,6 @@ class NotificationCoordinator(
 
     companion object {
         const val EXTRA_NOTIFICATION_DEEP_LINK = "kisab_notification_deep_link"
+        const val EXTRA_PARTY_ID = "kisab_notification_party_id"
     }
 }
