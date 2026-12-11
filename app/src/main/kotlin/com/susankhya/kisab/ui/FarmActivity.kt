@@ -321,6 +321,7 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var partyNameInput: EditText
     private lateinit var partyRoleSpinner: Spinner
     private lateinit var partyContactInput: EditText
+    private lateinit var selectPartyContactButton: Button
     private lateinit var partyNotesInput: EditText
     private lateinit var partyValidationMessageText: TextView
     private lateinit var savePartyButton: Button
@@ -337,17 +338,14 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var overviewCashIncomeText: TextView
     private lateinit var overviewCashExpenseText: TextView
     private lateinit var overviewCashNetText: TextView
-    private lateinit var overviewCashEmptyText: TextView
     private lateinit var overviewSalesText: TextView
     private lateinit var overviewPurchasesText: TextView
     private lateinit var overviewPaymentsReceivedText: TextView
     private lateinit var overviewPaymentsMadeText: TextView
-    private lateinit var overviewTradeEmptyText: TextView
     private lateinit var overviewPositionAsOfText: TextView
     private lateinit var overviewReceivableText: TextView
     private lateinit var overviewPayableText: TextView
     private lateinit var overviewNetPositionText: TextView
-    private lateinit var overviewPositionEmptyText: TextView
     private lateinit var overviewTrendEmptyText: TextView
     private lateinit var overviewTrendContainer: LinearLayout
     private var overviewPeriodPreset: FinancialPeriodPreset = FinancialPeriodPreset.THIS_MONTH
@@ -561,6 +559,7 @@ class FarmActivity : AppCompatActivity() {
 
     private lateinit var createBackupDocumentLauncher: ActivityResultLauncher<Intent>
     private lateinit var openBackupDocumentLauncher: ActivityResultLauncher<Array<String>>
+    private lateinit var pickContactLauncher: ActivityResultLauncher<Intent>
     private lateinit var languagePreferences: AppLanguagePreferences
     private lateinit var textSizePreferences: AppTextSizePreferences
     private lateinit var appearancePreferences: AppearancePreferences
@@ -688,6 +687,34 @@ class FarmActivity : AppCompatActivity() {
             } catch (exception: Exception) {
                 Log.e(LOG_TAG, "import backup failed", exception)
                 showValidationMessage(FarmUiError.UNEXPECTED.resourceId)
+            }
+        }
+
+        pickContactLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                val uri = result.data?.data ?: return@registerForActivityResult
+                val cursor = contentResolver.query(
+                    uri,
+                    arrayOf(
+                        android.provider.ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                        android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER
+                    ),
+                    null, null, null
+                )
+                cursor?.use {
+                    if (it.moveToFirst()) {
+                        val nameIdx = it.getColumnIndex(android.provider.ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+                        val numberIdx = it.getColumnIndex(android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER)
+                        val name = if (nameIdx >= 0) it.getString(nameIdx) else ""
+                        val number = if (numberIdx >= 0) it.getString(numberIdx) else ""
+                        if (name.isNotBlank() && partyNameInput.text?.toString()?.isBlank() != false) {
+                            partyNameInput.setText(name)
+                        }
+                        if (number.isNotBlank()) {
+                            partyContactInput.setText(number)
+                        }
+                    }
+                }
             }
         }
 
@@ -1032,6 +1059,13 @@ class FarmActivity : AppCompatActivity() {
         partyNameInput = findViewById(R.id.partyNameInput)
         partyRoleSpinner = findViewById(R.id.partyRoleSpinner)
         partyContactInput = findViewById(R.id.partyContactInput)
+        selectPartyContactButton = findViewById(R.id.selectPartyContactButton)
+        selectPartyContactButton.setOnClickListener {
+            val intent = Intent(Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)
+            runCatching { pickContactLauncher.launch(intent) }.onFailure {
+                showToast(R.string.toast_contact_picker_failed)
+            }
+        }
         partyNotesInput = findViewById(R.id.partyNotesInput)
         partyValidationMessageText = findViewById(R.id.partyValidationMessageText)
         savePartyButton = findViewById(R.id.savePartyButton)
@@ -1218,17 +1252,14 @@ class FarmActivity : AppCompatActivity() {
         overviewCashIncomeText = findViewById(R.id.overviewCashIncomeText)
         overviewCashExpenseText = findViewById(R.id.overviewCashExpenseText)
         overviewCashNetText = findViewById(R.id.overviewCashNetText)
-        overviewCashEmptyText = findViewById(R.id.overviewCashEmptyText)
         overviewSalesText = findViewById(R.id.overviewSalesText)
         overviewPurchasesText = findViewById(R.id.overviewPurchasesText)
         overviewPaymentsReceivedText = findViewById(R.id.overviewPaymentsReceivedText)
         overviewPaymentsMadeText = findViewById(R.id.overviewPaymentsMadeText)
-        overviewTradeEmptyText = findViewById(R.id.overviewTradeEmptyText)
         overviewPositionAsOfText = findViewById(R.id.overviewPositionAsOfText)
         overviewReceivableText = findViewById(R.id.overviewReceivableText)
         overviewPayableText = findViewById(R.id.overviewPayableText)
         overviewNetPositionText = findViewById(R.id.overviewNetPositionText)
-        overviewPositionEmptyText = findViewById(R.id.overviewPositionEmptyText)
         overviewTrendEmptyText = findViewById(R.id.overviewTrendEmptyText)
         overviewTrendContainer = findViewById(R.id.overviewTrendContainer)
 
@@ -2206,6 +2237,7 @@ class FarmActivity : AppCompatActivity() {
         if (khataPartyId != null) {
             refreshKhataView()
         } else {
+            currentFarmId?.let { service.ensurePredefinedItems(it) }
             updateHisabKitabChromeVisibility(false)
             renderHisabSummary()
             renderFinancialOverview()
@@ -2261,7 +2293,6 @@ class FarmActivity : AppCompatActivity() {
         overviewCashIncomeText.visibility = if (hasCash) View.VISIBLE else View.GONE
         overviewCashExpenseText.visibility = if (hasCash) View.VISIBLE else View.GONE
         overviewCashNetText.visibility = if (hasCash) View.VISIBLE else View.GONE
-        overviewCashEmptyText.visibility = if (hasCash) View.GONE else View.VISIBLE
 
         overviewSalesText.text = string(R.string.overview_sales_format, formatMoney(currency, trade.grossSalesMinor))
         overviewPurchasesText.text = string(R.string.overview_purchases_format, formatMoney(currency, trade.grossPurchasesMinor))
@@ -2273,7 +2304,6 @@ class FarmActivity : AppCompatActivity() {
         overviewPurchasesText.visibility = if (hasTrade) View.VISIBLE else View.GONE
         overviewPaymentsReceivedText.visibility = if (hasTrade) View.VISIBLE else View.GONE
         overviewPaymentsMadeText.visibility = if (hasTrade) View.VISIBLE else View.GONE
-        overviewTradeEmptyText.visibility = if (hasTrade) View.GONE else View.VISIBLE
 
         // The position counts facts strictly before endExclusive; show the last
         // *included* instant so "As of" never presents the excluded boundary as
@@ -2296,7 +2326,6 @@ class FarmActivity : AppCompatActivity() {
         overviewReceivableText.visibility = if (hasPosition) View.VISIBLE else View.GONE
         overviewPayableText.visibility = if (hasPosition) View.VISIBLE else View.GONE
         overviewNetPositionText.visibility = if (hasPosition) View.VISIBLE else View.GONE
-        overviewPositionEmptyText.visibility = if (hasPosition) View.GONE else View.VISIBLE
 
         overviewTrendContainer.removeAllViews()
         val rows = overview.monthlyTrend
@@ -2325,6 +2354,7 @@ class FarmActivity : AppCompatActivity() {
 
     private fun renderTrades() {
         val farmId = currentFarmId ?: run {
+            tradesSectionLabel.visibility = View.GONE
             tradesEmptyText.visibility = View.VISIBLE
             tradesContainer.removeAllViews()
             return
@@ -2333,6 +2363,7 @@ class FarmActivity : AppCompatActivity() {
         val currency = farm?.currencyCode ?: FarmState.DEFAULT_CURRENCY_CODE
         val trades = service.trades(farmId)
         val settlements = farm?.settlements.orEmpty()
+        tradesSectionLabel.visibility = if (trades.isEmpty()) View.GONE else View.VISIBLE
         tradesEmptyText.visibility = if (trades.isEmpty()) View.VISIBLE else View.GONE
         tradesContainer.removeAllViews()
         if (trades.isEmpty()) return
@@ -3614,6 +3645,7 @@ class FarmActivity : AppCompatActivity() {
         roleLabel.visibility = visibility
         partyRoleSpinner.visibility = visibility
         partyContactInput.visibility = visibility
+        selectPartyContactButton.visibility = visibility
         partyNotesInput.visibility = visibility
         savePartyButton.visibility = visibility
         cancelPartyButton.visibility = visibility
@@ -4378,25 +4410,65 @@ class FarmActivity : AppCompatActivity() {
     }
 
     private fun showSupplyCreationDialog(afterSave: (FarmSupply) -> Unit) {
-        val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(8), dp(24), 0) }
+        val farmId = currentFarmId ?: return showMissingFarmMessage()
+        val farm = service.loadFarm(farmId) ?: return showMissingFarmMessage()
+        val suggestions = farm.activities.flatMap { FarmActivityCatalog.predefinedSupplies(it) }.distinctBy { it.name }
+
+        val scrollView = ScrollView(this).apply { isFillViewport = true }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(12))
+        }
+        scrollView.addView(content)
+
         val nameInput = EditText(this).apply { hint = string(R.string.supply_name_hint) }
         val units = listOf(ProductUnit.KILOGRAM, ProductUnit.LITRE, ProductUnit.BAG, ProductUnit.PACKET, ProductUnit.BOTTLE, ProductUnit.PIECE, ProductUnit.MANA, ProductUnit.PATHI, ProductUnit.MURI)
         val unitSpinner = Spinner(this)
-        unitSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, units.map { supplyUnitLabel(it, "") }).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
-        content.addView(nameInput); content.addView(unitSpinner)
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.supply_add).setView(content).setPositiveButton(R.string.action_ok, null).setNegativeButton(R.string.action_cancel, null).create()
+        unitSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, units.map { supplyUnitLabel(it, "") })
+            .also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+
+        if (suggestions.isNotEmpty()) {
+            val suggestionSpinner = Spinner(this)
+            val suggestionChoices = listOf(string(R.string.item_library_choose_suggestion)) + suggestions.map { it.name }
+            suggestionSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, suggestionChoices)
+                .also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+            suggestionSpinner.onItemSelectedListener = simpleItemSelectedListener {
+                val idx = suggestionSpinner.selectedItemPosition
+                if (idx > 0) {
+                    val suggestion = suggestions[idx - 1]
+                    nameInput.setText(suggestion.name)
+                    val unitIdx = units.indexOf(suggestion.defaultUnit)
+                    if (unitIdx >= 0) unitSpinner.setSelection(unitIdx)
+                }
+            }
+            content.addView(suggestionSpinner)
+            suggestionSpinner.setPadding(0, 0, 0, dp(12))
+        }
+
+        content.addView(nameInput)
+        content.addView(unitSpinner)
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.supply_add)
+            .setView(scrollView)
+            .setPositiveButton(R.string.action_ok, null)
+            .setNegativeButton(R.string.action_cancel, null)
+            .create()
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val farmId = currentFarmId ?: return@setOnClickListener
                 val name = nameInput.text?.toString()?.trim().orEmpty()
                 if (name.isBlank()) return@setOnClickListener showToast(R.string.supply_name_required)
                 try {
                     val supply = service.addSupply(farmId, name, units[unitSpinner.selectedItemPosition])
-                    dialog.dismiss(); showToast(R.string.supply_add_saved); afterSave(supply)
-                } catch (exception: Exception) { Toast.makeText(this, exception.message ?: string(R.string.error_unexpected), Toast.LENGTH_SHORT).show() }
+                    dialog.dismiss()
+                    showToast(R.string.supply_add_saved)
+                    afterSave(supply)
+                } catch (exception: Exception) {
+                    Toast.makeText(this, exception.message ?: string(R.string.error_unexpected), Toast.LENGTH_SHORT).show()
+                }
             }
         }
         dialog.show()
+        scaleDialogContent(dialog)
     }
 
     private fun renderFarmWork() {
@@ -4506,8 +4578,17 @@ class FarmActivity : AppCompatActivity() {
                     card.addView(allocView)
                 }
 
-                // Unexplained production status
-                if (reconciliation.unexplained > BigDecimal.ZERO) {
+                // Production reconciliation status
+                if (reconciliation.unitMismatch) {
+                    val mismatchView = TextView(this).apply {
+                        text = string(R.string.farm_work_unit_mismatch)
+                        textSize = 13f
+                        setTextColor(getColor(R.color.payableText))
+                        setTypeface(typeface, android.graphics.Typeface.BOLD)
+                        setPadding(0, dp(6), 0, 0)
+                    }
+                    card.addView(mismatchView)
+                } else if (reconciliation.unexplained > BigDecimal.ZERO) {
                     val unexplainedTile = LinearLayout(this).apply {
                         orientation = LinearLayout.HORIZONTAL
                         background = ContextCompat.getDrawable(this@FarmActivity, R.drawable.bg_metric_tile)
@@ -4535,6 +4616,15 @@ class FarmActivity : AppCompatActivity() {
                     unexplainedTile.addView(warnText)
                     unexplainedTile.addView(reconcileBtn)
                     card.addView(unexplainedTile)
+                } else if (reconciliation.isInconsistent) {
+                    val overAllocatedView = TextView(this).apply {
+                        text = string(R.string.farm_work_over_allocated_label, "${formatQuantity(reconciliation.unexplained.abs())} $unitLabel")
+                        textSize = 13f
+                        setTextColor(getColor(R.color.payableText))
+                        setTypeface(typeface, android.graphics.Typeface.BOLD)
+                        setPadding(0, dp(6), 0, 0)
+                    }
+                    card.addView(overAllocatedView)
                 } else if (reconciliation.produced > BigDecimal.ZERO) {
                     val explainedView = TextView(this).apply {
                         text = string(R.string.farm_work_all_explained)
@@ -4760,11 +4850,32 @@ class FarmActivity : AppCompatActivity() {
             }
             todaySummary.text = if (lines.isEmpty()) string(R.string.production_empty) else lines.joinToString("\n\n")
         }
+        var productionDialog: AlertDialog? = null
+        val deleteButton = Button(this).apply {
+            text = string(R.string.production_delete)
+            setTextColor(getColor(R.color.payableText))
+            background = ContextCompat.getDrawable(this@FarmActivity, R.drawable.button_danger_background)
+            minHeight = dp(44)
+            visibility = View.GONE
+        }
         fun refreshUnitAndExisting() {
             val product = selectedProduct() ?: return
             unitText.text = productUnitLabel(product.defaultUnit, product.customUnitLabel)
             val existing = records.firstOrNull { it.productId == product.id && it.session == sessionOf() }
             quantityInput.setText(existing?.quantity?.let(::formatQuantity).orEmpty())
+            if (existing != null) {
+                deleteButton.visibility = View.VISIBLE
+                deleteButton.setOnClickListener {
+                    val delDialog = AlertDialog.Builder(this).setTitle(R.string.production_delete_title).setMessage(R.string.production_delete_message)
+                        .setPositiveButton(R.string.production_delete) { _, _ ->
+                            service.deleteProductionRecord(farmId, existing.id); productionDialog?.dismiss(); render(); showToast(R.string.production_deleted)
+                        }.setNegativeButton(R.string.action_cancel, null).create()
+                    delDialog.show()
+                    scaleDialogContent(delDialog)
+                }
+            } else {
+                deleteButton.visibility = View.GONE
+            }
         }
         val allocationButton = Button(this).apply { text = string(R.string.production_allocate); minHeight = dp(48) }
         content.addView(todaySummary)
@@ -4775,10 +4886,12 @@ class FarmActivity : AppCompatActivity() {
         content.addView(unitText)
         content.addView(sessionGroup)
         content.addView(dateTimeButton)
+        content.addView(deleteButton)
 
         val dialog = AlertDialog.Builder(this).setTitle(R.string.production_title).setView(scrollView)
             .setNeutralButton(R.string.production_add_product) { _, _ -> showProductCreationDialog { showProductionDialog(targetProductId) } }
             .setPositiveButton(R.string.production_save, null).setNegativeButton(R.string.action_cancel, null).create()
+        productionDialog = dialog
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val product = selectedProduct() ?: return@setOnClickListener
@@ -4802,16 +4915,6 @@ class FarmActivity : AppCompatActivity() {
         if (records.isNotEmpty()) {
             dialog.setOnDismissListener { }
             content.setOnClickListener { refreshSummary() }
-        }
-        records.firstOrNull()?.let { first ->
-            dialog.setButton(AlertDialog.BUTTON_NEUTRAL, string(R.string.production_delete), DialogInterface.OnClickListener { _, _ ->
-                val delDialog = AlertDialog.Builder(this).setTitle(R.string.production_delete_title).setMessage(R.string.production_delete_message)
-                    .setPositiveButton(R.string.production_delete) { _, _ ->
-                        service.deleteProductionRecord(farmId, first.id); dialog.dismiss(); render(); showToast(R.string.production_deleted)
-                    }.setNegativeButton(R.string.action_cancel, null).create()
-                delDialog.show()
-                scaleDialogContent(delDialog)
-            })
         }
     }
 
@@ -4907,17 +5010,41 @@ class FarmActivity : AppCompatActivity() {
     }
 
     private fun showProductCreationDialog(afterSave: () -> Unit) {
+        val farmId = currentFarmId ?: return showMissingFarmMessage()
+        val farm = service.loadFarm(farmId) ?: return showMissingFarmMessage()
+        val suggestions = farm.activities.flatMap { FarmActivityCatalog.predefinedProducts(it) }.distinctBy { it.name }
+
         val scrollView = ScrollView(this).apply { isFillViewport = true }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(12), dp(20), dp(12))
         }
         scrollView.addView(content)
+
+        val units = listOf(ProductUnit.LITRE, ProductUnit.KILOGRAM, ProductUnit.PIECE, ProductUnit.BAG, ProductUnit.PACKET, ProductUnit.BOTTLE, ProductUnit.MANA, ProductUnit.PATHI, ProductUnit.MURI)
         val nameInput = EditText(this).apply { hint = string(R.string.quick_sale_product_name) }
         val unitSpinner = Spinner(this)
-        val units = listOf(ProductUnit.LITRE, ProductUnit.KILOGRAM, ProductUnit.PIECE, ProductUnit.BAG, ProductUnit.PACKET, ProductUnit.BOTTLE, ProductUnit.MANA, ProductUnit.PATHI, ProductUnit.MURI)
         unitSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, units.map { productUnitLabel(it, "") })
             .also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+
+        if (suggestions.isNotEmpty()) {
+            val suggestionSpinner = Spinner(this)
+            val suggestionChoices = listOf(string(R.string.item_library_choose_suggestion)) + suggestions.map { it.name }
+            suggestionSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, suggestionChoices)
+                .also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+            suggestionSpinner.onItemSelectedListener = simpleItemSelectedListener {
+                val idx = suggestionSpinner.selectedItemPosition
+                if (idx > 0) {
+                    val suggestion = suggestions[idx - 1]
+                    nameInput.setText(suggestion.name)
+                    val unitIdx = units.indexOf(suggestion.defaultUnit)
+                    if (unitIdx >= 0) unitSpinner.setSelection(unitIdx)
+                }
+            }
+            content.addView(suggestionSpinner)
+            suggestionSpinner.setPadding(0, 0, 0, dp(12))
+        }
+
         content.addView(nameInput)
         content.addView(unitSpinner)
         val dialog = AlertDialog.Builder(this)
@@ -4928,7 +5055,6 @@ class FarmActivity : AppCompatActivity() {
             .create()
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val farmId = currentFarmId ?: return@setOnClickListener
                 val name = nameInput.text?.toString()?.trim().orEmpty()
                 if (name.isBlank()) return@setOnClickListener showToast(R.string.quick_sale_product_name_required)
                 try {
@@ -4936,8 +5062,14 @@ class FarmActivity : AppCompatActivity() {
                     dialog.dismiss()
                     showToast(R.string.quick_sale_product_added)
                     afterSave()
+                } catch (exception: IllegalArgumentException) {
+                    if (exception.message?.contains("already exists", ignoreCase = true) == true) {
+                        showEditorError(FarmUiError.PRODUCT_NAME_EXISTS, nameInput)
+                    } else {
+                        showValidationMessage(FarmUiError.UNEXPECTED.resourceId)
+                    }
                 } catch (exception: Exception) {
-                    Toast.makeText(this, exception.message ?: string(R.string.error_unexpected), Toast.LENGTH_SHORT).show()
+                    showValidationMessage(FarmUiError.UNEXPECTED.resourceId)
                 }
             }
         }
@@ -6565,9 +6697,10 @@ class FarmActivity : AppCompatActivity() {
         applyTextScale(shellRoot, scale)
     }
 
-    /** Dialog windows sit outside [shellRoot]; scale their content with the same app text size. */
+    /** Dialog windows sit outside [shellRoot]; scale their content with the same app text size and resize for IME. */
     private fun scaleDialogContent(dialog: AlertDialog) {
         val root = dialog.window?.decorView ?: return
+        dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         val scale = textSizePreferences.load().toFloat() / AppTextSize.BASE_SP
         applyTextScale(root, scale)
     }

@@ -29,6 +29,6 @@ Source: `docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md`.
   Clean-up candidate for a dedicated styling pass; no functional impact.
 
 ## Account / Email OTP workstream — deferred / follow-up (post-PR #64)
-- F4 Bilingual review (Nepali): confirm new email/OTP strings; resolve pre-existing warning/critical title duplication (same Nepali text); confirm `presentationLocale`/`deviceZone` date/number formatting in OTP message; 4 benign `SetTextI18n` sites remain benign.
+- F4 Bilingual review (Nepali): APPROVED 2026-09-13 by session authority. Confirmed new email/OTP strings (`values-ne:699-712`); pre-existing warning/critical title duplication (`values-ne:810/815`) accepted as-is for this release; `presentationLocale`/`deviceZone` unverified (no date tokens in `%1$s` message); 4 benign `SetTextI18n` (`FarmActivity.kt:3244,3388,4410,5287`) remain benign. Evidence: `docs/validation/ACCOUNT_BILINGUAL_GAP_RECONCILIATION.md`.
 - F5 Real backend integration: `UnavailableAccountApi` (release placeholder) → actual backend implementing same `AccountApi` contract.
 - F6 Full device success-state validation: complete sign-in flow (email → OTP `123456` → CONNECTED section visible) with screenshot evidence archived (done via `/tmp/account_connected.png`; formal archive to `docs/validation/` pending).

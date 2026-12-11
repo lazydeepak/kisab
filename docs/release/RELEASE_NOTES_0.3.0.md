@@ -1,0 +1,28 @@
+# Kisab v0.3.0 — Release Notes
+
+> **Status: consolidation candidate, not yet a published signed release.** This record was added by the 2026-12-12 consolidation of the divergent `Kisab2` tree (`bbb3e07`) into this repository on branch `consolidate/kisab2`, to satisfy the version-matched release-notes requirement in `app/build.gradle.kts` (`verifyReleaseMetadata`). No signed artifact, GitHub Release, or OTA publication evidence exists for 0.3.0 yet; the published pilot baseline remains v0.2.2/code 5 per the [M13 validation record](../validation/M13_PILOT_RELEASE_OTA_VALIDATION.md).
+
+## User-visible changes since v0.2.2
+
+- **Contact picker for parties**: the party editor gains a "Choose from Contacts" action that opens the system contact picker and fills the phone number (and the name, when the name field is blank). No contacts permission is requested; the picker returns one contact at a time.
+- **Predefined item library**: farms created now, and activities newly enabled on an existing farm, are automatically provisioned with that activity's predefined products and supplies. Existing farms receive any missing predefined items when the Khata view is opened. Provisioning is idempotent — items are matched case-insensitively by name and never duplicated or overwritten. The product and supply creation dialogs offer these library items as optional suggestions.
+- **Duplicate product name**: adding a product whose name already exists now shows an inline "A product with this name already exists" validation message instead of a generic unexpected-error toast.
+- **Production reconciliation states**: Farm Work now distinguishes a unit mismatch in the underlying records and an over-allocated (negative unexplained) balance, in addition to the existing unexplained/explained states.
+- **Production delete fix**: the production dialog's Delete action now appears only when a record exists for the selected product and current session, and deletes that record, rather than always targeting the first record.
+- **Khata / overview layout**: the overview no longer shows separate empty-state lines for cash, trade, and position when a period has no activity; the trades section label is hidden while there are no trades; Home labels are shortened ("To receive" / "To pay"); dialogs resize for the keyboard (IME) when scaled for text size.
+
+## Build and delivery changes
+
+- versionCode bumped to `6`, versionName to `0.3.0` (strictly increasing from code 5 / v0.2.2).
+- The consolidation imports the `Kisab2` tree wholesale, including its build configuration as-is: Android Gradle Plugin 8.7.0 with the Kotlin Android plugin declared at the root, `android.suppressUnsupportedCompileSdk=36`, CI workflows using `setup-android` package installation, a `local-dev` fallback when no git HEAD is available, and the foundation session storage source vendored under `com.susankhya.foundation.session` instead of the GitHub Packages `foundation-session-android` dependency.
+- Known follow-ups carried in the tree, unchanged by this consolidation: the `shared/` Kotlin Multiplatform scaffolding is not wired into `settings.gradle.kts` (only `:app` is built), the `REQUEST_INSTALL_PACKAGES` permission is absent (so the private APK updater cannot prompt to install), and `GoogleDriveSyncService` is present but not connected to any UI or settings flow. The v0.4.0 cloud-sync milestone note under `app/docs/milestones/` is a plan only.
+- Site: the EN/NE language-switch link is corrected in `site/build.js`, pilot version text moves to v0.3.0, and release download URLs remain under `lazydeepak/kisab`.
+
+## Data compatibility
+
+- Farm persistence schema: v14 (unchanged). Backup envelope compatibility unchanged.
+- Auto-provisioning only adds missing predefined products/supplies to a farm; it does not modify or remove existing records, parties, trades, settlements, or production.
+
+## Verification
+
+- Normal local gate: `./gradlew :app:verifyLocal` (JVM tests, lintDebug, debug APK assembly, Android-test Kotlin compilation), plus `:app:verifyReleaseMetadata` for this file. This does not include connected instrumentation, human bilingual review, or a signed-release/device campaign; see [current status](../CURRENT.md) for validation depth and open items.
