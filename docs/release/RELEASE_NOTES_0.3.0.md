@@ -23,7 +23,8 @@
 
 ## Data compatibility
 
-- Farm persistence schema: v15 (additive: optional per-trade due date and interest rate; v14 data and v1 backup envelopes decode with null/0 defaults — backups written by older builds cannot read v15 payloads). Backup envelope format unchanged.
+- Farm persistence schema: v16 (additive: optional per-trade due date, interest rate, and receipt-photo filename; v14/v15 data and v1 backup envelopes decode with null/0 defaults — backups written by older builds cannot read v16 payloads). Backup envelope format unchanged; photo image files stay on the device and are not included in backups.
+- **Receipt photos**: sales/purchases can carry one bill/slip photo (camera capture in the editors, view/retake/remove from the trade editor; khata rows mark entries with photos). Voice dictation can fill quick-sale quantity/rate fields where the device offers a speech recognizer.
 - Auto-provisioning only adds missing predefined products/supplies to a farm; it does not modify or remove existing records, parties, trades, settlements, or production.
 
 ## Verification

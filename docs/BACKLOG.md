@@ -52,7 +52,7 @@ Source record and phased plan: [Farmer wishes](validation/FARMER_WISHES_2026-12-
 - **Due-date reminders + interest in khata (W4/W8)** — Phase 4 implemented 2026-12-12: per-trade due dates + interest rates (schema v15), editor fields in quick-sale/supplier-purchase/trade editors, khata interest estimate + share line, WorkManager reminders (09:00 due-date trigger, deep-link to party khata, Payment reminders toggle). Remaining: low-stock projection reminders (usage-rate based; avoid false alarms).
 - **Season summary share (W7)** — Phase 5 implemented 2026-12-12: BS-year dialog on the Hisab screen (overall + per-activity sold/bought/cash/net) with share-sheet text. Remaining idea: production quantities per product in the same story.
 - **Voice entry (W3a)** — Phase 6 implemented 2026-12-12 for quick-sale quantity/rate fields (intent-based recognizer in the app language, Devanagari-digit normalization, graceful no-recognizer toast). Remaining: voice into trade-editor description/amount fields, device-quality verification across target phones.
-- **Photo attach (W3b)** — Phase 6: receipt photo per transaction; schema v15 + backup-inclusion decision required.
+- **Photo attach (W3b)** — Phase 6 implemented 2026-12-12: one receipt photo per trade (schema v16 reference, app-private `photos/` files, capture/view/replace/remove in editors, khata marker). Caveat by design: photos are **not** included in backupfiles — they stay on the device (embedding rejected: 256 KB backup cap). Remaining: none for v1; multi-photo/backup-embedding are future decisions.
 
 ## Lint warning reduction (post-consolidation)
 

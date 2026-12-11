@@ -66,7 +66,14 @@ data class Trade(
      * for the informational interest projection in the party khata; it
      * never changes [totalMinor] or settlement amounts.
      */
-    val interestAnnualRateBps: Int = 0
+    val interestAnnualRateBps: Int = 0,
+    /**
+     * Optional receipt/bill photo reference (schema 16): a plain filename
+     * under the app-private `photos/` directory (e.g. `"<tradeId>.jpg"`),
+     * never a path. Photos stay on this device — backup envelopes do not
+     * include image files.
+     */
+    val photoRef: String? = null
 )
 
 /**

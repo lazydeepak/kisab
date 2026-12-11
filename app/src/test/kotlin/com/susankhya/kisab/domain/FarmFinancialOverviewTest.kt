@@ -609,20 +609,20 @@ class FarmFinancialOverviewTest {
         )
 
         val farm = service.loadFarm(service.currentFarmId()!!)!!
-        assertEquals(15, farm.schemaVersion)
-        assertEquals(15, FarmState.CURRENT_FARM_SCHEMA_VERSION)
+        assertEquals(16, farm.schemaVersion)
+        assertEquals(16, FarmState.CURRENT_FARM_SCHEMA_VERSION)
 
         // Persistence codec: encode → decode → project → re-encode is byte-stable.
         val encodedPersistence = FarmPersistenceCodec.encode(farm)
         val decoded = FarmPersistenceCodec.decode(encodedPersistence)
-        assertEquals(15, decoded.schemaVersion)
+        assertEquals(16, decoded.schemaVersion)
         buildFarmFinancialOverview(decoded, FinancialPeriodPreset.ALL_TIME, now, zone)
         assertEquals(encodedPersistence, FarmPersistenceCodec.encode(decoded))
 
         // Backup envelope: encode → decode → project → re-encode is byte-stable.
         val encodedBackup = FarmBackupCodec.encode(farm, exportedAt = fixedExportedAt)
         val envelope = FarmBackupCodec.decode(encodedBackup)
-        assertEquals(15, envelope.farm.schemaVersion)
+        assertEquals(16, envelope.farm.schemaVersion)
         buildFarmFinancialOverview(envelope.farm, FinancialPeriodPreset.ALL_TIME, now, zone)
         assertEquals(encodedBackup, FarmBackupCodec.encode(envelope.farm, exportedAt = fixedExportedAt))
     }

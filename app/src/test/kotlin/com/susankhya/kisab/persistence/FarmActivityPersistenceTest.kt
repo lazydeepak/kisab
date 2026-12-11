@@ -286,7 +286,7 @@ class FarmActivityPersistenceTest {
         val encoded = FarmPersistenceCodec.encode(service.loadFarm(farm.id)!!)
         val decoded = FarmPersistenceCodec.decode(encoded)
 
-        assertEquals(15, decoded.schemaVersion)
+        assertEquals(16, decoded.schemaVersion)
         val trade = decoded.trades.single()
         assertEquals(FarmActivityType.POULTRY, trade.activity)
         assertEquals(5000L, trade.totalMinor)
@@ -299,7 +299,7 @@ class FarmActivityPersistenceTest {
     }
 
     @Test
-    fun schema13PayloadSixPartTradesDecodeAsGeneralAndReEncodeAsSchema15() {
+    fun schema13PayloadSixPartTradesDecodeAsGeneralAndReEncodeAsSchema16() {
         val trade = listOf(
             "t-1",
             TradeType.SALE.name,
@@ -338,13 +338,14 @@ class FarmActivityPersistenceTest {
         assertNull("legacy trade has no activity, so it is general", farm.trades[0].activity)
 
         val reEncoded = FarmPersistenceCodec.encode(farm)
-        assertTrue("re-encode upgrades to schema 15", reEncoded.startsWith("15${field}"))
+        assertTrue("re-encode upgrades to schema 16", reEncoded.startsWith("16${field}"))
         val reEncodedTrades = reEncoded.split(field)[7]
         val reEncodedTradeParts = reEncodedTrades.split(record).single().split(tsep)
-        assertEquals("re-encode writes trailing activity/due/rate parts", 9, reEncodedTradeParts.size)
+        assertEquals("re-encode writes trailing activity/due/rate/photo parts", 10, reEncodedTradeParts.size)
         assertEquals("legacy trade re-encodes with a blank activity (General)", "", reEncodedTradeParts[6])
         assertEquals("legacy trade re-encodes with no due date", "", reEncodedTradeParts[7])
         assertEquals("legacy trade re-encodes with zero interest rate", "0", reEncodedTradeParts[8])
+        assertEquals("legacy trade re-encodes with no photo", "", reEncodedTradeParts[9])
 
         val decodedAgain = FarmPersistenceCodec.decode(reEncoded)
         assertNull(decodedAgain.trades[0].activity)
@@ -386,7 +387,7 @@ class FarmActivityPersistenceTest {
         val farm = FarmPersistenceCodec.decodeOrNull(payload)
 
         assertNotNull("schema-14 payload should decode", farm)
-        assertEquals(15, farm!!.schemaVersion)
+        assertEquals(16, farm!!.schemaVersion)
         val decodedTrade = farm.trades.single()
         assertEquals(FarmActivityType.CROPS, decodedTrade.activity)
         assertEquals(3000L, decodedTrade.totalMinor)
@@ -450,7 +451,7 @@ class FarmActivityPersistenceTest {
         val encoded = FarmBackupCodec.encode(service.loadFarm(farm.id)!!, exportedAt = OffsetDateTime.parse("2024-07-01T00:00:00Z"))
         val envelope = FarmBackupCodec.decode(encoded)
 
-        assertEquals(15, envelope.farm.schemaVersion)
+        assertEquals(16, envelope.farm.schemaVersion)
         val trade = envelope.farm.trades.single()
         assertEquals(FarmActivityType.POULTRY, trade.activity)
         assertEquals(3000L, trade.totalMinor)
