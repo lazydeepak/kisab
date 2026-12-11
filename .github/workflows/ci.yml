@@ -41,9 +41,6 @@ jobs:
         uses: docker://rhysd/actionlint:1.7.7
 
       - name: Run local-equivalent validation gate
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.KISAB_GITHUB_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: ./gradlew :app:verifyLocal
 
       - name: Upload debug APK and verification evidence

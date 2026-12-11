@@ -1,6 +1,6 @@
 # Kisab
 
-Kisab is an offline-first Android farm ledger for smallholders: record farm work, production, cash income/expenses, sales, purchases, and payments; review Khata and summaries without requiring login. Farm data and business rules belong to Kisab. The app consumes `com.susankhya.foundation:foundation-session-android:0.1.1` from GitHub Packages.
+Kisab is an offline-first Android farm ledger for smallholders: record farm work, production, cash income/expenses, sales, purchases, and payments; review Khata and summaries without requiring login. Farm data and business rules belong to Kisab. Session storage is vendored verbatim from `susankhya-app-foundation`'s `foundation-session-android` 0.1.1 (AES-GCM encryption via AndroidKeyStore, under `com.susankhya.foundation.session`), so builds need no private package access.
 
 ![Kisab ledger-and-sprout logo](docs/brand/kisab-logo.svg)
 
@@ -9,16 +9,8 @@ Kisab is an offline-first Android farm ledger for smallholders: record farm work
 Prerequisites:
 - JDK 17 or newer (CI uses JDK 21)
 - Android SDK with API 36 installed
-- a GitHub token with `read:packages` access for `https://maven.pkg.github.com/lazydeepak/susankhya-app-foundation`
 
 Create a machine-local `local.properties` from `local.properties.example` and point `sdk.dir` at your Android SDK. The file is gitignored and never committed; CI generates its own copy from `ANDROID_SDK_ROOT`.
-
-Set the token locally before building:
-
-```bash
-export GITHUB_ACTOR=lazydeepak
-export GITHUB_TOKEN=<read:packages-token>
-```
 
 Run the complete local CI-equivalent gate:
 
@@ -59,7 +51,7 @@ Use [current status and QA](docs/CURRENT.md) for the implementation baseline, re
 
 - Versioning and release policy: `docs/release/RELEASE_POLICY.md`.
 - Published and verified release record for `v0.1.0`: `docs/release/RELEASE_NOTES_0.1.0.md`.
-- Latest recorded pilot release: [v0.2.2](docs/release/RELEASE_NOTES_0.2.2.md), with [M13 signed-release/OTA evidence](docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md). Current source still declares 0.2.2/code 5 but includes later changes; matching version numbers do not establish artifact identity.
+- Latest recorded pilot release: [v0.2.2](docs/release/RELEASE_NOTES_0.2.2.md), with [M13 signed-release/OTA evidence](docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md). Current source declares 0.3.0/code 6 (consolidated candidate, not yet published); matching version numbers do not establish artifact identity.
 - Earlier v0.2.0/v0.2.1 notes and RC checklists remain historical records.
 
 Building a signed release locally requires four environment variables — `KISAB_KEYSTORE_PATH`, `KISAB_KEYSTORE_PASSWORD`, `KISAB_KEY_ALIAS`, and `KISAB_KEY_PASSWORD` — pointing at your release keystore. These are never committed or logged; `assembleRelease` fails clearly if any is missing. Debug builds do not require them.
