@@ -36,3 +36,7 @@ Source: `docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md`.
 ## v0.3.0 publication — pending (consolidated candidate)
 
 Source is consolidated on `main` at 0.3.0/code 6 with an annotated `v0.3.0` tag, but no signed artifact or GitHub Release exists yet. To publish: run the release signing flow from the annotated tag (protected `release-signing` environment), then update `site/data/releases.json` and `site/content/{en,ne}.json` with the real v0.3.0 entry (current file still lists v0.2.1 with versioncode 4 and the v0.2.1 SHA-256) and the pilot manifest via the established release branches. Do not invent checksums or dates.
+
+## Lint warning reduction (post-consolidation)
+
+`lintDebug` reports 0 errors but ~195 warnings under AGP 9.3 (UnusedResources remainder, ButtonStyle, Autofill, ApplySharedPref, …). Reduce opportunistically in dedicated styling/cleanup passes; do not mass-delete resources without a per-resource reference audit (some are reached dynamically or via tools attributes). Evidence: [consolidated repo audit](validation/CONSOLIDATED_REPO_AUDIT_2026-12-12.md).
