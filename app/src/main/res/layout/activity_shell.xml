@@ -1519,6 +1519,40 @@
                         android:minHeight="48dp"
                         android:text="@string/due_date_not_set" />
 
+                    <Button
+                        android:id="@+id/tradePhotoButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_8dp"
+                        android:minHeight="48dp"
+                        android:text="@string/photo_attach_action" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/tradePhotoViewButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:text="@string/photo_view_action"
+                            android:visibility="gone" />
+
+                        <Button
+                            android:id="@+id/tradePhotoRemoveButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_8dp"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:text="@string/photo_remove_action"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
                     <TextView
                         android:id="@+id/tradeValidationMessageText"
                         android:layout_width="match_parent"

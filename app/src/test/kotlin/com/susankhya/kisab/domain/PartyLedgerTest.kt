@@ -388,8 +388,8 @@ class PartyLedgerTest {
         val after = FarmPersistenceCodec.encode(service.loadFarm(farm.id)!!)
 
         assertEquals(before, after)
-        assertEquals(15, FarmState.CURRENT_FARM_SCHEMA_VERSION)
-        assertEquals(15, FarmPersistenceCodec.decode(after).schemaVersion)
+        assertEquals(16, FarmState.CURRENT_FARM_SCHEMA_VERSION)
+        assertEquals(16, FarmPersistenceCodec.decode(after).schemaVersion)
     }
 
     @Test
@@ -539,6 +539,30 @@ class PartyLedgerTest {
         )
         assertEquals(0, projection.toReceiveInterestMinor)
         assertEquals(0, projection.toPayInterestMinor)
+    }
+
+    @Test
+    fun setTradePhotoPersistsAndRejectsInvalidReference() {
+        val farm = service.createFarm("Demo Farm")
+        val party = service.addParty(farm.id, PartyDraft(name = "Ram", role = PartyRole.CUSTOMER))
+        val trade = service.addTrade(
+            farm.id,
+            TradeDraft(type = TradeType.SALE, partyId = party.id, totalMinor = 10000, occurredAt = T),
+        )
+
+        val updated = service.setTradePhoto(farm.id, trade.id, "${trade.id}.jpg")
+        assertEquals("${trade.id}.jpg", updated.photoRef)
+        assertEquals("${trade.id}.jpg", service.trade(farm.id, trade.id)?.photoRef)
+
+        val cleared = service.setTradePhoto(farm.id, trade.id, null)
+        assertEquals(null, cleared.photoRef)
+
+        try {
+            service.setTradePhoto(farm.id, trade.id, "../evil.jpg")
+            fail("Expected IllegalArgumentException for invalid photo reference")
+        } catch (exception: IllegalArgumentException) {
+            assertEquals("Trade photo reference is invalid", exception.message)
+        }
     }
 
     @Test

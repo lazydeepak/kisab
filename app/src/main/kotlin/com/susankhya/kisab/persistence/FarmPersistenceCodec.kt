@@ -59,6 +59,12 @@ import java.util.UUID
  * records; pre-v15 trades decode with `null` due date and 0 rate. Backup
  * envelopes are unchanged (they wrap this payload).
  *
+ * Schema 16 appends one trailing field to each trade record: the receipt
+ * photo filename ([Trade.photoRef], plain `.jpg` filename or empty).
+ * Decode accepts 6/7/9/10-part records; pre-v16 trades decode with a `null`
+ * photo reference. Photo image files themselves stay on-device and are
+ * never included in backup envelopes.
+ *
  * Migration v5 -> v6 preserves the historical `paidMinor` by recording **one
  * deterministic opening settlement** per v5 trade that had `paidMinor > 0`,
  * dated at the trade's own [Trade.occurredAt] (the exact historical payment
@@ -72,7 +78,7 @@ import java.util.UUID
  * payload, so settlements and older schemas flow through existing backups.
  */
 object FarmPersistenceCodec {
-    const val CURRENT_SCHEMA_VERSION = 15
+    const val CURRENT_SCHEMA_VERSION = 16
 
     private const val FIELD_SEPARATOR = "\u001F"
     private const val RECORD_SEPARATOR = "\u001E"
@@ -125,7 +131,8 @@ object FarmPersistenceCodec {
             trade.occurredAt.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             trade.activity?.name.orEmpty(),
             trade.dueAt?.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME).orEmpty(),
-            trade.interestAnnualRateBps.toString()
+            trade.interestAnnualRateBps.toString(),
+            trade.photoRef.orEmpty()
         ).joinToString(TRANSACTION_FIELD_SEPARATOR) })
         append(FIELD_SEPARATOR)
         append(farm.settlements.joinToString(RECORD_SEPARATOR) { settlement -> listOf(
@@ -209,7 +216,7 @@ object FarmPersistenceCodec {
     fun decodeOrNull(encoded: String): FarmState? {
         return try {
             val legacyParts = encoded.split(Regex.escape(LEGACY_FIELD_SEPARATOR).toRegex())
-            if (legacyParts.size == 4 && !legacyParts[0].startsWith("2") && !legacyParts[0].startsWith("3") && !legacyParts[0].startsWith("4") && !legacyParts[0].startsWith("5") && !legacyParts[0].startsWith("6") && !legacyParts[0].startsWith("7") && !legacyParts[0].startsWith("8") && !legacyParts[0].startsWith("9") && !legacyParts[0].startsWith("10") && !legacyParts[0].startsWith("11") && !legacyParts[0].startsWith("12") && !legacyParts[0].startsWith("13") && !legacyParts[0].startsWith("14") && !legacyParts[0].startsWith("15")) {
+            if (legacyParts.size == 4 && !legacyParts[0].startsWith("2") && !legacyParts[0].startsWith("3") && !legacyParts[0].startsWith("4") && !legacyParts[0].startsWith("5") && !legacyParts[0].startsWith("6") && !legacyParts[0].startsWith("7") && !legacyParts[0].startsWith("8") && !legacyParts[0].startsWith("9") && !legacyParts[0].startsWith("10") && !legacyParts[0].startsWith("11") && !legacyParts[0].startsWith("12") && !legacyParts[0].startsWith("13") && !legacyParts[0].startsWith("14") && !legacyParts[0].startsWith("15") && !legacyParts[0].startsWith("16")) {
                 decodeLegacy(legacyParts)
             } else {
                 val fields = encoded.split(FIELD_SEPARATOR)
@@ -231,7 +238,7 @@ object FarmPersistenceCodec {
                     11 -> decodeSchema11(fields)
                     12 -> decodeSchema12(fields)
                     13 -> decodeSchema13(fields)
-                    14, 15 -> decodeSchema14(fields)
+                    14, 15, 16 -> decodeSchema14(fields)
                     else -> null
                 }
             }
@@ -408,10 +415,10 @@ object FarmPersistenceCodec {
     private fun decodeSchema14Trades(encoded: String): MutableList<Trade> =
         encoded.takeIf { it.isNotBlank() }?.split(RECORD_SEPARATOR)?.filter { it.isNotBlank() }?.map { trade ->
             val parts = trade.split(TRANSACTION_FIELD_SEPARATOR)
-            require(parts.size == 6 || parts.size == 7 || parts.size == 9) { "Invalid trade payload" }
+            require(parts.size == 6 || parts.size == 7 || parts.size == 9 || parts.size == 10) { "Invalid trade payload" }
             val totalMinor = parts[3].toLong()
             require(totalMinor > 0) { "Invalid trade payload" }
-            val interestBps = if (parts.size == 9) {
+            val interestBps = if (parts.size >= 9) {
                 val parsedBps = requireNotNull(parts[8].toIntOrNull()) { "Invalid trade payload" }
                 require(parsedBps in 0..10_000) { "Invalid trade payload" }
                 parsedBps
@@ -429,7 +436,10 @@ object FarmPersistenceCodec {
                 dueAt = parts.getOrNull(7)?.takeIf { it.isNotBlank() }?.let {
                     OffsetDateTime.parse(it, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
                 },
-                interestAnnualRateBps = interestBps
+                interestAnnualRateBps = interestBps,
+                photoRef = parts.getOrNull(9)?.takeIf { it.isNotBlank() }?.also { ref ->
+                    require(Regex("^[A-Za-z0-9._-]+\\.jpg$").matches(ref)) { "Invalid trade payload" }
+                }
             )
             require(parsed.id.isNotBlank()) { "Invalid trade payload" }
             parsed

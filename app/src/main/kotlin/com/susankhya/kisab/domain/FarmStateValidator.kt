@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter
 object FarmStateValidator {
     private val DATE_TIME_FORMATTER = DateTimeFormatter.ISO_OFFSET_DATE_TIME
     private val CURRENCY_CODE_PATTERN = Regex("^[A-Z]{3}$")
+    private val PHOTO_REF_PATTERN = Regex("^[A-Za-z0-9._-]+\\.jpg$")
 
     fun validateTransaction(transaction: FarmTransaction) {
         require(transaction.id.isNotBlank()) { "Transaction id is required" }
@@ -107,6 +108,9 @@ object FarmStateValidator {
         require(trade.totalMinor > 0) { "Trade total must be positive" }
         require(trade.interestAnnualRateBps in 0..TradeDraft.MAX_INTEREST_BPS) {
             "Interest rate must be between 0 and 100 percent"
+        }
+        require(trade.photoRef == null || PHOTO_REF_PATTERN.matches(trade.photoRef)) {
+            "Trade photo reference is invalid"
         }
         require(trade.occurredAt.format(DATE_TIME_FORMATTER).isNotBlank()) { "Trade date/time is required" }
         val paidMinor = farm.settlements.paidMinorFor(trade.id)

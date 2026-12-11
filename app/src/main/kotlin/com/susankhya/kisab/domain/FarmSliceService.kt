@@ -704,6 +704,23 @@ class FarmSliceService(private val store: FarmStore = InMemoryFarmStore()) {
 
     fun trade(farmId: String, tradeId: String): Trade? = getFarm(farmId).trades.firstOrNull { it.id == tradeId }
 
+    /**
+     * Sets or clears ([photoRef] = null) a trade's receipt-photo filename.
+     * The image file itself is app-private storage managed by the UI layer;
+     * this only persists the reference (validated as a plain `.jpg` filename).
+     */
+    fun setTradePhoto(farmId: String, tradeId: String, photoRef: String?): Trade {
+        val farm = getFarm(farmId)
+        val index = farm.trades.indexOfFirst { it.id == tradeId }
+        require(index >= 0) { "Trade not found: $tradeId" }
+        val updatedTrades = farm.trades.toMutableList()
+        updatedTrades[index] = updatedTrades[index].copy(photoRef = photoRef)
+        val updated = farm.copy(trades = updatedTrades)
+        FarmStateValidator.validateFarm(updated)
+        store.saveFarm(updated)
+        return updatedTrades[index]
+    }
+
     fun trades(farmId: String): List<Trade> = getFarm(farmId).tradesNewestFirst()
 
     fun addSettlement(farmId: String, draft: SettlementDraft): Settlement {
@@ -922,7 +939,7 @@ data class FarmState(
 
     companion object {
         const val DEFAULT_CURRENCY_CODE = "NPR"
-        const val CURRENT_FARM_SCHEMA_VERSION = 15
+        const val CURRENT_FARM_SCHEMA_VERSION = 16
     }
 }
 

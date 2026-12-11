@@ -13,6 +13,13 @@
     <string name="export_backup_action">ब्याकअप निर्यात गर्नुहोस्</string>
     <string name="share_backup_action">ब्याकअप पठाउनुहोस्</string>
     <string name="share_backup_failed">ब्याकअप पठाउन सकिएन</string>
+    <string name="photo_attach_action">फोटो थप्नुहोस्</string>
+    <string name="photo_attached_label">फोटो संलग्न छ</string>
+    <string name="photo_replace_action">फोटो बदल्नुहोस्</string>
+    <string name="photo_view_action">फोटो हेर्नुहोस्</string>
+    <string name="photo_remove_action">फोटो हटाउनुहोस्</string>
+    <string name="photo_capture_failed">फोटो खिच्न सकिएन</string>
+    <string name="photo_open_failed">फोटो खोल्न सकिएन</string>
     <string name="import_backup_action">ब्याकअप आयात गर्नुहोस्</string>
 
     <string name="overview_income_format">आम्दानी: %1$s</string>

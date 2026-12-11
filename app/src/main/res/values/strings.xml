@@ -14,6 +14,13 @@
     <string name="export_backup_action">Export backup</string>
     <string name="share_backup_action">Share backup</string>
     <string name="share_backup_failed">Unable to share backup</string>
+    <string name="photo_attach_action">Add photo</string>
+    <string name="photo_attached_label">Photo attached</string>
+    <string name="photo_replace_action">Replace photo</string>
+    <string name="photo_view_action">View photo</string>
+    <string name="photo_remove_action">Remove photo</string>
+    <string name="photo_capture_failed">Unable to take photo</string>
+    <string name="photo_open_failed">Unable to open photo</string>
     <string name="import_backup_action">Import backup</string>
 
     <string name="overview_income_format">Income: %1$s</string>

@@ -18,7 +18,7 @@
 |---|---|---|---|
 | W1 | "Dates in my calendar" — Bikram Sambat dates | Gregorian only; no BS conversion anywhere in `app/src` | **Phase 2 — core implemented** (converter + khata/share display; picker deferred) |
 | W2 | "A khata I can show" — send party statement via WhatsApp/SMS | Khata screen exists; no share intent at all | **Phase 1 — implemented with this record** |
-| W3 | "Speak, don't type" + photo of bill | No speech recognition, no camera/attach anywhere | **Phase 6 (spike first)** |
+| W3 | "Speak, don't type" + photo of bill | No speech recognition, no camera/attach anywhere | **Phase 6 — implemented** (voice in quick-sale; photo attach schema v16) |
 | W4 | "Who owes me, and when do I ask?" — due-date reminders | Notification foundation exists for backup reminders only; no due dates, no scheduling | **Phase 4** |
 | W5 | "Remember my last price" — per product/party rate memory + trend | Quick-sale rate prefill from last sale already existed (`ProductSaleHistory`); no visible hint/trend | **Phase 3 — implemented** (last-rate hint added; prefill pre-existed) |
 | W6 | "Backup I can't lose" — send backup to family phone today | File export/import exists; no send-to-device flow | **Phase 3 — implemented** (backup-file share via Phase 1 chooser pattern) |
@@ -143,6 +143,17 @@ behavior depends on the device's speech service (some devices use a
 network recognizer); dictation is always user-initiated and the farmer
 edits before saving. Devanagari digits in transcripts are normalized to
 ASCII for numeric fields (pure helper + tests).
+
+**Photo attach implemented 2026-12-12 (schema v16):** one receipt photo
+per trade — camera capture (delegated intent + FileProvider, no CAMERA
+permission) in quick-sale, supplier-purchase, and the generic trade
+editor; view/replace/remove for existing trades; khata rows mark entries
+with photos. References are plain `.jpg` filenames under app-private
+`photos/`; image files stay on the device and are **not** included in
+backup envelopes (256 KB backup cap) — this caveat is shown in release
+notes. Trade deletion removes the photo file. Remaining ideas (future
+decisions, not started): multiple photos per trade, embedding thumbnails
+in backups, voice in trade-editor fields.
 
 - **Spike first:** `ne-NP` speech recognition availability/offline
   behavior on target devices (on-device recognizer API 31+ vs

@@ -373,6 +373,9 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var changeTradeDateTimeButton: Button
     private lateinit var tradeDueDateButton: Button
     private lateinit var tradeInterestInput: EditText
+    private lateinit var tradePhotoButton: Button
+    private lateinit var tradePhotoViewButton: Button
+    private lateinit var tradePhotoRemoveButton: Button
     private lateinit var tradeValidationMessageText: TextView
     private lateinit var saveTradeButton: Button
     private lateinit var cancelTradeButton: Button
@@ -575,6 +578,10 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var openBackupDocumentLauncher: ActivityResultLauncher<Array<String>>
     private lateinit var voiceInputLauncher: ActivityResultLauncher<Intent>
     private var voiceTarget: EditText? = null
+    private lateinit var takePhotoLauncher: ActivityResultLauncher<Uri>
+    private var pendingPhotoFile: File? = null
+    private var pendingPhotoCallback: ((File?) -> Unit)? = null
+    private var tradeEditorPendingPhoto: File? = null
     private lateinit var pickContactLauncher: ActivityResultLauncher<Intent>
     private lateinit var languagePreferences: AppLanguagePreferences
     private lateinit var textSizePreferences: AppTextSizePreferences
@@ -656,6 +663,19 @@ class FarmActivity : AppCompatActivity() {
         backupFreshnessStore = SharedPreferencesBackupFreshnessStore(applicationContext)
         backupFreshness = BackupFreshnessChecker(backupFreshnessStore, clock)
         createFarmCurrencyCode = FarmCurrencies.defaultFor(Locale.getDefault())
+
+        takePhotoLauncher = registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+            val file = pendingPhotoFile
+            val callback = pendingPhotoCallback
+            pendingPhotoFile = null
+            pendingPhotoCallback = null
+            if (success && file != null && file.exists() && file.length() > 0) {
+                callback?.invoke(file)
+            } else {
+                file?.delete()
+                callback?.invoke(null)
+            }
+        }
 
         voiceInputLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val target = voiceTarget
@@ -1322,6 +1342,9 @@ class FarmActivity : AppCompatActivity() {
         changeTradeDateTimeButton = findViewById(R.id.changeTradeDateTimeButton)
         tradeDueDateButton = findViewById(R.id.tradeDueDateButton)
         tradeInterestInput = findViewById(R.id.tradeInterestInput)
+        tradePhotoButton = findViewById(R.id.tradePhotoButton)
+        tradePhotoViewButton = findViewById(R.id.tradePhotoViewButton)
+        tradePhotoRemoveButton = findViewById(R.id.tradePhotoRemoveButton)
         tradeValidationMessageText = findViewById(R.id.tradeValidationMessageText)
         saveTradeButton = findViewById(R.id.saveTradeButton)
         cancelTradeButton = findViewById(R.id.cancelTradeButton)
@@ -1633,6 +1656,49 @@ class FarmActivity : AppCompatActivity() {
                 updateTradeDueDisplay()
                 true
             }
+        }
+        tradePhotoButton.setOnClickListener {
+            val state = tradeEditorState ?: return@setOnClickListener
+            val farmId = currentFarmId ?: return@setOnClickListener
+            launchPhotoCapture { captured ->
+                if (captured == null) {
+                    showToast(R.string.photo_capture_failed)
+                } else if (state.mode == TradeEditorMode.EDIT && state.tradeId != null) {
+                    deleteTradePhotoFile(service.trade(farmId, state.tradeId)?.photoRef)
+                    attachCapturedPhoto(captured, farmId, state.tradeId)
+                    updateTradePhotoButtons()
+                } else {
+                    tradeEditorPendingPhoto?.delete()
+                    tradeEditorPendingPhoto = captured
+                    updateTradePhotoButtons()
+                }
+            }
+        }
+        tradePhotoViewButton.setOnClickListener {
+            val state = tradeEditorState ?: return@setOnClickListener
+            val farmId = currentFarmId ?: return@setOnClickListener
+            val tradeId = state.tradeId ?: return@setOnClickListener
+            val ref = service.trade(farmId, tradeId)?.photoRef ?: return@setOnClickListener
+            val file = File(File(filesDir, "photos"), ref)
+            if (!file.exists()) {
+                showToast(R.string.photo_capture_failed)
+                return@setOnClickListener
+            }
+            val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "image/*")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            runCatching { startActivity(intent) }.onFailure { showToast(R.string.photo_open_failed) }
+        }
+        tradePhotoRemoveButton.setOnClickListener {
+            val state = tradeEditorState ?: return@setOnClickListener
+            val farmId = currentFarmId ?: return@setOnClickListener
+            val tradeId = state.tradeId ?: return@setOnClickListener
+            val ref = service.trade(farmId, tradeId)?.photoRef
+            service.setTradePhoto(farmId, tradeId, null)
+            deleteTradePhotoFile(ref)
+            updateTradePhotoButtons()
         }
         tradeStatusPaidRadio.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) onTradePaymentStatusChanged(PaymentStatus.PAID)
@@ -2518,6 +2584,8 @@ class FarmActivity : AppCompatActivity() {
     }
 
     private fun applyTradeEditorState(state: TradeEditorState, baseline: TradeEditorState) {
+        tradeEditorPendingPhoto?.delete()
+        tradeEditorPendingPhoto = null
         tradeEditorState = state
         tradeEditorBaseline = baseline
         tradeParties = buildTradePartyChoices(state.type)
@@ -2541,6 +2609,7 @@ class FarmActivity : AppCompatActivity() {
         refreshTradeEditorPaymentSection(state)
         updateTradeDateTimeDisplay()
         updateTradeDueDisplay()
+        updateTradePhotoButtons()
         saveTradeButton.text = string(tradeSaveActionRes(state))
         deleteTradeButton.visibility = if (state.mode == TradeEditorMode.EDIT) View.VISIBLE else View.GONE
         tradeValidationMessageText.visibility = View.GONE
@@ -2687,6 +2756,8 @@ class FarmActivity : AppCompatActivity() {
         tradePaidInput.setText("")
         tradeDescriptionInput.setText("")
         tradeInterestInput.setText("")
+        tradeEditorPendingPhoto?.delete()
+        tradeEditorPendingPhoto = null
         if (currentDestination == Destination.KHATA && khataPartyId != null) {
             refreshKhataView()
         }
@@ -2790,6 +2861,7 @@ class FarmActivity : AppCompatActivity() {
                     .also { showToast(R.string.toast_trade_updated) }
             }
             syncDueReminder(farmId, savedTrade.id)
+            tradeEditorPendingPhoto?.let { attachCapturedPhoto(it, farmId, savedTrade.id); tradeEditorPendingPhoto = null }
             closeTradeEditor()
             renderHisabKitab()
         } catch (exception: Exception) {
@@ -2814,6 +2886,7 @@ class FarmActivity : AppCompatActivity() {
                 try {
                     service.deleteTrade(farmId, tradeId)
                     syncDueReminder(farmId, tradeId)
+                    deleteTradePhotoFile(trade?.photoRef)
                     closeTradeEditor()
                     renderHisabKitab()
                     showToast(R.string.toast_trade_deleted)
@@ -3585,6 +3658,7 @@ class FarmActivity : AppCompatActivity() {
             if (party.role.compatibleWith(TradeType.PURCHASE)) View.VISIBLE else View.GONE
 
         val entries = ledger.entries
+        val tradesById = service.loadFarm(farmId)?.trades?.associateBy { it.id }.orEmpty()
         khataEmptyText.visibility = if (entries.isEmpty()) View.VISIBLE else View.GONE
         khataEntriesContainer.removeAllViews()
         if (entries.isEmpty()) return
@@ -3619,6 +3693,7 @@ class FarmActivity : AppCompatActivity() {
                     )
                 )
                 if (entry.description.isNotBlank()) append("\n").append(entry.description)
+                if (tradesById[entry.tradeId]?.photoRef != null) append("\n").append(string(R.string.photo_attached_label))
                 if (entry.sourceType == PartyLedgerEntryType.SALE) {
                     service.loadFarm(farmId)?.productSaleDetails
                         ?.firstOrNull { it.tradeId == entry.tradeId }
@@ -3662,6 +3737,25 @@ class FarmActivity : AppCompatActivity() {
     private fun formatInterestPercent(bps: Int): String =
         if (bps <= 0) "" else java.math.BigDecimal(bps).movePointLeft(2).stripTrailingZeros().toPlainString()
 
+    private fun updateTradePhotoButtons() {
+        val state = tradeEditorState
+        val farmId = currentFarmId
+        val existingRef = if (state?.mode == TradeEditorMode.EDIT && farmId != null && state.tradeId != null) {
+            service.trade(farmId, state.tradeId)?.photoRef
+        } else {
+            null
+        }
+        tradePhotoButton.text = string(
+            when {
+                tradeEditorPendingPhoto != null -> R.string.photo_attached_label
+                existingRef != null -> R.string.photo_replace_action
+                else -> R.string.photo_attach_action
+            },
+        )
+        tradePhotoViewButton.visibility = if (existingRef != null) View.VISIBLE else View.GONE
+        tradePhotoRemoveButton.visibility = if (existingRef != null) View.VISIBLE else View.GONE
+    }
+
     private fun updateTradeDueDisplay() {
         val dueAt = tradeEditorState?.dueAt
         tradeDueDateButton.text = if (dueAt != null) {
@@ -3688,6 +3782,41 @@ class FarmActivity : AppCompatActivity() {
         } else {
             DueReminderScheduler.cancel(this, tradeId)
         }
+    }
+
+    /**
+     * Launches the system camera into a pending file in the app-private
+     * photos directory. [onResult] receives the captured file on success or
+     * null on cancel/failure (temp file already deleted in that case).
+     */
+    private fun launchPhotoCapture(onResult: (File?) -> Unit) {
+        val dir = File(filesDir, "photos").apply { mkdirs() }
+        pendingPhotoFile?.delete()
+        val file = File(dir, ".pending-${System.currentTimeMillis()}.jpg")
+        pendingPhotoFile = file
+        pendingPhotoCallback = onResult
+        val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+        runCatching { takePhotoLauncher.launch(uri) }.onFailure {
+            pendingPhotoFile = null
+            pendingPhotoCallback = null
+            file.delete()
+            onResult(null)
+        }
+    }
+
+    private fun attachCapturedPhoto(pending: File, farmId: String, tradeId: String) {
+        val target = File(File(filesDir, "photos").apply { mkdirs() }, "$tradeId.jpg")
+        if (target.exists()) target.delete()
+        val moved = pending.renameTo(target) || runCatching {
+            pending.copyTo(target, overwrite = true)
+            pending.delete()
+            true
+        }.getOrDefault(false)
+        if (moved) service.setTradePhoto(farmId, tradeId, target.name)
+    }
+
+    private fun deleteTradePhotoFile(photoRef: String?) {
+        if (photoRef != null) File(File(filesDir, "photos"), photoRef).delete()
     }
 
     private fun khataInterestLines(farmId: String, partyId: String, currency: String): List<String> {
@@ -4379,6 +4508,22 @@ class FarmActivity : AppCompatActivity() {
             hint = string(R.string.interest_rate_hint)
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
         }
+        var pendingSalePhoto: File? = null
+        val salePhotoButton = Button(this).apply {
+            text = string(R.string.photo_attach_action)
+            minHeight = dp(44)
+            setOnClickListener {
+                launchPhotoCapture { captured ->
+                    if (captured == null) {
+                        showToast(R.string.photo_capture_failed)
+                    } else {
+                        pendingSalePhoto?.delete()
+                        pendingSalePhoto = captured
+                        text = string(R.string.photo_attached_label)
+                    }
+                }
+            }
+        }
         val unitText = TextView(this).apply {
             textSize = 13f
             setTextColor(getColor(R.color.textSecondary))
@@ -4443,6 +4588,7 @@ class FarmActivity : AppCompatActivity() {
         content.addView(lastRateText)
         content.addView(dueButton)
         content.addView(interestInput)
+        content.addView(salePhotoButton)
         content.addView(summaryTile)
         content.addView(paymentGroup)
         content.addView(partialInput)
@@ -4573,6 +4719,10 @@ class FarmActivity : AppCompatActivity() {
             .setNeutralButton(R.string.quick_sale_add_product) { _, _ -> showProductCreationDialog { showQuickSaleDialog() } }
             .setNegativeButton(R.string.action_cancel, null)
             .create()
+        dialog.setOnDismissListener {
+            pendingSalePhoto?.delete()
+            pendingSalePhoto = null
+        }
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val product = selectedProduct() ?: return@setOnClickListener
@@ -4606,6 +4756,7 @@ class FarmActivity : AppCompatActivity() {
                         interestAnnualRateBps = interestBps,
                     )
                     syncDueReminder(farmId, savedTrade.id)
+                    pendingSalePhoto?.let { attachCapturedPhoto(it, farmId, savedTrade.id); pendingSalePhoto = null }
                     dialog.dismiss()
                     render()
                     showQuickSaleSavedDialog(selectedCustomer()!!.id, product.id, rate.amountMinor)
@@ -4774,13 +4925,29 @@ class FarmActivity : AppCompatActivity() {
         }
         refreshPurchaseDueButton(purchaseDueButton)
         val purchaseInterestInput = EditText(this).apply { hint = string(R.string.interest_rate_hint); inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL }
+        var purchasePendingPhoto: File? = null
+        val purchasePhotoButton = Button(this).apply {
+            text = string(R.string.photo_attach_action)
+            minHeight = dp(44)
+            setOnClickListener {
+                launchPhotoCapture { captured ->
+                    if (captured == null) {
+                        showToast(R.string.photo_capture_failed)
+                    } else {
+                        purchasePendingPhoto?.delete()
+                        purchasePendingPhoto = captured
+                        text = string(R.string.photo_attached_label)
+                    }
+                }
+            }
+        }
         val stateGroup = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
         val paid = RadioButton(this).apply { text = string(R.string.supplier_payment_state_paid) }
         val credit = RadioButton(this).apply { text = string(R.string.supplier_payment_state_credit) }
         val partial = RadioButton(this).apply { text = string(R.string.supplier_payment_state_partial) }
         stateGroup.addView(paid); stateGroup.addView(credit); stateGroup.addView(partial); paid.isChecked = true
         val summary = TextView(this).apply { setTypeface(typeface, android.graphics.Typeface.BOLD) }
-        content.addView(supplierSpinner); content.addView(supplySpinner); content.addView(labelText(R.string.transaction_activity_label)); content.addView(purchaseActivitySpinner); content.addView(quantityInput); content.addView(costInput); content.addView(stateGroup); content.addView(paidInput); content.addView(purchaseDueButton); content.addView(purchaseInterestInput); content.addView(summary)
+        content.addView(supplierSpinner); content.addView(supplySpinner); content.addView(labelText(R.string.transaction_activity_label)); content.addView(purchaseActivitySpinner); content.addView(quantityInput); content.addView(costInput); content.addView(stateGroup); content.addView(paidInput); content.addView(purchaseDueButton); content.addView(purchaseInterestInput); content.addView(purchasePhotoButton); content.addView(summary)
         fun refreshSummary() {
             val cost = (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), costInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return
             val paidNow = if (paid.isChecked) cost else if (credit.isChecked) 0L else (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), paidInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: 0L
@@ -4790,6 +4957,7 @@ class FarmActivity : AppCompatActivity() {
         paidInput.addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = Unit; override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = refreshSummary(); override fun afterTextChanged(e: Editable?) = Unit })
         partial.setOnCheckedChangeListener { _, checked -> paidInput.visibility = if (checked) View.VISIBLE else View.GONE; refreshSummary() }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.supply_purchase_title).setView(content).setNeutralButton(R.string.supplier_add) { _, _ -> showSupplierCreationDialog { showSupplierPurchaseDialog(targetSupplyId) } }.setPositiveButton(R.string.action_ok, null).setNegativeButton(R.string.action_cancel, null).create()
+        dialog.setOnDismissListener { purchasePendingPhoto?.delete(); purchasePendingPhoto = null }
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val supply = supplies[supplySpinner.selectedItemPosition]
@@ -4797,7 +4965,7 @@ class FarmActivity : AppCompatActivity() {
                 val cost = (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), costInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return@setOnClickListener showToast(R.string.supply_cost_invalid)
                 val paidNow = if (paid.isChecked) cost else if (credit.isChecked) 0L else (moneyInputParser.parse(presentationLocale, currentFarmCurrency(), paidInput.text?.toString().orEmpty()) as? MoneyInputResult.Valid)?.amountMinor ?: return@setOnClickListener showToast(R.string.supply_cost_invalid)
                 val interestBps = parseInterestRateBps(purchaseInterestInput.text?.toString().orEmpty()) ?: return@setOnClickListener showToast(R.string.error_interest_rate_invalid)
-                try { val savedTrade = service.addSupplierPurchase(farmId, suppliers[supplierSpinner.selectedItemPosition].id, supply.id, quantity, supply.unit, cost, paidNow, OffsetDateTime.now(deviceZone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME), supply.name, purchaseActivityChoices.getOrNull(purchaseActivitySpinner.selectedItemPosition), dueAt = purchaseDueAt?.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME), interestAnnualRateBps = interestBps); syncDueReminder(farmId, savedTrade.id); dialog.dismiss(); render(); showToast(R.string.supply_saved) } catch (exception: Exception) { Toast.makeText(this, exception.message ?: string(R.string.error_unexpected), Toast.LENGTH_SHORT).show() }
+                try { val savedTrade = service.addSupplierPurchase(farmId, suppliers[supplierSpinner.selectedItemPosition].id, supply.id, quantity, supply.unit, cost, paidNow, OffsetDateTime.now(deviceZone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME), supply.name, purchaseActivityChoices.getOrNull(purchaseActivitySpinner.selectedItemPosition), dueAt = purchaseDueAt?.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME), interestAnnualRateBps = interestBps); syncDueReminder(farmId, savedTrade.id); purchasePendingPhoto?.let { attachCapturedPhoto(it, farmId, savedTrade.id); purchasePendingPhoto = null }; dialog.dismiss(); render(); showToast(R.string.supply_saved) } catch (exception: Exception) { Toast.makeText(this, exception.message ?: string(R.string.error_unexpected), Toast.LENGTH_SHORT).show() }
             }
         }
         dialog.show()
