@@ -20,7 +20,7 @@
 
 ## Data compatibility
 
-- Farm persistence schema: v14 (unchanged). Backup envelope compatibility unchanged.
+- Farm persistence schema: v15 (additive: optional per-trade due date and interest rate; v14 data and v1 backup envelopes decode with null/0 defaults — backups written by older builds cannot read v15 payloads). Backup envelope format unchanged.
 - Auto-provisioning only adds missing predefined products/supplies to a farm; it does not modify or remove existing records, parties, trades, settlements, or production.
 
 ## Verification

@@ -54,7 +54,19 @@ data class Trade(
     val totalMinor: Long,
     val description: String,
     val occurredAt: OffsetDateTime,
-    val activity: FarmActivityType? = null
+    val activity: FarmActivityType? = null,
+    /**
+     * Optional due date for this obligation (schema 15). `null` means no due
+     * date was agreed. Presentation/reminders only — never affects balances.
+     */
+    val dueAt: OffsetDateTime? = null,
+    /**
+     * Optional simple-interest rate in basis points per year (100 bps = 1%;
+     * 0 = interest-free, the default for ordinary shop credit). Used only
+     * for the informational interest projection in the party khata; it
+     * never changes [totalMinor] or settlement amounts.
+     */
+    val interestAnnualRateBps: Int = 0
 )
 
 /**
@@ -70,21 +82,39 @@ data class TradeDraft(
     val description: String = "",
     val occurredAt: String,
     /** Optional activity association; `null` is a general/farm-wide trade. */
-    val activity: FarmActivityType? = null
+    val activity: FarmActivityType? = null,
+    /** Optional due date as ISO-8601 offset date-time; blank/`null` = no due date. */
+    val dueAt: String? = null,
+    /** Optional simple-interest rate in basis points per year; 0 = interest-free. */
+    val interestAnnualRateBps: Int = 0
 ) {
-    fun toTrade(id: String): Trade = try {
-        Trade(
-            id = id,
-            type = type,
-            partyId = partyId?.takeIf { it.isNotBlank() },
-            totalMinor = totalMinor,
-            description = description.trim(),
-            occurredAt = OffsetDateTime.parse(occurredAt, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-                .withOffsetSameInstant(ZoneOffset.UTC),
-            activity = activity
-        )
-    } catch (exception: RuntimeException) {
-        throw IllegalArgumentException("Trade date/time must be a valid ISO-8601 value", exception)
+    fun toTrade(id: String): Trade {
+        require(interestAnnualRateBps in 0..MAX_INTEREST_BPS) {
+            "Interest rate must be between 0 and 100 percent"
+        }
+        return try {
+            Trade(
+                id = id,
+                type = type,
+                partyId = partyId?.takeIf { it.isNotBlank() },
+                totalMinor = totalMinor,
+                description = description.trim(),
+                occurredAt = OffsetDateTime.parse(occurredAt, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                    .withOffsetSameInstant(ZoneOffset.UTC),
+                activity = activity,
+                dueAt = dueAt?.takeIf { it.isNotBlank() }?.let { dueText ->
+                    OffsetDateTime.parse(dueText, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                        .withOffsetSameInstant(ZoneOffset.UTC)
+                },
+                interestAnnualRateBps = interestAnnualRateBps
+            )
+        } catch (exception: RuntimeException) {
+            throw IllegalArgumentException("Trade date/time must be a valid ISO-8601 value", exception)
+        }
+    }
+
+    companion object {
+        const val MAX_INTEREST_BPS = 10_000
     }
 }
 

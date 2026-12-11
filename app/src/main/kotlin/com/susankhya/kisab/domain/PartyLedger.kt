@@ -1,5 +1,9 @@
 package com.susankhya.kisab.domain
 
+import java.math.BigDecimal
+import java.math.MathContext
+import java.math.RoundingMode
+import java.time.Duration
 import java.time.OffsetDateTime
 
 /**
@@ -216,4 +220,64 @@ internal fun partyLedgerSummaryOf(trades: List<Trade>, settlements: List<Settlem
         toPayMinor = toPay,
         netMinor = Math.subtractExact(toReceive, toPay)
     )
+}
+
+/**
+ * Estimated simple interest accrued to a point in time on this party's
+ * interest-bearing trades, split by direction (SALE trades accrue
+ * [toReceiveInterestMinor]; PURCHASE trades accrue [toPayInterestMinor]).
+ *
+ * Informational projection only: interest is never added to ledger
+ * balances, and recording interest money remains a separate settlement
+ * decision by the farmer.
+ */
+data class PartyInterestProjection(
+    val toReceiveInterestMinor: Long,
+    val toPayInterestMinor: Long,
+)
+
+/**
+ * Interest accrued on this party's trades that carry
+ * [Trade.interestAnnualRateBps] > 0, computed per trade over the
+ * outstanding-principal timeline (settlements anchored to their trade
+ * stop accrual on the portion they paid, from their date).
+ */
+fun FarmState.partyInterestProjection(partyId: String, asOf: OffsetDateTime): PartyInterestProjection {
+    val party = parties.firstOrNull { it.id == partyId }
+        ?: throw IllegalArgumentException("Party not found: $partyId")
+    var toReceive = 0L
+    var toPay = 0L
+    for (trade in trades.filter { it.partyId == party.id && it.interestAnnualRateBps > 0 }) {
+        val interest = interestAccruedForTrade(trade, settlements.filter { it.tradeId == trade.id }, asOf)
+        if (trade.type == TradeType.SALE) toReceive += interest else toPay += interest
+    }
+    return PartyInterestProjection(toReceiveInterestMinor = toReceive, toPayInterestMinor = toPay)
+}
+
+private fun interestAccruedForTrade(trade: Trade, tradeSettlements: List<Settlement>, asOf: OffsetDateTime): Long {
+    if (asOf <= trade.occurredAt) return 0
+    var outstanding = trade.totalMinor
+    var cursor = trade.occurredAt
+    var total = BigDecimal.ZERO
+    val denominator = BigDecimal(10_000L * 365L * 86_400L)
+    fun accrue(until: OffsetDateTime) {
+        if (until <= cursor || outstanding <= 0L) return
+        val seconds = Duration.between(cursor, until).seconds
+        if (seconds > 0) {
+            total += BigDecimal(outstanding)
+                .multiply(BigDecimal(trade.interestAnnualRateBps))
+                .multiply(BigDecimal(seconds))
+                .divide(denominator, MathContext.DECIMAL128)
+        }
+        cursor = until
+    }
+    for (settlement in tradeSettlements.sortedWith(compareBy<Settlement> { it.occurredAt }.thenBy { it.id })) {
+        val effective = if (settlement.occurredAt > trade.occurredAt) settlement.occurredAt else trade.occurredAt
+        if (effective > asOf) break
+        accrue(effective)
+        outstanding = maxOf(0L, outstanding - settlement.amountMinor)
+        if (outstanding == 0L) break
+    }
+    if (outstanding > 0L) accrue(asOf)
+    return total.setScale(0, RoundingMode.HALF_UP).toLong()
 }

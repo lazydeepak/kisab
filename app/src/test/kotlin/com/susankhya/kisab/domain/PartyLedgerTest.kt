@@ -2,6 +2,7 @@ package com.susankhya.kisab.domain
 
 import com.susankhya.kisab.persistence.FarmPersistenceCodec
 import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -387,8 +388,8 @@ class PartyLedgerTest {
         val after = FarmPersistenceCodec.encode(service.loadFarm(farm.id)!!)
 
         assertEquals(before, after)
-        assertEquals(14, FarmState.CURRENT_FARM_SCHEMA_VERSION)
-        assertEquals(14, FarmPersistenceCodec.decode(after).schemaVersion)
+        assertEquals(15, FarmState.CURRENT_FARM_SCHEMA_VERSION)
+        assertEquals(15, FarmPersistenceCodec.decode(after).schemaVersion)
     }
 
     @Test
@@ -444,6 +445,129 @@ class PartyLedgerTest {
             fail("Expected IllegalArgumentException")
         } catch (exception: IllegalArgumentException) {
             assertEquals("Party not found: missing", exception.message)
+        }
+    }
+
+    @Test
+    fun interestAccruesOnOutstandingSalePrincipal() {
+        val farm = service.createFarm("Demo Farm")
+        val party = service.addParty(farm.id, PartyDraft(name = "Ram", role = PartyRole.CUSTOMER))
+        service.addTrade(
+            farm.id,
+            TradeDraft(
+                type = TradeType.SALE, partyId = party.id, totalMinor = 10000, occurredAt = T,
+                dueAt = "2024-02-01T12:00:00Z", interestAnnualRateBps = 3650,
+            ),
+        )
+
+        // 10000 minor at 36.5% simple interest for exactly 100 days = 1000.
+        val projection = service.partyInterestProjection(
+            farm.id, party.id, OffsetDateTime.parse(T).plusDays(100),
+        )
+        assertEquals(1000, projection.toReceiveInterestMinor)
+        assertEquals(0, projection.toPayInterestMinor)
+    }
+
+    @Test
+    fun interestStopsAccruingOnSettledPortionFromSettlementDate() {
+        val farm = service.createFarm("Demo Farm")
+        val party = service.addParty(farm.id, PartyDraft(name = "Ram", role = PartyRole.CUSTOMER))
+        val trade = service.addTrade(
+            farm.id,
+            TradeDraft(
+                type = TradeType.SALE, partyId = party.id, totalMinor = 10000, occurredAt = T,
+                interestAnnualRateBps = 3650,
+            ),
+        )
+        val settledAt = OffsetDateTime.parse(T).plusDays(100)
+        service.addSettlement(
+            farm.id,
+            SettlementDraft(
+                tradeId = trade.id, amountMinor = 4000,
+                occurredAt = settledAt.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+            ),
+        )
+
+        // 100 days on 10000 (=1000), then 100 days on the remaining 6000 (=600).
+        val projection = service.partyInterestProjection(
+            farm.id, party.id, OffsetDateTime.parse(T).plusDays(200),
+        )
+        assertEquals(1600, projection.toReceiveInterestMinor)
+        assertEquals(0, projection.toPayInterestMinor)
+    }
+
+    @Test
+    fun purchaseInterestAccruesToPayAndZeroRateAccruesNothing() {
+        val farm = service.createFarm("Demo Farm")
+        val supplier = service.addParty(farm.id, PartyDraft(name = "Shop", role = PartyRole.SUPPLIER))
+        val customer = service.addParty(farm.id, PartyDraft(name = "Ram", role = PartyRole.CUSTOMER))
+        service.addTrade(
+            farm.id,
+            TradeDraft(
+                type = TradeType.PURCHASE, partyId = supplier.id, totalMinor = 10000, occurredAt = T,
+                interestAnnualRateBps = 3650,
+            ),
+        )
+        service.addTrade(
+            farm.id,
+            TradeDraft(type = TradeType.SALE, partyId = customer.id, totalMinor = 10000, occurredAt = T),
+        )
+        val asOf = OffsetDateTime.parse(T).plusDays(100)
+
+        val purchaseProjection = service.partyInterestProjection(farm.id, supplier.id, asOf)
+        assertEquals(1000, purchaseProjection.toPayInterestMinor)
+        assertEquals(0, purchaseProjection.toReceiveInterestMinor)
+
+        val zeroRateProjection = service.partyInterestProjection(farm.id, customer.id, asOf)
+        assertEquals(0, zeroRateProjection.toReceiveInterestMinor)
+        assertEquals(0, zeroRateProjection.toPayInterestMinor)
+    }
+
+    @Test
+    fun interestIsZeroBeforeTradeDate() {
+        val farm = service.createFarm("Demo Farm")
+        val party = service.addParty(farm.id, PartyDraft(name = "Ram", role = PartyRole.CUSTOMER))
+        service.addTrade(
+            farm.id,
+            TradeDraft(
+                type = TradeType.SALE, partyId = party.id, totalMinor = 10000, occurredAt = T,
+                interestAnnualRateBps = 3650,
+            ),
+        )
+        val projection = service.partyInterestProjection(
+            farm.id, party.id, OffsetDateTime.parse(T).minusDays(1),
+        )
+        assertEquals(0, projection.toReceiveInterestMinor)
+        assertEquals(0, projection.toPayInterestMinor)
+    }
+
+    @Test
+    fun tradeDraftParsesDueDateAndValidatesRate() {
+        val trade = TradeDraft(
+            type = TradeType.SALE, partyId = "ram", totalMinor = 10000, occurredAt = T,
+            dueAt = "2024-02-01T12:00:00+05:45", interestAnnualRateBps = 1200,
+        ).toTrade("t1")
+        assertEquals(OffsetDateTime.parse("2024-02-01T06:15:00Z"), trade.dueAt)
+        assertEquals(1200, trade.interestAnnualRateBps)
+
+        try {
+            TradeDraft(
+                type = TradeType.SALE, partyId = "ram", totalMinor = 10000, occurredAt = T,
+                interestAnnualRateBps = 10001,
+            ).toTrade("t2")
+            fail("Expected IllegalArgumentException for rate over 100 percent")
+        } catch (exception: IllegalArgumentException) {
+            assertEquals("Interest rate must be between 0 and 100 percent", exception.message)
+        }
+
+        try {
+            TradeDraft(
+                type = TradeType.SALE, partyId = "ram", totalMinor = 10000, occurredAt = T,
+                dueAt = "not-a-date",
+            ).toTrade("t3")
+            fail("Expected IllegalArgumentException for invalid due date")
+        } catch (exception: IllegalArgumentException) {
+            assertEquals("Trade date/time must be a valid ISO-8601 value", exception.message)
         }
     }
 }

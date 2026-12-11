@@ -52,6 +52,13 @@ import java.util.UUID
  * decode accepts both 6-part (pre-M11) and 7-part records, and pre-M11 trades
  * decode with a `null` activity (a general/farm-wide trade).
  *
+ * Schema 15 appends two optional trailing fields to each trade record: the
+ * due date ([Trade.dueAt], ISO-8601 or empty) and the simple-interest rate
+ * in basis points per year ([Trade.interestAnnualRateBps], 0 = interest-free).
+ * Decode accepts 6-part (pre-M11), 7-part (pre-v15), and 9-part (v15)
+ * records; pre-v15 trades decode with `null` due date and 0 rate. Backup
+ * envelopes are unchanged (they wrap this payload).
+ *
  * Migration v5 -> v6 preserves the historical `paidMinor` by recording **one
  * deterministic opening settlement** per v5 trade that had `paidMinor > 0`,
  * dated at the trade's own [Trade.occurredAt] (the exact historical payment
@@ -65,7 +72,7 @@ import java.util.UUID
  * payload, so settlements and older schemas flow through existing backups.
  */
 object FarmPersistenceCodec {
-    const val CURRENT_SCHEMA_VERSION = 14
+    const val CURRENT_SCHEMA_VERSION = 15
 
     private const val FIELD_SEPARATOR = "\u001F"
     private const val RECORD_SEPARATOR = "\u001E"
@@ -116,7 +123,9 @@ object FarmPersistenceCodec {
             trade.totalMinor.toString(),
             trade.description,
             trade.occurredAt.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            trade.activity?.name.orEmpty()
+            trade.activity?.name.orEmpty(),
+            trade.dueAt?.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME).orEmpty(),
+            trade.interestAnnualRateBps.toString()
         ).joinToString(TRANSACTION_FIELD_SEPARATOR) })
         append(FIELD_SEPARATOR)
         append(farm.settlements.joinToString(RECORD_SEPARATOR) { settlement -> listOf(
@@ -200,7 +209,7 @@ object FarmPersistenceCodec {
     fun decodeOrNull(encoded: String): FarmState? {
         return try {
             val legacyParts = encoded.split(Regex.escape(LEGACY_FIELD_SEPARATOR).toRegex())
-            if (legacyParts.size == 4 && !legacyParts[0].startsWith("2") && !legacyParts[0].startsWith("3") && !legacyParts[0].startsWith("4") && !legacyParts[0].startsWith("5") && !legacyParts[0].startsWith("6") && !legacyParts[0].startsWith("7") && !legacyParts[0].startsWith("8") && !legacyParts[0].startsWith("9") && !legacyParts[0].startsWith("10") && !legacyParts[0].startsWith("11") && !legacyParts[0].startsWith("12") && !legacyParts[0].startsWith("13") && !legacyParts[0].startsWith("14")) {
+            if (legacyParts.size == 4 && !legacyParts[0].startsWith("2") && !legacyParts[0].startsWith("3") && !legacyParts[0].startsWith("4") && !legacyParts[0].startsWith("5") && !legacyParts[0].startsWith("6") && !legacyParts[0].startsWith("7") && !legacyParts[0].startsWith("8") && !legacyParts[0].startsWith("9") && !legacyParts[0].startsWith("10") && !legacyParts[0].startsWith("11") && !legacyParts[0].startsWith("12") && !legacyParts[0].startsWith("13") && !legacyParts[0].startsWith("14") && !legacyParts[0].startsWith("15")) {
                 decodeLegacy(legacyParts)
             } else {
                 val fields = encoded.split(FIELD_SEPARATOR)
@@ -222,7 +231,7 @@ object FarmPersistenceCodec {
                     11 -> decodeSchema11(fields)
                     12 -> decodeSchema12(fields)
                     13 -> decodeSchema13(fields)
-                    14 -> decodeSchema14(fields)
+                    14, 15 -> decodeSchema14(fields)
                     else -> null
                 }
             }
@@ -381,9 +390,10 @@ object FarmPersistenceCodec {
     private fun decodeSchema14(fields: List<String>): FarmState {
         require(fields.size >= 18) { "Invalid persisted farm data" }
         val baseFields = fields.take(16).toMutableList()
-        // Schema-14 transactions and trades carry an optional trailing activity
-        // field; the back-compat decode only accepts the legacy 6-part forms, so
-        // both are fully re-decoded below and kept out of the intermediate pass.
+        // Schema-14/15 transactions and trades carry optional trailing fields
+        // (activity, then due date + interest rate on trades from v15); the
+        // back-compat decode only accepts the legacy 6-part forms, so both are
+        // fully re-decoded below and kept out of the intermediate pass.
         baseFields[5] = ""
         baseFields[7] = ""
         return decodeSchema12(baseFields).copy(
@@ -398,9 +408,16 @@ object FarmPersistenceCodec {
     private fun decodeSchema14Trades(encoded: String): MutableList<Trade> =
         encoded.takeIf { it.isNotBlank() }?.split(RECORD_SEPARATOR)?.filter { it.isNotBlank() }?.map { trade ->
             val parts = trade.split(TRANSACTION_FIELD_SEPARATOR)
-            require(parts.size == 6 || parts.size == 7) { "Invalid trade payload" }
+            require(parts.size == 6 || parts.size == 7 || parts.size == 9) { "Invalid trade payload" }
             val totalMinor = parts[3].toLong()
             require(totalMinor > 0) { "Invalid trade payload" }
+            val interestBps = if (parts.size == 9) {
+                val parsedBps = requireNotNull(parts[8].toIntOrNull()) { "Invalid trade payload" }
+                require(parsedBps in 0..10_000) { "Invalid trade payload" }
+                parsedBps
+            } else {
+                0
+            }
             val parsed = Trade(
                 id = parts[0],
                 type = TradeType.valueOf(parts[1]),
@@ -408,7 +425,11 @@ object FarmPersistenceCodec {
                 totalMinor = totalMinor,
                 description = parts[4],
                 occurredAt = OffsetDateTime.parse(parts[5], DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                activity = parts.getOrNull(6)?.takeIf { it.isNotBlank() }?.let { FarmActivityType.valueOf(it) }
+                activity = parts.getOrNull(6)?.takeIf { it.isNotBlank() }?.let { FarmActivityType.valueOf(it) },
+                dueAt = parts.getOrNull(7)?.takeIf { it.isNotBlank() }?.let {
+                    OffsetDateTime.parse(it, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                },
+                interestAnnualRateBps = interestBps
             )
             require(parsed.id.isNotBlank()) { "Invalid trade payload" }
             parsed

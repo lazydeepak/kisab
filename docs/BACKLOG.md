@@ -49,7 +49,7 @@ Source record and phased plan: [Farmer wishes](validation/FARMER_WISHES_2026-12-
 - **Bikram Sambat dates (W1)** — Phase 2 core implemented 2026-12-12: verified BS 2000–2090 converter (en/ne formatting), BS suffix in party khata rows + shared text; stored data unchanged. Remaining: BS in other transaction lists, BS date picker for edit flows. Years after 2083 are projections pending the official panchanga.
 - **Price memory (W5)** — Phase 3 implemented 2026-12-12: quick-sale prefill already existed; visible "Last rate: … on …" hint (incl. BS date) added. Remaining: rate trend (last three rates).
 - **Backup-file share (W6)** — Phase 3 implemented 2026-12-12: "Share backup" in both settings surfaces sends the backup file via share sheet/FileProvider to a family phone.
-- **Due-date reminders + interest in khata (W4/W8)** — Phase 4: needs due-date/interest model decision first (schema v15 + backup impact), then local notification scheduling.
+- **Due-date reminders + interest in khata (W4/W8)** — Phase 4: decisions taken 2026-12-12 (per-trade due dates, per-trade interest rates, WorkManager). Domain/schema v15 + interest projection implemented; remaining: editor fields (due date + rate), khata interest line/share, WorkManager due reminders.
 - **Season summary share (W7)** — Phase 5: one-tap per-activity season story; depends on BS season boundary (Phase 2).
 - **Voice entry (W3a)** — Phase 6 spike first: `ne-NP` recognizer availability/offline behavior on target devices; no production code until spike evidence.
 - **Photo attach (W3b)** — Phase 6: receipt photo per transaction; schema v15 + backup-inclusion decision required.

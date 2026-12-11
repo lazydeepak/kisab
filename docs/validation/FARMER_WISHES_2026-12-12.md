@@ -90,6 +90,16 @@ Remaining: rate *trend* (last three rates) — hint shows the latest only.
 
 ### Phase 4 — Due dates, reminders, interest in khata
 
+**Status: domain implemented 2026-12-12 (schema v15); UI + WorkManager
+reminders are the immediate follow-up slice.** Maintainer decisions:
+per-trade due dates, **per-trade** interest rates (not party-level),
+WorkManager scheduling. Schema 15 adds optional `dueAt` +
+`interestAnnualRateBps` (0 = interest-free) to each trade; v14 data and
+backups decode with null/0 defaults, backup envelope unchanged.
+`partyInterestProjection` computes simple interest per trade over its
+outstanding-principal timeline (settlements stop accrual on the paid
+portion) — informational only, never mutates balances.
+
 - **Decision needed first:** where due dates live (optional due date on
   Trade/Settlement vs party-level terms) and the interest model (flat
   rate per party? per trade?) — schema v15 + backup envelope impact must
