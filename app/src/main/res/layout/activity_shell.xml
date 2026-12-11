@@ -959,6 +959,14 @@
                         </LinearLayout>
                     </LinearLayout>
 
+                    <Button
+                        android:id="@+id/seasonSummaryButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:minHeight="48dp"
+                        android:text="@string/season_summary_action" />
+
                     <!-- Segmented Filter: [सबै] [लिन बाँकी] [तिर्न बाँकी] -->
                     <RadioGroup
                         android:id="@+id/khataFilterRadioGroup"

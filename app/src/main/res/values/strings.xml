@@ -369,6 +369,16 @@ Unexplained: %4$s %5$s</string>
     <string name="share_khata_action">Share khata</string>
     <string name="khata_share_title_format">%1$s — Khata statement</string>
     <string name="share_failed">Unable to share khata</string>
+    <string name="share_action">Share</string>
+    <string name="season_summary_action">Season summary</string>
+    <string name="season_share_title_format">%1$s — %2$s BS season</string>
+    <string name="season_cash_in_format">Cash in: %1$s</string>
+    <string name="season_cash_out_format">Cash out: %1$s</string>
+    <string name="season_net_cash_format">Net cash: %1$s</string>
+    <string name="season_activity_line_format">%1$s: Sold %2$s · Bought %3$s · Net cash %4$s</string>
+    <string name="season_no_data">No records in this BS year yet.</string>
+    <string name="season_prev_year">Previous BS year</string>
+    <string name="season_next_year">Next BS year</string>
     <string name="khata_entry_sold_format">Sold: %1$s</string>
     <string name="khata_entry_bought_format">Bought: %1$s</string>
     <string name="khata_entry_received_format">Money received: %1$s</string>

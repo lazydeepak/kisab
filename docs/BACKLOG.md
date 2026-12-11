@@ -50,7 +50,7 @@ Source record and phased plan: [Farmer wishes](validation/FARMER_WISHES_2026-12-
 - **Price memory (W5)** — Phase 3 implemented 2026-12-12: quick-sale prefill already existed; visible "Last rate: … on …" hint (incl. BS date) added. Remaining: rate trend (last three rates).
 - **Backup-file share (W6)** — Phase 3 implemented 2026-12-12: "Share backup" in both settings surfaces sends the backup file via share sheet/FileProvider to a family phone.
 - **Due-date reminders + interest in khata (W4/W8)** — Phase 4 implemented 2026-12-12: per-trade due dates + interest rates (schema v15), editor fields in quick-sale/supplier-purchase/trade editors, khata interest estimate + share line, WorkManager reminders (09:00 due-date trigger, deep-link to party khata, Payment reminders toggle). Remaining: low-stock projection reminders (usage-rate based; avoid false alarms).
-- **Season summary share (W7)** — Phase 5: one-tap per-activity season story; depends on BS season boundary (Phase 2).
+- **Season summary share (W7)** — Phase 5 implemented 2026-12-12: BS-year dialog on the Hisab screen (overall + per-activity sold/bought/cash/net) with share-sheet text. Remaining idea: production quantities per product in the same story.
 - **Voice entry (W3a)** — Phase 6 spike first: `ne-NP` recognizer availability/offline behavior on target devices; no production code until spike evidence.
 - **Photo attach (W3b)** — Phase 6: receipt photo per transaction; schema v15 + backup-inclusion decision required.
 

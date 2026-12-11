@@ -12,6 +12,7 @@
 - **Khata / overview layout**: the overview no longer shows separate empty-state lines for cash, trade, and position when a period has no activity; the trades section label is hidden while there are no trades; Home labels are shortened ("To receive" / "To pay"); dialogs resize for the keyboard (IME) when scaled for text size.
 - **Shareable khata, BS dates, price memory**: a party khata can be shared as text via the system share sheet (WhatsApp/SMS); dates show the Bikram Sambat equivalent alongside Gregorian; quick sale pre-fills and labels the last rate for the product/customer.
 - **Due dates, interest estimates, payment reminders**: sales/purchases can carry an optional due date and an optional per-year interest rate. The khata shows an estimated interest-to-today line (informational only — balances never change), shared statements include it, and a local notification fires at 9am on the due date (WorkManager, offline; toggleable in Settings → Notifications → Payment reminders).
+- **Season summary**: the Hisab screen can show the current Bikram Sambat year's story — sold, bought, cash in/out and net cash overall and per farm activity — and share it as text to the family group.
 
 ## Build and delivery changes
 

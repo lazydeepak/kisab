@@ -165,6 +165,7 @@ import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.io.File
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.math.BigDecimal
 import java.text.DecimalFormatSymbols
@@ -319,6 +320,7 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var khataNewPurchaseButton: Button
     private lateinit var khataEditPartyButton: Button
     private lateinit var khataShareButton: Button
+    private lateinit var seasonSummaryButton: Button
     private lateinit var closeKhataButton: Button
     private lateinit var khataEmptyText: TextView
     private lateinit var khataEntriesContainer: LinearLayout
@@ -1065,6 +1067,7 @@ class FarmActivity : AppCompatActivity() {
         khataNewPurchaseButton = findViewById(R.id.khataNewPurchaseButton)
         khataEditPartyButton = findViewById(R.id.khataEditPartyButton)
         khataShareButton = findViewById(R.id.khataShareButton)
+        seasonSummaryButton = findViewById(R.id.seasonSummaryButton)
         closeKhataButton = findViewById(R.id.closeKhataButton)
         khataEmptyText = findViewById(R.id.khataEmptyText)
         khataEntriesContainer = findViewById(R.id.khataEntriesContainer)
@@ -1555,6 +1558,9 @@ class FarmActivity : AppCompatActivity() {
         }
         khataShareButton.setOnClickListener {
             sharePartyKhata()
+        }
+        seasonSummaryButton.setOnClickListener {
+            showSeasonSummaryDialog()
         }
         khataNewSaleButton.setOnClickListener {
             val partyId = khataPartyId ?: return@setOnClickListener
@@ -3684,6 +3690,117 @@ class FarmActivity : AppCompatActivity() {
             )
         }
         return lines
+    }
+
+    private fun showSeasonSummaryDialog() {
+        val farmId = currentFarmId ?: return showMissingFarmMessage()
+        val farm = service.loadFarm(farmId) ?: return showMissingFarmMessage()
+        val currency = currentFarmCurrency()
+        var bsYear = BikramSambatCalendar.fromGregorian(LocalDate.now(deviceZone))?.year
+            ?: return showMissingFarmMessage()
+
+        val scrollView = ScrollView(this).apply { isFillViewport = true }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(12))
+        }
+        scrollView.addView(content)
+
+        val yearLabel = TextView(this).apply {
+            textSize = 16f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            gravity = android.view.Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val headerRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+        }
+        val prevButton = Button(this).apply {
+            text = "‹"
+            contentDescription = string(R.string.season_prev_year)
+            minWidth = dp(48)
+        }
+        val nextButton = Button(this).apply {
+            text = "›"
+            contentDescription = string(R.string.season_next_year)
+            minWidth = dp(48)
+        }
+        headerRow.addView(prevButton)
+        headerRow.addView(yearLabel)
+        headerRow.addView(nextButton)
+
+        val summaryText = TextView(this).apply {
+            textSize = 14f
+            setPadding(0, dp(8), 0, dp(4))
+        }
+        content.addView(headerRow)
+        content.addView(summaryText)
+
+        fun buildText(): String {
+            val summary = farm.seasonSummary(bsYear, deviceZone)
+            if (summary == null || (
+                summary.totals.grossSalesMinor == 0L &&
+                    summary.totals.grossPurchasesMinor == 0L &&
+                    summary.totals.cashInMinor == 0L &&
+                    summary.totals.cashOutMinor == 0L
+                )
+            ) {
+                return string(R.string.season_no_data)
+            }
+            val activityLines = summary.byActivity.map { totals ->
+                val label = totals.activity?.let { activityDisplayName(it) }
+                    ?: string(R.string.transaction_activity_general_option)
+                val netCash = totals.incomeMinor + totals.paymentsReceivedMinor -
+                    (totals.expenseMinor + totals.paymentsMadeMinor)
+                string(
+                    R.string.season_activity_line_format,
+                    label,
+                    formatMoney(currency, totals.grossSalesMinor),
+                    formatMoney(currency, totals.grossPurchasesMinor),
+                    formatMoney(currency, netCash),
+                )
+            }
+            return buildSeasonShareText(
+                title = string(R.string.season_share_title_format, farm.name, bsYear),
+                soldLine = string(R.string.overview_sales_format, formatMoney(currency, summary.totals.grossSalesMinor)),
+                boughtLine = string(R.string.overview_purchases_format, formatMoney(currency, summary.totals.grossPurchasesMinor)),
+                cashInLine = string(R.string.season_cash_in_format, formatMoney(currency, summary.totals.cashInMinor)),
+                cashOutLine = string(R.string.season_cash_out_format, formatMoney(currency, summary.totals.cashOutMinor)),
+                netCashLine = string(R.string.season_net_cash_format, formatMoney(currency, summary.totals.netCashMinor)),
+                activityLines = activityLines,
+            )
+        }
+        fun refresh() {
+            yearLabel.text = string(R.string.season_share_title_format, farm.name, bsYear)
+            summaryText.text = buildText()
+        }
+        prevButton.setOnClickListener {
+            bsYear--
+            refresh()
+        }
+        nextButton.setOnClickListener {
+            bsYear++
+            refresh()
+        }
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.season_summary_action)
+            .setView(scrollView)
+            .setPositiveButton(R.string.share_action) { _, _ ->
+                val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, summaryText.text.toString())
+                }
+                runCatching {
+                    startActivity(Intent.createChooser(sendIntent, string(R.string.share_action)))
+                }.onFailure { showToast(R.string.share_failed) }
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+            .create()
+        dialog.show()
+        scaleDialogContent(dialog)
+        refresh()
     }
 
     private fun sharePartyKhata() {
