@@ -16,7 +16,7 @@
 
 | # | Wish (farmer's words) | Today in Kisab | Status |
 |---|---|---|---|
-| W1 | "Dates in my calendar" — Bikram Sambat dates | Gregorian only; no BS conversion anywhere in `app/src` | **Phase 2** |
+| W1 | "Dates in my calendar" — Bikram Sambat dates | Gregorian only; no BS conversion anywhere in `app/src` | **Phase 2 — core implemented** (converter + khata/share display; picker deferred) |
 | W2 | "A khata I can show" — send party statement via WhatsApp/SMS | Khata screen exists; no share intent at all | **Phase 1 — implemented with this record** |
 | W3 | "Speak, don't type" + photo of bill | No speech recognition, no camera/attach anywhere | **Phase 6 (spike first)** |
 | W4 | "Who owes me, and when do I ask?" — due-date reminders | Notification foundation exists for backup reminders only; no due dates, no scheduling | **Phase 4** |
@@ -45,6 +45,19 @@ picker for parties, backup/restore files, backup-reminder channel.
   Nepali strings are new translations pending human review (standing item).
 
 ### Phase 2 — Bikram Sambat dates (presentation only)
+
+**Status: core implemented 2026-12-12.** `BikramSambatCalendar` (BS 2000–2090
+month-length table, anchor BS 2000-01-01 = AD 1943-04-14; data: ToolWix
+nepali-calendar-dataset, CC BY 4.0, derived from MIT nepali-date-converter;
+cross-checked against independently published 2079–2083 tables and
+new-year anchors at import) with JVM tests (anchors, Constitution Day
+2072-06-03 = 2015-09-20, month boundaries, full-range round trip,
+en/ne formatting with Devanagari digits). BS suffix is shown in party
+khata rows and in shared khata text (Gregorian date retained alongside;
+stored data unchanged). Years after 2083 are dataset projections and may
+shift by a day when the official panchanga is published. Remaining:
+BS in other transaction lists and a BS date picker (edit flows still
+Gregorian — deliberate, to avoid silent date-entry errors).
 
 - Pure Kotlin BS↔AD converter over a **verified** month-length table.
   Verification gate before any UI: unit tests against known reference

@@ -46,7 +46,7 @@ Source is consolidated on `main` at 0.3.0/code 6 with an annotated `v0.3.0` tag,
 Source record and phased plan: [Farmer wishes](validation/FARMER_WISHES_2026-12-12.md).
 
 - **Shareable khata (W2)** — implemented 2026-12-12: party khata shares as plain text via the system chooser (WhatsApp/SMS). Phase 1 of the record.
-- **Bikram Sambat dates (W1)** — Phase 2: verified BS↔AD converter, presentation-only display first (lists), picker later. No schema change.
+- **Bikram Sambat dates (W1)** — Phase 2 core implemented 2026-12-12: verified BS 2000–2090 converter (en/ne formatting), BS suffix in party khata rows + shared text; stored data unchanged. Remaining: BS in other transaction lists, BS date picker for edit flows. Years after 2083 are projections pending the official panchanga.
 - **Price memory (W5)** — Phase 3: quick-sale last-rate suggestion per product+party from existing trade facts.
 - **Backup-file share (W6)** — Phase 3: send existing backup file to a family phone via share sheet/FileProvider.
 - **Due-date reminders + interest in khata (W4/W8)** — Phase 4: needs due-date/interest model decision first (schema v15 + backup impact), then local notification scheduling.

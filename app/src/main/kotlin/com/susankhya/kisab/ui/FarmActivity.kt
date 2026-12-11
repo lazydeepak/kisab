@@ -3514,7 +3514,7 @@ class FarmActivity : AppCompatActivity() {
                 PartyLedgerEntryType.PAYMENT_RECEIVED -> string(R.string.khata_entry_received_format, formatMoney(currency, entry.amountMinor))
                 PartyLedgerEntryType.PAYMENT_MADE -> string(R.string.khata_entry_paid_format, formatMoney(currency, entry.amountMinor))
             }
-            val dateFormatted = if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
+            val dateFormatted = (if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
                 string(
                     R.string.today_time_format,
                     string(R.string.today_label),
@@ -3522,7 +3522,7 @@ class FarmActivity : AppCompatActivity() {
                 )
             } else {
                 timePresentation.displayDateTime(presentationLocale, deviceZone, entry.occurredAt)
-            }
+            }) + timePresentation.bsDateSuffix(presentationLocale, deviceZone, entry.occurredAt)
             val detail = buildString {
                 append(actionFormatted)
                 append("  ·  ").append(dateFormatted)
@@ -3593,7 +3593,7 @@ class FarmActivity : AppCompatActivity() {
                 PartyLedgerEntryType.PAYMENT_RECEIVED -> string(R.string.khata_entry_received_format, formatMoney(currency, entry.amountMinor))
                 PartyLedgerEntryType.PAYMENT_MADE -> string(R.string.khata_entry_paid_format, formatMoney(currency, entry.amountMinor))
             }
-            val dateText = if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
+            val dateText = (if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
                 string(
                     R.string.today_time_format,
                     string(R.string.today_label),
@@ -3601,7 +3601,7 @@ class FarmActivity : AppCompatActivity() {
                 )
             } else {
                 timePresentation.displayDateTime(presentationLocale, deviceZone, entry.occurredAt)
-            }
+            }) + timePresentation.bsDateSuffix(presentationLocale, deviceZone, entry.occurredAt)
             val descriptionParts = mutableListOf<String>()
             if (entry.description.isNotBlank()) descriptionParts += entry.description
             if (entry.sourceType == PartyLedgerEntryType.SALE) {
