@@ -1,8 +1,0 @@
-{
-  "name": "Kisab",
-  "description": "Kisab is a simple, offline farm ledger app for farmers to record sales, purchases, khata, production, and farm work in Nepali and English.",
-  "permissions": [],
-  "capabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}

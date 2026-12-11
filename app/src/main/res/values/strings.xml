@@ -520,9 +520,6 @@ Unexplained: %4$s %5$s</string>
     <string name="overview_receivable_format">Receivable: %1$s</string>
     <string name="overview_payable_format">Payable: %1$s</string>
     <string name="overview_position_as_of_format">As of: %1$s</string>
-    <string name="overview_cash_empty">No cash activity.</string>
-    <string name="overview_trade_empty">No sales or purchases yet.</string>
-    <string name="overview_position_empty">No outstanding balances.</string>
     <string name="overview_trend_empty">No monthly activity in this period yet.</string>
     <string name="trend_row_format">%1$s | in %2$s | out %3$s | sales %4$s | purchases %5$s | received %6$s | paid %7$s</string>
 

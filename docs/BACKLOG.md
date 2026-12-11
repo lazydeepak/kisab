@@ -32,3 +32,7 @@ Source: `docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md`.
 - F4 Bilingual review (Nepali): APPROVED 2026-09-13 by session authority. Confirmed new email/OTP strings (`values-ne:699-712`); pre-existing warning/critical title duplication (`values-ne:810/815`) accepted as-is for this release; `presentationLocale`/`deviceZone` unverified (no date tokens in `%1$s` message); 4 benign `SetTextI18n` (`FarmActivity.kt:3244,3388,4410,5287`) remain benign. Evidence: `docs/validation/ACCOUNT_BILINGUAL_GAP_RECONCILIATION.md`.
 - F5 Real backend integration: `UnavailableAccountApi` (release placeholder) → actual backend implementing same `AccountApi` contract.
 - F6 Full device success-state validation: complete sign-in flow (email → OTP `123456` → CONNECTED section visible) with screenshot evidence archived (done via `/tmp/account_connected.png`; formal archive to `docs/validation/` pending).
+
+## v0.3.0 publication — pending (consolidated candidate)
+
+Source is consolidated on `main` at 0.3.0/code 6 with an annotated `v0.3.0` tag, but no signed artifact or GitHub Release exists yet. To publish: run the release signing flow from the annotated tag (protected `release-signing` environment), then update `site/data/releases.json` and `site/content/{en,ne}.json` with the real v0.3.0 entry (current file still lists v0.2.1 with versioncode 4 and the v0.2.1 SHA-256) and the pilot manifest via the established release branches. Do not invent checksums or dates.

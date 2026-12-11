@@ -515,9 +515,6 @@
     <string name="overview_receivable_format">प्राप्त गर्न बाँकी: %1$s</string>
     <string name="overview_payable_format">तिर्न बाँकी: %1$s</string>
     <string name="overview_position_as_of_format">सम्मको स्थिति: %1$s</string>
-    <string name="overview_cash_empty">कुनै नगद आम्दानी वा खर्च छैन।</string>
-    <string name="overview_trade_empty">अहिलेसम्म कुनै बिक्री वा खरिद छैन।</string>
-    <string name="overview_position_empty">कुनै बकाया रकम छैन।</string>
     <string name="overview_trend_empty">यस अवधिमा अहिलेसम्म कुनै मासिक कारोबार छैन।</string>
     <string name="trend_row_format">%1$s | आम्दानी %2$s | खर्च %3$s | बिक्री %4$s | खरिद %5$s | प्राप्त %6$s | गरिएको %7$s</string>
 
