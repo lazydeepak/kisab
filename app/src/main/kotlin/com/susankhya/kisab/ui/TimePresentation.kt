@@ -23,6 +23,19 @@ class TimePresentation {
     fun displayDate(locale: Locale, zoneId: ZoneId, stored: OffsetDateTime): String =
         stored.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).withZone(zoneId))
 
+    /**
+     * Bikram Sambat calendar suffix for display (e.g. " · १ बैशाख २०८३"),
+     * or empty when the date is outside the supported BS range — callers
+     * fall back to Gregorian-only display. Stored data is never converted.
+     */
+    fun bsDateSuffix(locale: Locale, zoneId: ZoneId, stored: OffsetDateTime): String {
+        val bsLabel = BikramSambatCalendar.formatGregorian(
+            stored.atZoneSameInstant(zoneId).toLocalDate(),
+            locale,
+        ) ?: return ""
+        return " · $bsLabel"
+    }
+
     fun shortTime(locale: Locale, zoneId: ZoneId, stored: OffsetDateTime): String =
         stored.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).withZone(zoneId))
 
