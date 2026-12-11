@@ -1,0 +1,102 @@
+# Farmer Wishes — Product Record and Plan — 2026-12-12
+
+> **Origin:** maintainer exercise ("imagine being a farmer, what would you
+> want on the app?"), checked against the codebase at `495c8a3`.
+> **Persona used:** hill smallholder — bari land, a buffalo, goats,
+> vegetables for the haat; sells milk/vegetables partly on khata, buys
+> feed/fertilizer on udhar from the same shopkeeper; son abroad sends
+> remittance; phone shared in the family, intermittent connectivity,
+> battery usually low.
+> **Routing:** deferred items live in [BACKLOG](../BACKLOG.md); this record
+> is the evidence/plan behind them. Validation depth follows ADR-0003:
+> targeted checks per slice, maintainer acceptance before any broader
+> device/human campaign.
+
+## Wishes vs today
+
+| # | Wish (farmer's words) | Today in Kisab | Status |
+|---|---|---|---|
+| W1 | "Dates in my calendar" — Bikram Sambat dates | Gregorian only; no BS conversion anywhere in `app/src` | **Phase 2** |
+| W2 | "A khata I can show" — send party statement via WhatsApp/SMS | Khata screen exists; no share intent at all | **Phase 1 — implemented with this record** |
+| W3 | "Speak, don't type" + photo of bill | No speech recognition, no camera/attach anywhere | **Phase 6 (spike first)** |
+| W4 | "Who owes me, and when do I ask?" — due-date reminders | Notification foundation exists for backup reminders only; no due dates, no scheduling | **Phase 4** |
+| W5 | "Remember my last price" — per product/party rate memory + trend | Item library suggests products/supplies; no rate memory | **Phase 3** |
+| W6 | "Backup I can't lose" — send backup to family phone today | File export/import exists; no send-to-device flow | **Phase 3 (reuse Phase 1 share)** |
+| W7 | "Season finished — tell me in farmer words" — one-tap season story | Hisab reports exist (M8); no single season summary | **Phase 5** |
+| W8 | "Interest without an argument" — sawa/byaj inside khata | Toolbox calculators exist; khata shows principal balances only | **Phase 4 (with due dates)** |
+
+Already right for this farmer (keep): offline-first, muri/pathi/mana grain
+units, big-text options, quick-sale flow, predefined item library, contact
+picker for parties, backup/restore files, backup-reminder channel.
+
+## Phased plan
+
+### Phase 1 — Shareable khata (implemented with this record)
+
+- Pure text builder `PartyKhataShareText` (JVM-tested): title, party
+  subtitle, balance headline, entries oldest→newest with action, date,
+  running balance, and description/product detail — reusing the exact
+  strings/formatters of the on-screen khata.
+- Share button on the party khata screen → `ACTION_SEND` text chooser
+  (WhatsApp/SMS/etc. installed on device). No permission, no schema
+  change, no network in-app.
+- Acceptance: shared text matches on-screen entries/balances; empty khata
+  shares header only; unit tests for builder; `verifyLocal` + CI green.
+  Nepali strings are new translations pending human review (standing item).
+
+### Phase 2 — Bikram Sambat dates (presentation only)
+
+- Pure Kotlin BS↔AD converter over a **verified** month-length table.
+  Verification gate before any UI: unit tests against known reference
+  dates (e.g. BS new-year dates) sourced and cross-checked — a wrong
+  conversion is worse than none.
+- Stored instants/schema unchanged (UTC ISO as today); BS shown alongside
+  Gregorian in transaction/khata lists first, date picker last.
+- Acceptance: converter tests pass on reference dates; lists render BS
+  labels in en+ne; no stored-data migration.
+
+### Phase 3 — Price memory + backup-file share
+
+- Quick-sale: prefill/suggest the last rate for the chosen product+party
+  from existing trade facts (no new storage).
+- Backup share: reuse Phase 1 chooser pattern with the existing backup
+  file via FileProvider (`ACTION_SEND` stream) for WhatsApp/Bluetooth to
+  a family phone; restore flow unchanged.
+- Acceptance: suggestion correctness tests over seeded trades; share
+  intent smoke on device (maintainer acceptance).
+
+### Phase 4 — Due dates, reminders, interest in khata
+
+- **Decision needed first:** where due dates live (optional due date on
+  Trade/Settlement vs party-level terms) and the interest model (flat
+  rate per party? per trade?) — schema v15 + backup envelope impact must
+  be designed and migrated deliberately, not appended ad hoc.
+- Local notifications only (offline): schedule from due dates + low-stock
+  projection from existing supplies records, reusing the reminders channel.
+- Acceptance: migration round-trip tests (v14→v15), backup compat,
+  notification scheduling tests fakes; device check for notification timing.
+
+### Phase 5 — Season summary
+
+- One-tap season story (per activity/crop: spent, earned, net) reusing
+  Phase 1 share text; season boundary definition depends on Phase 2
+  (BS year starts Baisakh) with Gregorian fallback.
+
+### Phase 6 — Voice entry spike, then photo attach
+
+- **Spike first:** `ne-NP` speech recognition availability/offline
+  behavior on target devices (on-device recognizer API 31+ vs
+  network recognizer — charter is offline-first; a network-only path
+  must be an explicit maintainer decision). No production code until
+  spike evidence exists.
+- Photo attach needs schema v15 (photo references per transaction) and a
+  backup decision (embed thumbnails vs reference-only with export caveat).
+  Reuse existing FileProvider; camera capture via intent, no CAMERA
+  permission for delegated capture.
+
+## Priority rationale
+
+W2/W1/W3 first because they are daily trust (khata disputes), daily
+money (udhar/loan dates), and daily friction (typing with dirty hands).
+W4–W8 build on the same foundations (share infra, BS calendar, schema
+decisions) and are sequenced by dependency, not by demand alone.

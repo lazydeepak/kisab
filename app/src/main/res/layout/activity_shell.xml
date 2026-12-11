@@ -1268,9 +1268,17 @@
                         android:id="@+id/khataEditPartyButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/spacing_8dp"
                         android:minHeight="48dp"
                         android:text="@string/edit_party_action" />
+
+                    <Button
+                        android:id="@+id/khataShareButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_8dp"
+                        android:minHeight="48dp"
+                        android:text="@string/share_khata_action" />
 
                     <TextView
                         android:id="@+id/partyKhataHistoryLabel"
