@@ -357,6 +357,9 @@ Unexplained: %4$s %5$s</string>
     <string name="khata_headline_to_receive_format">Outstanding to receive: %1$s</string>
     <string name="khata_headline_to_pay_format">Outstanding to pay: %1$s</string>
     <string name="khata_headline_settled_format">All settled (%1$s)</string>
+    <string name="share_khata_action">Share khata</string>
+    <string name="khata_share_title_format">%1$s — Khata statement</string>
+    <string name="share_failed">Unable to share khata</string>
     <string name="khata_entry_sold_format">Sold: %1$s</string>
     <string name="khata_entry_bought_format">Bought: %1$s</string>
     <string name="khata_entry_received_format">Money received: %1$s</string>

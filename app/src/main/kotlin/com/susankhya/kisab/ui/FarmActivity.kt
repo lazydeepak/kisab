@@ -314,6 +314,7 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var khataNewSaleButton: Button
     private lateinit var khataNewPurchaseButton: Button
     private lateinit var khataEditPartyButton: Button
+    private lateinit var khataShareButton: Button
     private lateinit var closeKhataButton: Button
     private lateinit var khataEmptyText: TextView
     private lateinit var khataEntriesContainer: LinearLayout
@@ -1052,6 +1053,7 @@ class FarmActivity : AppCompatActivity() {
         khataNewSaleButton = findViewById(R.id.khataNewSaleButton)
         khataNewPurchaseButton = findViewById(R.id.khataNewPurchaseButton)
         khataEditPartyButton = findViewById(R.id.khataEditPartyButton)
+        khataShareButton = findViewById(R.id.khataShareButton)
         closeKhataButton = findViewById(R.id.closeKhataButton)
         khataEmptyText = findViewById(R.id.khataEmptyText)
         khataEntriesContainer = findViewById(R.id.khataEntriesContainer)
@@ -1521,6 +1523,9 @@ class FarmActivity : AppCompatActivity() {
             val partyId = khataPartyId ?: return@setOnClickListener
             partyKhataContainer.visibility = View.GONE
             openPartyEditor(partyId)
+        }
+        khataShareButton.setOnClickListener {
+            sharePartyKhata()
         }
         khataNewSaleButton.setOnClickListener {
             val partyId = khataPartyId ?: return@setOnClickListener
@@ -3557,6 +3562,93 @@ class FarmActivity : AppCompatActivity() {
                 }
             }
             khataEntriesContainer.addView(row)
+        }
+    }
+
+    private fun sharePartyKhata() {
+        val farmId = currentFarmId ?: return
+        val partyId = khataPartyId ?: return
+        val party = service.party(farmId, partyId) ?: return
+        val ledger = service.partyLedger(farmId, partyId)
+        val currency = currentFarmCurrency()
+        val balanceLine = when {
+            ledger.summary.toReceiveMinor > 0 -> string(
+                R.string.khata_headline_to_receive_format,
+                formatMoney(currency, ledger.summary.toReceiveMinor)
+            )
+            ledger.summary.toPayMinor > 0 -> string(
+                R.string.khata_headline_to_pay_format,
+                formatMoney(currency, ledger.summary.toPayMinor)
+            )
+            else -> string(
+                R.string.khata_headline_settled_format,
+                formatMoney(currency, 0L)
+            )
+        }
+        val now = OffsetDateTime.now(deviceZone)
+        val entryLines = ledger.entries.map { entry ->
+            val actionText = when (entry.sourceType) {
+                PartyLedgerEntryType.SALE -> string(R.string.khata_entry_sold_format, formatMoney(currency, entry.amountMinor))
+                PartyLedgerEntryType.PURCHASE -> string(R.string.khata_entry_bought_format, formatMoney(currency, entry.amountMinor))
+                PartyLedgerEntryType.PAYMENT_RECEIVED -> string(R.string.khata_entry_received_format, formatMoney(currency, entry.amountMinor))
+                PartyLedgerEntryType.PAYMENT_MADE -> string(R.string.khata_entry_paid_format, formatMoney(currency, entry.amountMinor))
+            }
+            val dateText = if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
+                string(
+                    R.string.today_time_format,
+                    string(R.string.today_label),
+                    timePresentation.shortTime(presentationLocale, deviceZone, entry.occurredAt)
+                )
+            } else {
+                timePresentation.displayDateTime(presentationLocale, deviceZone, entry.occurredAt)
+            }
+            val descriptionParts = mutableListOf<String>()
+            if (entry.description.isNotBlank()) descriptionParts += entry.description
+            if (entry.sourceType == PartyLedgerEntryType.SALE) {
+                service.loadFarm(farmId)?.productSaleDetails
+                    ?.firstOrNull { it.tradeId == entry.tradeId }
+                    ?.let { prodDetail ->
+                        val product = service.product(farmId, prodDetail.productId)
+                        if (product != null) {
+                            descriptionParts += string(
+                                R.string.khata_product_sale_detail_format,
+                                product.name,
+                                prodDetail.normalizedQuantity().toPlainString(),
+                                productUnitLabel(prodDetail.unit, prodDetail.customUnitLabel),
+                                formatMoney(currency, prodDetail.rateMinor)
+                            )
+                        }
+                    }
+            }
+            KhataShareEntryLine(
+                actionText = actionText,
+                dateText = dateText,
+                balanceText = string(
+                    R.string.ledger_entry_balance_after_format,
+                    partyBalanceSemantics(currency, entry.runningBalanceMinor)
+                ),
+                description = descriptionParts.joinToString("\n"),
+            )
+        }
+        val subtitle = if (party.contact.isNotBlank()) {
+            "${FarmLabels.partyRole(this, party.role)} · ${party.contact}"
+        } else {
+            FarmLabels.partyRole(this, party.role)
+        }
+        val shareText = buildPartyKhataShareText(
+            title = string(R.string.khata_share_title_format, party.name),
+            subtitle = subtitle,
+            balanceLine = balanceLine,
+            entries = entryLines,
+        )
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, shareText)
+        }
+        runCatching {
+            startActivity(Intent.createChooser(sendIntent, string(R.string.share_khata_action)))
+        }.onFailure {
+            showToast(R.string.share_failed)
         }
     }
 

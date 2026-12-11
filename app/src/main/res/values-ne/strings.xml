@@ -352,6 +352,9 @@
     <string name="khata_headline_to_receive_format">अहिले लिन बाँकी: %1$s</string>
     <string name="khata_headline_to_pay_format">अहिले तिर्न बाँकी: %1$s</string>
     <string name="khata_headline_settled_format">हिसाब चुक्ता (%1$s)</string>
+    <string name="share_khata_action">खाता पठाउनुहोस्</string>
+    <string name="khata_share_title_format">%1$s — खाता विवरण</string>
+    <string name="share_failed">खाता पठाउन सकिएन</string>
     <string name="khata_entry_sold_format">बेचेको: %1$s</string>
     <string name="khata_entry_bought_format">किनेको: %1$s</string>
     <string name="khata_entry_received_format">पैसा पाएको: %1$s</string>

@@ -41,6 +41,19 @@ Source: `docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md`.
 
 Source is consolidated on `main` at 0.3.0/code 6 with an annotated `v0.3.0` tag, but no signed artifact or GitHub Release exists yet. To publish: run the release signing flow from the annotated tag (protected `release-signing` environment), then update `site/data/releases.json` and `site/content/{en,ne}.json` with the real v0.3.0 entry (current file still lists v0.2.1 with versioncode 4 and the v0.2.1 SHA-256) and the pilot manifest via the established release branches. Do not invent checksums or dates.
 
+## Farmer wishes — planned features (2026-12-12)
+
+Source record and phased plan: [Farmer wishes](validation/FARMER_WISHES_2026-12-12.md).
+
+- **Shareable khata (W2)** — implemented 2026-12-12: party khata shares as plain text via the system chooser (WhatsApp/SMS). Phase 1 of the record.
+- **Bikram Sambat dates (W1)** — Phase 2: verified BS↔AD converter, presentation-only display first (lists), picker later. No schema change.
+- **Price memory (W5)** — Phase 3: quick-sale last-rate suggestion per product+party from existing trade facts.
+- **Backup-file share (W6)** — Phase 3: send existing backup file to a family phone via share sheet/FileProvider.
+- **Due-date reminders + interest in khata (W4/W8)** — Phase 4: needs due-date/interest model decision first (schema v15 + backup impact), then local notification scheduling.
+- **Season summary share (W7)** — Phase 5: one-tap per-activity season story; depends on BS season boundary (Phase 2).
+- **Voice entry (W3a)** — Phase 6 spike first: `ne-NP` recognizer availability/offline behavior on target devices; no production code until spike evidence.
+- **Photo attach (W3b)** — Phase 6: receipt photo per transaction; schema v15 + backup-inclusion decision required.
+
 ## Lint warning reduction (post-consolidation)
 
 `lintDebug` reports 0 errors but ~100 warnings under AGP 9.3 (down from ~195 after the 2026-12-12 reduction: UnusedResources, Autofill, ObsoleteSdkInt, DisableBaselineAlignment, and InlinedApi all brought to zero with per-resource reference audits). Remaining categories are intentional or separate decisions: ButtonStyle/ButtonOrder (accepted design-system buttons and dialog order), ApplySharedPref (deliberate `commit()` durability), UseKtx (style churn), SetTextI18n (needs format-string + human Nepali review), dependency/toolchain version notices (separate upgrade PRs), and structural layout notes (TooDeepLayout/TooManyViews/Overdraw/UseCompoundDrawables). Evidence: [consolidated repo audit](validation/CONSOLIDATED_REPO_AUDIT_2026-12-12.md).
