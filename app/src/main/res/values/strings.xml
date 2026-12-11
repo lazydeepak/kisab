@@ -31,6 +31,9 @@
     <string name="interest_rate_hint">Interest % per year (optional)</string>
     <string name="error_interest_rate_invalid">Enter interest between 0 and 100</string>
     <string name="quick_sale_last_rate_format">Last rate: %1$s on %2$s</string>
+    <string name="voice_input_action">Speak</string>
+    <string name="voice_input_prompt">Speak now</string>
+    <string name="voice_not_available">Voice input is not available on this device</string>
     <string name="quick_sale_total_format">Total: %1$s</string>
     <string name="quick_sale_paid">Paid in full</string>
     <string name="quick_sale_credit">Credit</string>
