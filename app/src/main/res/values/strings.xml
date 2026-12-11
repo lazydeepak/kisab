@@ -12,6 +12,8 @@
     <string name="transaction_amount_hint">Amount</string>
     <string name="delete_transaction_action">Delete</string>
     <string name="export_backup_action">Export backup</string>
+    <string name="share_backup_action">Share backup</string>
+    <string name="share_backup_failed">Unable to share backup</string>
     <string name="import_backup_action">Import backup</string>
 
     <string name="overview_income_format">Income: %1$s</string>
@@ -24,6 +26,7 @@
     <string name="quick_sale_product">Product</string>
     <string name="quick_sale_quantity">Quantity</string>
     <string name="quick_sale_rate">Rate per unit</string>
+    <string name="quick_sale_last_rate_format">Last rate: %1$s on %2$s</string>
     <string name="quick_sale_total_format">Total: %1$s</string>
     <string name="quick_sale_paid">Paid in full</string>
     <string name="quick_sale_credit">Credit</string>

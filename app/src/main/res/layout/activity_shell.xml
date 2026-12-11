@@ -837,6 +837,15 @@
                         android:text="@string/export_backup_action" />
 
                     <Button
+                        android:id="@+id/shareBackupButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_8dp"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:text="@string/share_backup_action" />
+
+                    <Button
                         android:id="@+id/importBackupButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -2315,6 +2324,15 @@
                         android:layout_weight="1"
                         android:minHeight="48dp"
                         android:text="@string/export_backup_action" />
+
+                    <Button
+                        android:id="@+id/settingsShareBackupButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_8dp"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:text="@string/share_backup_action" />
 
                     <Button
                         android:id="@+id/settingsImportBackupButton"
