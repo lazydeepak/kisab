@@ -14,12 +14,9 @@
     <string name="export_backup_action">Export backup</string>
     <string name="import_backup_action">Import backup</string>
 
-    <string name="overview_balance_format">Balance: %1$s</string>
     <string name="overview_income_format">Income: %1$s</string>
     <string name="overview_expenses_format">Expenses: %1$s</string>
-    <string name="first_action_prompt">Start with a daily action above to record what happened on your farm.</string>
     <string name="record_income_action">Record income</string>
-    <string name="record_expense_action">Record expense</string>
     <string name="quick_sale_action">Sell</string>
     <string name="received_money_action">Received money</string>
     <string name="quick_sale_title">Quick sale</string>
@@ -48,7 +45,6 @@ Remaining: %2$s</string>
     <string name="quick_sale_sell_again">Sell again</string>
     <string name="quick_sale_sell_again_message">Sale saved. Record another sale with the same customer and product?</string>
     <string name="quick_sale_no_customers">Add a customer in Hisab-Kitab before recording a sale.</string>
-    <string name="quick_sale_no_products">Add your first product to record a sale.</string>
     <string name="quick_sale_product_name">Product name</string>
     <string name="quick_sale_product_name_required">Enter a product name.</string>
     <string name="quick_sale_product_name_exists">A product with this name already exists.</string>
@@ -72,7 +68,6 @@ Remaining: %2$s</string>
     <string name="supplier_payment_action">Paid money</string>
     <string name="other_income_action">Other income</string>
     <string name="other_expense_action">Other expense</string>
-    <string name="supplier_purchase_supplier">Supplier</string>
     <string name="supplier_add">Add supplier</string>
     <string name="supplier_payment_title">Paid money</string>
     <string name="supplier_payment_balance_format">To pay: %1$s</string>
@@ -81,14 +76,11 @@ Remaining: %2$s</string>
     <string name="supplier_payment_failed">Could not save supplier payment.</string>
     <string name="supplier_no_balance">Nothing is owed to this supplier.</string>
     <string name="supplier_overpayment">The payment is greater than the amount owed.</string>
-    <string name="other_entries_action">Show other entries</string>
-    <string name="hide_other_entries_action">Hide other entries</string>
     <string name="supply_usage_action">Used</string>
     <string name="supply_stock_action">Remaining</string>
     <string name="supply_purchase_title">Bought</string>
     <string name="supply_usage_title">Used</string>
     <string name="supply_stock_title">Supplies</string>
-    <string name="supply_name">Supply</string>
     <string name="supply_quantity">Quantity</string>
     <string name="supply_cost">Total cost</string>
     <string name="supplier_payment_state_paid">Paid in full</string>
@@ -121,7 +113,6 @@ Used: %2$s</string>
     <string name="supply_unit_muri">muri</string>
     <string name="production_action">Production</string>
     <string name="production_title">Production</string>
-    <string name="production_today_title">Today production</string>
     <string name="production_product">Product</string>
     <string name="production_quantity">Quantity</string>
     <string name="production_morning">Morning</string>
@@ -137,9 +128,6 @@ Used: %2$s</string>
     <string name="production_delete_title">Delete production record?</string>
     <string name="production_delete_message">This removes only this production record.</string>
     <string name="production_delete">Delete</string>
-    <string name="production_total_format">%1$s
-%2$s total</string>
-    <string name="production_record_format">%1$s: %2$s %3$s</string>
     <string name="production_allocate">Use produced</string>
     <string name="production_allocate_title">Use produced</string>
     <string name="production_allocation_note">Note (optional)</string>
@@ -218,7 +206,6 @@ Unexplained: %4$s %5$s</string>
     <string name="action_ok">OK</string>
     <string name="action_done">Done</string>
 
-    <string name="recent_transactions_section">Recent transactions</string>
     <string name="recent_transaction_accessibility_format">%1$s, %2$s, %3$s</string>
 
     <string name="farm_tools_section">Farm tools</string>
@@ -238,7 +225,6 @@ Unexplained: %4$s %5$s</string>
     <string name="toast_transaction_created">Transaction created</string>
     <string name="toast_transaction_updated">Transaction updated</string>
     <string name="toast_transaction_deleted">Transaction deleted</string>
-    <string name="toast_farm_restored">Farm restored</string>
 
     <string name="dialog_delete_transaction_title">Delete transaction</string>
     <string name="dialog_delete_transaction_message">Delete this transaction permanently?</string>
@@ -261,14 +247,9 @@ Unexplained: %4$s %5$s</string>
     <string name="toast_farm_updated_from_backup">Farm updated from backup</string>
     <string name="toast_farm_added_from_backup">Farm added from backup</string>
     <!-- Kept for any residual references; prefer dialog_import_* above. -->
-    <string name="dialog_replace_farm_title">Import this farm?</string>
     <string name="dialog_import_backup_message_format">Import backup for %1$s?\n\n%2$s\n\n%3$s</string>
-    <string name="dialog_import_replace_existing_note">This farm already exists on this device. Import will update that farm only. Other farms are not changed.</string>
-    <string name="dialog_import_add_new_note">This farm is new on this device. Import will add it as another farm. Other farms are not changed.</string>
-    <string name="action_import_farm">Import farm</string>
     <string name="action_delete">Delete</string>
     <string name="action_cancel">Cancel</string>
-    <string name="action_replace_farm">Replace farm</string>
     <string name="action_discard">Discard</string>
     <string name="action_keep_editing">Keep editing</string>
     <string name="discard_changes_title">Discard changes?</string>
@@ -293,8 +274,6 @@ Unexplained: %4$s %5$s</string>
     <string name="error_current_farm_missing">Create a farm first</string>
     <string name="error_unexpected">Something unexpected went wrong. Please try again.</string>
 
-    <string name="nav_home">Home</string>
-    <string name="nav_hisab_kitab">Hisab-Kitab</string>
     <string name="nav_hisab">Hisab</string>
     <string name="nav_settings">Settings</string>
     <string name="nav_today">Today</string>
@@ -333,24 +312,12 @@ Unexplained: %4$s %5$s</string>
     <string name="record_sheet_supplies">Supplies</string>
     <string name="record_sheet_other_money">Other money</string>
     <string name="record_sheet_cancel">Cancel</string>
-    <string name="record_sale_title">Sale</string>
-    <string name="record_sale_save_action">Save sale</string>
-    <string name="record_purchase_save_action">Save purchase</string>
-    <string name="record_received_save_action">Save received money</string>
-    <string name="record_payment_save_action">Save payment</string>
-    <string name="record_usage_save_action">Save usage</string>
-    <string name="record_production_save_action">Save production</string>
-    <string name="record_full_cash">Paid in full (Cash)</string>
-    <string name="record_credit">On credit</string>
-    <string name="record_partial">Partial payment</string>
     <string name="record_change_date_time">Change date / time</string>
-    <string name="record_remaining_due_format">Remaining: %1$s</string>
 
     <string name="farm_work_production_section">Production</string>
     <string name="farm_work_supplies_section">Supplies</string>
     <string name="farm_work_where_went">Where did it go?</string>
     <string name="farm_work_sold_label">Sold: %1$s</string>
-    <string name="farm_work_allocated_label">Used/Allocated: %1$s</string>
     <string name="farm_work_unexplained_label">Unexplained: %1$s</string>
     <string name="farm_work_over_allocated_label">Over-allocated: %1$s</string>
     <string name="farm_work_unit_mismatch">Unit mismatch in records</string>
@@ -492,26 +459,18 @@ Unexplained: %4$s %5$s</string>
     <string name="toast_settlement_deleted">Payment deleted</string>
 
     <string name="edit_party_action">Edit party</string>
-    <string name="payment_received_label">Payment received</string>
-    <string name="payment_made_label">Payment made</string>
     <string name="party_khata_history_label">Khata</string>
     <string name="party_khata_empty">No Hisab-Kitab records for this party yet.\nRecord a sale or purchase to start the Khata.</string>
-    <string name="ledger_entry_header_format">%1$s — %2$s</string>
     <string name="ledger_entry_balance_after_format">After: %1$s</string>
     <string name="net_position_format">Net position: %1$s</string>
     <string name="you_should_receive_format">You should receive %1$s</string>
     <string name="you_should_pay_format">You should pay %1$s</string>
     <string name="net_settled_label">Settled</string>
 
-    <string name="financial_overview_section">Financial overview</string>
     <string name="overview_period_label">Period</string>
     <string name="period_this_month">This month</string>
     <string name="period_last_30_days">Last 30 days</string>
     <string name="period_all_time">All time</string>
-    <string name="cash_activity_section">Cash activity</string>
-    <string name="trade_activity_section">Trade and payments</string>
-    <string name="current_position_section">Current position</string>
-    <string name="monthly_trend_section">Monthly trend</string>
     <string name="overview_cash_net_format">Net: %1$s</string>
     <string name="overview_sales_format">Sales: %1$s</string>
     <string name="overview_purchases_format">Purchases: %1$s</string>
@@ -653,17 +612,13 @@ Unexplained: %4$s %5$s</string>
     <string name="farm_inactive_status">This farm is not active</string>
     <string name="switch_to_farm_action">Switch to this farm</string>
     <string name="toast_farm_switched">Switched farm</string>
-    <string name="farm_row_subtitle_format">%1$s · %2$s</string>
-    <string name="farm_row_active_subtitle_format">%1$s · Active</string>
 
     <string name="farm_activities_section">Farm activities</string>
-    <string name="farm_activities_label">Activities</string>
     <string name="farm_activities_prompt">What does your farm do?</string>
     <string name="farm_activities_none_text">None — general farm</string>
     <string name="farm_activities_choose_action">Choose activities</string>
     <string name="farm_activities_change_action">Change activities</string>
     <string name="farm_activities_dialog_title">Select farm activities</string>
-    <string name="farm_activities_dialog_body">Pick everything your farm does. You can change this later.</string>
     <string name="farm_activities_disabled_note">Disabled activities keep their past records and totals.</string>
     <string name="activity_crops">Crops / Agriculture</string>
     <string name="activity_vegetables">Vegetables</string>
@@ -675,10 +630,6 @@ Unexplained: %4$s %5$s</string>
     <string name="activity_fishery">Fishery / Fish farm</string>
     <string name="activity_other">Other farming</string>
     <string name="activity_general">General (whole farm)</string>
-    <string name="farm_activities_enabled_label">Running now</string>
-    <string name="farm_activities_disabled_label">Paused</string>
-    <string name="farm_activity_disable_action">Disable</string>
-    <string name="farm_activity_enable_action">Re-enable</string>
     <string name="farm_activity_enabled_format">%1$s — Running now</string>
     <string name="farm_activity_disabled_format">%1$s — Paused</string>
     <string name="farm_activities_empty_text">No activities selected. This farm keeps every record as a general farm-wide record.</string>
@@ -689,9 +640,6 @@ Unexplained: %4$s %5$s</string>
     <string name="transaction_activity_label">Activity</string>
     <string name="transaction_activity_general_option">General (whole farm)</string>
     <string name="transaction_row_with_activity_format">- %1$s | %2$s | %3$s | %4$s | %5$s | %6$s</string>
-    <string name="toast_activities_updated">Farm activities updated</string>
-    <string name="toast_activity_disabled">Activity disabled. Past records are kept.</string>
-    <string name="toast_activity_enabled">Activity enabled</string>
 
     <string name="settings_account_section">Account</string>
     <string name="settings_account_status_local_only">Local only</string>
@@ -721,7 +669,6 @@ Unexplained: %4$s %5$s</string>
 
     <string name="settings_app_section">App</string>
     <string name="settings_appearance_section">Appearance</string>
-    <string name="settings_farm_section">Farm</string>
     <string name="settings_data_section">Data</string>
     <string name="settings_about_section">About</string>
 
@@ -742,7 +689,6 @@ Unexplained: %4$s %5$s</string>
     <string name="settings_rename_farm_action">Rename</string>
     <string name="dialog_rename_farm_title">Rename farm</string>
     <string name="toast_farm_renamed">Farm renamed</string>
-    <string name="settings_no_farm_gentle">No farm yet. Create a farm on the Home tab first.</string>
 
     <string name="settings_data_offline_note">Kisab keeps your farm data on this device. Export a backup to keep a copy.</string>
     <string name="settings_data_no_farm_note">Create a farm on the Home tab to export a backup.</string>
@@ -765,7 +711,6 @@ Unexplained: %4$s %5$s</string>
     <string name="dialog_reset_typed_title">Confirm reset</string>
     <string name="dialog_reset_typed_message">Type RESET to permanently remove all farm records. This cannot be undone.</string>
     <string name="dialog_delete_farm_title">Delete farm?</string>
-    <string name="dialog_delete_farm_message">This permanently removes the farm and all of its data, including the farm name and currency. Backup files you exported earlier are not affected.\n\nThis cannot be undone.</string>
     <string name="dialog_delete_farm_typed_message">Type DELETE to permanently remove this farm. This cannot be undone.</string>
     <string name="dialog_delete_farm_typed_title">Confirm delete</string>
     <string name="dialog_delete_backup_gate_title">Back up before deleting?</string>
@@ -797,15 +742,10 @@ Unexplained: %4$s %5$s</string>
     <string name="update_dialog_no_update_message">Your Kisab install is up to date.</string>
     <string name="update_dialog_unable_to_check_message">Kisab cannot check the private update feed right now.</string>
     <string name="update_dialog_download_action">Download update</string>
-    <string name="update_dialog_install_action">Install update</string>
-    <string name="update_dialog_check_action">Check again</string>
     <string name="update_dialog_done_action">Done</string>
     <string name="update_download_failed">Download failed. Please try again.</string>
     <string name="update_download_invalid">The downloaded update file is invalid.</string>
     <string name="update_install_permission_required">Install permission is required to update from this private APK source.</string>
-    <string name="update_open_install_settings">Open settings</string>
-    <string name="update_download_in_progress">Downloading update…</string>
-    <string name="update_manifest_missing_url">No private update feed is configured for this build.</string>
     <string name="update_release_notes_label">Release notes</string>
     <string name="update_published_label">Published</string>
 
@@ -827,8 +767,6 @@ Unexplained: %4$s %5$s</string>
     <string name="private_build_expiry_dialog_expired_title">This version has expired</string>
     <string name="private_build_expiry_dialog_expired_message">This Kisab version has expired. You can still view your farms and export a backup. Install a newer version to add or change records.</string>
     <string name="private_build_expiry_update_action">How to update</string>
-    <string name="private_build_expiry_update_info_title">Update Kisab</string>
-    <string name="private_build_expiry_update_info_message">Install a newer Kisab APK from the same private distribution channel that provided this build. Your farm data stays on this device when you update.</string>
     <string name="private_build_expiry_blocked_toast">This Kisab version has expired. You can view and back up data, but editing is turned off until you update.</string>
     <string name="private_build_expiry_about_line_format">This build expires on %1$s.</string>
     <string name="private_build_expiry_about_expired">This build has expired. Viewing and backup still work.</string>
@@ -847,6 +785,5 @@ Unexplained: %4$s %5$s</string>
     <string name="notification_channel_reminders_description">Backup and other non-urgent operational reminders.</string>
 
     <string name="item_library_choose_suggestion">Choose from library (optional)</string>
-    <string name="item_library_general_suggestions">General suggestions</string>
 
 </resources>

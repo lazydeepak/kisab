@@ -15,7 +15,7 @@
         android:minHeight="56dp"
         android:orientation="horizontal"
         android:paddingStart="16dp"
-        android:paddingEnd="8dp">
+        android:paddingEnd="@dimen/spacing_8dp">
 
         <ImageView
             android:id="@+id/shellLogo"
@@ -48,7 +48,7 @@
             android:clickable="false"
             android:contentDescription="@string/farm_switcher_content_description"
             android:focusable="false"
-            android:padding="6dp"
+            android:padding="@dimen/spacing_6dp"
             android:src="@drawable/ic_arrow_drop_down"
             android:visibility="gone"
             app:tint="@android:color/white" />
@@ -104,6 +104,7 @@
 
             <EditText
                 android:id="@+id/farmNameInput"
+                android:autofillHints="none"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -275,6 +276,7 @@
                     android:orientation="vertical">
 
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
@@ -286,7 +288,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_metric_tile"
                             android:orientation="vertical"
-                            android:padding="8dp">
+                            android:padding="@dimen/spacing_8dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -311,7 +313,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_metric_tile"
                             android:orientation="vertical"
-                            android:padding="8dp">
+                            android:padding="@dimen/spacing_8dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -331,6 +333,7 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -343,7 +346,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_metric_tile"
                             android:orientation="vertical"
-                            android:padding="8dp">
+                            android:padding="@dimen/spacing_8dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -369,7 +372,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_metric_tile"
                             android:orientation="vertical"
-                            android:padding="8dp"
+                            android:padding="@dimen/spacing_8dp"
                             android:visibility="gone">
 
                             <TextView
@@ -623,6 +626,7 @@
 
                 <EditText
                     android:id="@+id/transactionAmountInput"
+                    android:autofillHints="none"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -652,6 +656,7 @@
 
                 <EditText
                     android:id="@+id/transactionDescriptionInput"
+                    android:autofillHints="none"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -786,6 +791,7 @@
 
                 <EditText
                     android:id="@+id/entryLabelInput"
+                    android:autofillHints="none"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -794,6 +800,7 @@
 
                 <EditText
                     android:id="@+id/entryQuantityInput"
+                    android:autofillHints="none"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -865,6 +872,7 @@
                     <!-- Search Input -->
                     <EditText
                         android:id="@+id/khataSearchInput"
+                        android:autofillHints="none"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_metric_tile"
@@ -878,6 +886,7 @@
 
                     <!-- Summary Cards: Total to receive & Total to pay -->
                     <LinearLayout
+                        android:baselineAligned="false"
                         android:id="@+id/hisabSummaryContainer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -1074,7 +1083,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:paddingTop="8dp"
+                        android:paddingTop="@dimen/spacing_8dp"
                         android:text="@string/trades_section"
                         android:textSize="@dimen/text_size_title"
                         android:textStyle="bold"
@@ -1341,6 +1350,7 @@
 
                     <EditText
                         android:id="@+id/tradeTotalInput"
+                        android:autofillHints="none"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -1411,6 +1421,7 @@
 
                     <EditText
                         android:id="@+id/tradePaidInput"
+                        android:autofillHints="none"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -1421,6 +1432,7 @@
 
                     <EditText
                         android:id="@+id/tradeDescriptionInput"
+                        android:autofillHints="none"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -1547,6 +1559,7 @@
 
                     <EditText
                         android:id="@+id/settlementAmountInput"
+                        android:autofillHints="none"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -1590,6 +1603,7 @@
 
                     <EditText
                         android:id="@+id/settlementNoteInput"
+                        android:autofillHints="none"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -1694,6 +1708,7 @@
 
                 <EditText
                     android:id="@+id/partyNameInput"
+                    android:autofillHints="name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -1719,6 +1734,7 @@
 
                 <EditText
                     android:id="@+id/partyContactInput"
+                    android:autofillHints="phone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -1737,6 +1753,7 @@
 
                 <EditText
                     android:id="@+id/partyNotesInput"
+                    android:autofillHints="none"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -2611,6 +2628,7 @@
 
                 <EditText
                     android:id="@+id/addFarmNameInput"
+                    android:autofillHints="none"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -2913,10 +2931,10 @@
         android:orientation="horizontal"
         android:baselineAligned="false"
         android:elevation="8dp"
-        android:paddingStart="8dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="6dp">
+        android:paddingStart="@dimen/spacing_8dp"
+        android:paddingTop="@dimen/spacing_6dp"
+        android:paddingEnd="@dimen/spacing_8dp"
+        android:paddingBottom="@dimen/spacing_6dp">
 
         <LinearLayout
             android:id="@+id/navTodayItem"
@@ -2933,7 +2951,7 @@
             android:importantForAccessibility="yes"
             android:minHeight="64dp"
             android:orientation="vertical"
-            android:padding="6dp">
+            android:padding="@dimen/spacing_6dp">
 
             <ImageView
                 android:layout_width="24dp"
@@ -2970,7 +2988,7 @@
             android:importantForAccessibility="yes"
             android:minHeight="64dp"
             android:orientation="vertical"
-            android:padding="6dp">
+            android:padding="@dimen/spacing_6dp">
 
             <ImageView
                 android:layout_width="24dp"
@@ -3006,7 +3024,7 @@
             android:importantForAccessibility="yes"
             android:minHeight="72dp"
             android:orientation="vertical"
-            android:padding="4dp">
+            android:padding="@dimen/spacing_4dp">
 
             <ImageView
                 android:layout_width="44dp"
@@ -3014,7 +3032,7 @@
                 android:background="@drawable/record_action_button_background"
                 android:contentDescription="@string/nav_record"
                 android:duplicateParentState="true"
-                android:padding="9dp"
+                android:padding="@dimen/spacing_9dp"
                 android:src="@drawable/ic_nav_record"
                 app:tint="@color/recordActionContent" />
 
@@ -3045,7 +3063,7 @@
             android:importantForAccessibility="yes"
             android:minHeight="64dp"
             android:orientation="vertical"
-            android:padding="6dp">
+            android:padding="@dimen/spacing_6dp">
 
             <ImageView
                 android:layout_width="24dp"
@@ -3082,7 +3100,7 @@
             android:importantForAccessibility="yes"
             android:minHeight="64dp"
             android:orientation="vertical"
-            android:padding="6dp">
+            android:padding="@dimen/spacing_6dp">
 
             <ImageView
                 android:layout_width="24dp"

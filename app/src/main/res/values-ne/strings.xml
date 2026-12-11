@@ -13,12 +13,9 @@
     <string name="export_backup_action">ब्याकअप निर्यात गर्नुहोस्</string>
     <string name="import_backup_action">ब्याकअप आयात गर्नुहोस्</string>
 
-    <string name="overview_balance_format">बाँकी रकम: %1$s</string>
     <string name="overview_income_format">आम्दानी: %1$s</string>
     <string name="overview_expenses_format">खर्च: %1$s</string>
-    <string name="first_action_prompt">आज फार्ममा भएको काम अभिलेख गर्न माथिको दैनिक काम रोज्नुहोस्।</string>
     <string name="record_income_action">आम्दानी अभिलेख गर्नुहोस्</string>
-    <string name="record_expense_action">खर्च अभिलेख गर्नुहोस्</string>
     <string name="quick_sale_action">बेचेँ</string>
     <string name="received_money_action">पैसा पाएँ</string>
     <string name="quick_sale_title">छिटो बिक्री</string>
@@ -47,7 +44,6 @@
     <string name="quick_sale_sell_again">फेरि बेच्ने</string>
     <string name="quick_sale_sell_again_message">बिक्री राखियो। यही ग्राहक र उत्पादनको अर्को बिक्री राख्ने?</string>
     <string name="quick_sale_no_customers">बिक्री राख्नुअघि हिसाब-किताबमा ग्राहक थप्नुहोस्।</string>
-    <string name="quick_sale_no_products">बिक्री राख्न पहिलो उत्पादन थप्नुहोस्।</string>
     <string name="quick_sale_product_name">उत्पादनको नाम</string>
     <string name="quick_sale_product_name_required">उत्पादनको नाम लेख्नुहोस्।</string>
     <string name="quick_sale_product_name_exists">यो नाम भएको उत्पादन पहिले नै छ।</string>
@@ -71,7 +67,6 @@
     <string name="supplier_payment_action">पैसा तिरेँ</string>
     <string name="other_income_action">अन्य आम्दानी</string>
     <string name="other_expense_action">अन्य खर्च</string>
-    <string name="supplier_purchase_supplier">आपूर्तिकर्ता</string>
     <string name="supplier_add">आपूर्तिकर्ता थप्नुहोस्</string>
     <string name="supplier_payment_title">पैसा तिरेँ</string>
     <string name="supplier_payment_balance_format">तिर्न बाँकी: %1$s</string>
@@ -80,14 +75,11 @@
     <string name="supplier_payment_failed">आपूर्तिकर्ताको भुक्तानी राख्न सकिएन।</string>
     <string name="supplier_no_balance">यस आपूर्तिकर्तालाई तिर्न बाँकी छैन।</string>
     <string name="supplier_overpayment">पाएको भुक्तानी तिर्न बाँकी रकमभन्दा बढी छ।</string>
-    <string name="other_entries_action">अन्य अभिलेख देखाउनुहोस्</string>
-    <string name="hide_other_entries_action">अन्य अभिलेख लुकाउनुहोस्</string>
     <string name="supply_usage_action">प्रयोग गरेँ</string>
     <string name="supply_stock_action">बाँकी</string>
     <string name="supply_purchase_title">किनेँ</string>
     <string name="supply_usage_title">प्रयोग गरेँ</string>
     <string name="supply_stock_title">सामान</string>
-    <string name="supply_name">सामान</string>
     <string name="supply_quantity">मात्रा</string>
     <string name="supply_cost">जम्मा खर्च</string>
     <string name="supplier_payment_state_paid">पूरै तिरेँ</string>
@@ -120,7 +112,6 @@
     <string name="supply_unit_muri">मुरी</string>
     <string name="production_action">उत्पादन</string>
     <string name="production_title">उत्पादन</string>
-    <string name="production_today_title">आजको उत्पादन</string>
     <string name="production_product">उत्पादन</string>
     <string name="production_quantity">मात्रा</string>
     <string name="production_morning">बिहान</string>
@@ -136,9 +127,6 @@
     <string name="production_delete_title">उत्पादन रेकर्ड हटाउने?</string>
     <string name="production_delete_message">यसले यही उत्पादन रेकर्ड मात्र हटाउँछ।</string>
     <string name="production_delete">हटाउनुहोस्</string>
-    <string name="production_total_format">%1$s
-जम्मा %2$s</string>
-    <string name="production_record_format">%1$s: %2$s %3$s</string>
     <string name="production_allocate">उत्पादन प्रयोग</string>
     <string name="production_allocate_title">उत्पादन प्रयोग</string>
     <string name="production_allocation_note">टिप्पणी (वैकल्पिक)</string>
@@ -217,7 +205,6 @@
     <string name="action_ok">ठिक छ</string>
     <string name="action_done">सम्पन्न</string>
 
-    <string name="recent_transactions_section">हालैका लेनदेनहरू</string>
     <string name="recent_transaction_accessibility_format">%1$s, %2$s, %3$s</string>
 
     <string name="farm_tools_section">फार्म उपकरणहरू</string>
@@ -237,7 +224,6 @@
     <string name="toast_transaction_created">लेनदेन सिर्जना भयो</string>
     <string name="toast_transaction_updated">लेनदेन अद्यावधिक भयो</string>
     <string name="toast_transaction_deleted">लेनदेन मेटियो</string>
-    <string name="toast_farm_restored">फार्म पुनर्स्थापित भयो</string>
 
     <string name="dialog_delete_transaction_title">लेनदेन मेटाउनुहोस्</string>
     <string name="dialog_delete_transaction_message">के यो लेनदेन स्थायी रूपमा मेटाउने?</string>
@@ -259,14 +245,9 @@
     <string name="action_add_imported_farm">फार्म थप्नुहोस्</string>
     <string name="toast_farm_updated_from_backup">ब्याकअपबाट फार्म अद्यावधिक भयो</string>
     <string name="toast_farm_added_from_backup">ब्याकअपबाट फार्म थपियो</string>
-    <string name="dialog_replace_farm_title">यो फार्म आयात गर्ने?</string>
     <string name="dialog_import_backup_message_format">%1$s को ब्याकअप आयात गर्ने?\n\n%2$s\n\n%3$s</string>
-    <string name="dialog_import_replace_existing_note">यो फार्म यस उपकरणमा पहिले नै छ। आयातले त्यही फार्म मात्र अद्यावधिक गर्नेछ। अन्य फार्महरू परिवर्तन हुँदैनन्।</string>
-    <string name="dialog_import_add_new_note">यो फार्म यस उपकरणमा नयाँ हो। आयातले यसलाई अर्को फार्मका रूपमा थप्नेछ। अन्य फार्महरू परिवर्तन हुँदैनन्।</string>
-    <string name="action_import_farm">फार्म आयात गर्नुहोस्</string>
     <string name="action_delete">मेटाउनुहोस्</string>
     <string name="action_cancel">रद्द गर्नुहोस्</string>
-    <string name="action_replace_farm">फार्म प्रतिस्थापन गर्नुहोस्</string>
     <string name="action_discard">त्याग्नुहोस्</string>
     <string name="action_keep_editing">सम्पादन जारी राख्नुहोस्</string>
     <string name="discard_changes_title">परिवर्तनहरू त्याग्ने?</string>
@@ -288,8 +269,6 @@
     <string name="error_current_farm_missing">पहिले फार्म सिर्जना गर्नुहोस्</string>
     <string name="error_unexpected">केही अप्रत्याशित त्रुटि भयो। फेरि प्रयास गर्नुहोस्।</string>
 
-    <string name="nav_home">गृह</string>
-    <string name="nav_hisab_kitab">हिसाब-किताब</string>
     <string name="nav_hisab">हिसाब</string>
     <string name="nav_settings">सेटिङहरू</string>
     <string name="nav_today">आज</string>
@@ -328,24 +307,12 @@
     <string name="record_sheet_supplies">सामान</string>
     <string name="record_sheet_other_money">अन्य पैसा</string>
     <string name="record_sheet_cancel">रद्द गर्नुहोस्</string>
-    <string name="record_sale_title">बिक्री</string>
-    <string name="record_sale_save_action">बिक्री राख्नुहोस्</string>
-    <string name="record_purchase_save_action">खरिद राख्नुहोस्</string>
-    <string name="record_received_save_action">पैसा राख्नुहोस्</string>
-    <string name="record_payment_save_action">भुक्तानी राख्नुहोस्</string>
-    <string name="record_usage_save_action">प्रयोग राख्नुहोस्</string>
-    <string name="record_production_save_action">उत्पादन राख्नुहोस्</string>
-    <string name="record_full_cash">पूरै पैसा आयो</string>
-    <string name="record_credit">उधार</string>
-    <string name="record_partial">केही पैसा आयो</string>
     <string name="record_change_date_time">मिति वा समय बदल्नुहोस्</string>
-    <string name="record_remaining_due_format">बाँकी: %1$s</string>
 
     <string name="farm_work_production_section">उत्पादन</string>
     <string name="farm_work_supplies_section">सामान</string>
     <string name="farm_work_where_went">कहाँ गयो?</string>
     <string name="farm_work_sold_label">बेचेको: %1$s</string>
-    <string name="farm_work_allocated_label">प्रयोग: %1$s</string>
     <string name="farm_work_unexplained_label">नखुलेको: %1$s</string>
     <string name="farm_work_over_allocated_label">बढी आवंटन: %1$s</string>
     <string name="farm_work_unit_mismatch">रेकर्डमा इकाई मिलेको छैन</string>
@@ -487,26 +454,18 @@
     <string name="toast_settlement_deleted">भुक्तानी मेटियो</string>
 
     <string name="edit_party_action">पार्टी सम्पादन गर्नुहोस्</string>
-    <string name="payment_received_label">भुक्तानी प्राप्त भयो</string>
-    <string name="payment_made_label">भुक्तानी गरियो</string>
     <string name="party_khata_history_label">खाता</string>
     <string name="party_khata_empty">यस पार्टीसँग अहिलेसम्म कुनै हिसाब-किताब रेकर्ड छैन।\nखाता सुरु गर्न बिक्री वा खरिद रेकर्ड गर्नुहोस्।</string>
-    <string name="ledger_entry_header_format">%1$s — %2$s</string>
     <string name="ledger_entry_balance_after_format">पछि: %1$s</string>
     <string name="net_position_format">कुल स्थिति: %1$s</string>
     <string name="you_should_receive_format">तपाईंले %1$s प्राप्त गर्नुपर्ने।</string>
     <string name="you_should_pay_format">तपाईंले %1$s तिर्नुपर्ने।</string>
     <string name="net_settled_label">मिलान भयो</string>
 
-    <string name="financial_overview_section">वित्तीय अवलोकन</string>
     <string name="overview_period_label">अवधि</string>
     <string name="period_this_month">यो महिना</string>
     <string name="period_last_30_days">पछिल्लो ३० दिन</string>
     <string name="period_all_time">सबै समय</string>
-    <string name="cash_activity_section">नगद गतिविधि</string>
-    <string name="trade_activity_section">बिक्री/खरिद र भुक्तानी</string>
-    <string name="current_position_section">हालको स्थिति</string>
-    <string name="monthly_trend_section">मासिक प्रवृत्ति</string>
     <string name="overview_cash_net_format">खुद: %1$s</string>
     <string name="overview_sales_format">बिक्री: %1$s</string>
     <string name="overview_purchases_format">खरिद: %1$s</string>
@@ -648,17 +607,13 @@
     <string name="farm_inactive_status">यो फार्म सक्रिय छैन</string>
     <string name="switch_to_farm_action">यो फार्ममा स्विच गर्नुहोस्</string>
     <string name="toast_farm_switched">फार्म स्विच भयो</string>
-    <string name="farm_row_subtitle_format">%1$s · %2$s</string>
-    <string name="farm_row_active_subtitle_format">%1$s · सक्रिय</string>
 
     <string name="farm_activities_section">फार्मका क्रियाकलापहरू</string>
-    <string name="farm_activities_label">क्रियाकलापहरू</string>
     <string name="farm_activities_prompt">तपाईंको फार्मले के गर्छ?</string>
     <string name="farm_activities_none_text">केही छैन — सामान्य फार्म</string>
     <string name="farm_activities_choose_action">क्रियाकलाप छान्नुहोस्</string>
     <string name="farm_activities_change_action">क्रियाकलाप परिवर्तन गर्नुहोस्</string>
     <string name="farm_activities_dialog_title">फार्मका क्रियाकलापहरू छान्नुहोस्</string>
-    <string name="farm_activities_dialog_body">तपाईंको फार्मले गर्ने सबै काम छान्नुहोस्। यो पछि परिवर्तन गर्न सकिन्छ।</string>
     <string name="farm_activities_disabled_note">रोकिएका क्रियाकलापका पुराना अभिलेख र रकमहरू रहन्छन्।</string>
     <string name="activity_crops">बाली / कृषि</string>
     <string name="activity_vegetables">तरकारी</string>
@@ -670,10 +625,6 @@
     <string name="activity_fishery">माछापालन</string>
     <string name="activity_other">अन्य कृषि</string>
     <string name="activity_general">सामान्य (पूरै फार्म)</string>
-    <string name="farm_activities_enabled_label">अहिले चलिरहेका</string>
-    <string name="farm_activities_disabled_label">रोकिएका</string>
-    <string name="farm_activity_disable_action">रोक्नुहोस्</string>
-    <string name="farm_activity_enable_action">फेरि चालू गर्नुहोस्</string>
     <string name="farm_activity_enabled_format">%1$s — चालू छ</string>
     <string name="farm_activity_disabled_format">%1$s — रोकिएको</string>
     <string name="farm_activities_empty_text">कुनै क्रियाकलाप छानिएको छैन। यो फार्मले सबै अभिलेख सामान्य फार्म-व्यापी रूपमा राख्छ।</string>
@@ -684,9 +635,6 @@
     <string name="transaction_activity_label">क्रियाकलाप</string>
     <string name="transaction_activity_general_option">सामान्य (पूरै फार्म)</string>
     <string name="transaction_row_with_activity_format">- %1$s | %2$s | %3$s | %4$s | %5$s | %6$s</string>
-    <string name="toast_activities_updated">फार्मका क्रियाकलापहरू अद्यावधिक भए</string>
-    <string name="toast_activity_disabled">क्रियाकलाप रोकियो। पुराना अभिलेखहरू रहन्छन्।</string>
-    <string name="toast_activity_enabled">क्रियाकलाप चालू भयो</string>
 
     <string name="settings_account_section">खाता</string>
     <string name="settings_account_status_local_only">स्थानीय मात्र</string>
@@ -716,7 +664,6 @@
 
     <string name="settings_app_section">एप</string>
     <string name="settings_appearance_section">देखावट</string>
-    <string name="settings_farm_section">फार्म</string>
     <string name="settings_data_section">डेटा</string>
     <string name="settings_about_section">बारेमा</string>
 
@@ -737,7 +684,6 @@
     <string name="settings_rename_farm_action">नाम बदल्नुहोस्</string>
     <string name="dialog_rename_farm_title">फार्मको नाम बदल्ने?</string>
     <string name="toast_farm_renamed">फार्मको नाम बदलियो</string>
-    <string name="settings_no_farm_gentle">अहिलेसम्म फार्म छैन। पहिले गृह ट्याबमा फार्म सिर्जना गर्नुहोस्।</string>
 
     <string name="settings_data_offline_note">किसाबले तपाईंको फार्म डेटा यही उपकरणमा राख्छ। प्रतिलिपि राख्न ब्याकअप निर्यात गर्नुहोस्।</string>
     <string name="settings_data_no_farm_note">ब्याकअप निर्यात गर्न गृह ट्याबमा फार्म सिर्जना गर्नुहोस्।</string>
@@ -760,7 +706,6 @@
     <string name="dialog_reset_typed_title">रिसेट पुष्टि गर्नुहोस्</string>
     <string name="dialog_reset_typed_message">फार्मका सबै अभिलेख स्थायी रूपमा मेटाउन RESET टाइप गर्नुहोस्। यो रद्द गर्न सकिँदैन।</string>
     <string name="dialog_delete_farm_title">फार्म मेटाउने?</string>
-    <string name="dialog_delete_farm_message">यसले फार्म र यसका सबै डेटा स्थायी रूपमा मेटाउँछ, जसमा फार्मको नाम र मुद्रा पनि समावेश छ। पहिले निर्यात गरिएका ब्याकअप फाइलहरूमा असर पर्दैन।\n\nयो रद्द गर्न सकिँदैन।</string>
     <string name="dialog_delete_farm_typed_message">यो फार्म स्थायी रूपमा मेटाउन DELETE टाइप गर्नुहोस्। यो रद्द गर्न सकिँदैन।</string>
     <string name="dialog_delete_farm_typed_title">मेटाउने पुष्टि गर्नुहोस्</string>
     <string name="dialog_delete_backup_gate_title">मेटाउनुअघि ब्याकअप गर्ने?</string>
@@ -792,15 +737,10 @@
     <string name="update_dialog_no_update_message">तपाईंको किसाब संस्करण नवीनतम छ।</string>
     <string name="update_dialog_unable_to_check_message">यो निजी अद्यावधिक फिड जाँच गर्न सकिएन।</string>
     <string name="update_dialog_download_action">अद्यावधिक डाउनलोड गर्नुहोस्</string>
-    <string name="update_dialog_install_action">अद्यावधिक जडान गर्नुहोस्</string>
-    <string name="update_dialog_check_action">फेरि जाँच गर्नुहोस्</string>
     <string name="update_dialog_done_action">भयो</string>
     <string name="update_download_failed">डाउनलोड असफल भयो। फेरि प्रयास गर्नुहोस्।</string>
     <string name="update_download_invalid">डाउनलोड गरिएको अद्यावधिक फाइल अमान्य छ।</string>
     <string name="update_install_permission_required">यो निजी APK स्रोतबाट अद्यावधिक गर्न इन्स्टल अनुमति आवश्यक छ।</string>
-    <string name="update_open_install_settings">सेटिङ खोल्नुहोस्</string>
-    <string name="update_download_in_progress">अद्यावधिक डाउनलोड हुँदैछ…</string>
-    <string name="update_manifest_missing_url">यो बिल्डका लागि कुनै निजी अद्यावधिक फिड कन्फिगर गरिएको छैन।</string>
     <string name="update_release_notes_label">रिलिज नोट</string>
     <string name="update_published_label">प्रकाशित</string>
 
@@ -822,8 +762,6 @@
     <string name="private_build_expiry_dialog_expired_title">यो संस्करणको म्याद सकियो</string>
     <string name="private_build_expiry_dialog_expired_message">यो किसाब संस्करणको म्याद सकिएको छ। तपाईं अझै फार्म हेर्न र ब्याकअप निर्यात गर्न सक्नुहुन्छ। रेकर्ड थप्न वा परिवर्तन गर्न नयाँ संस्करण जडान गर्नुहोस्।</string>
     <string name="private_build_expiry_update_action">कसरी अद्यावधिक गर्ने</string>
-    <string name="private_build_expiry_update_info_title">किसाब अद्यावधिक गर्नुहोस्</string>
-    <string name="private_build_expiry_update_info_message">यो बिल्ड जुन निजी वितरण मार्गबाट आएको थियो, त्यहीबाट नयाँ किसाब APK जडान गर्नुहोस्। अद्यावधिक गर्दा तपाईंको फार्म डेटा यसै उपकरणमा रहन्छ।</string>
     <string name="private_build_expiry_blocked_toast">यो किसाब संस्करणको म्याद सकिएको छ। डेटा हेर्न र ब्याकअप गर्न सकिन्छ, तर अद्यावधिक नगरेसम्म सम्पादन बन्द छ।</string>
     <string name="private_build_expiry_about_line_format">यो बिल्ड %1$s मा सकिन्छ।</string>
     <string name="private_build_expiry_about_expired">यो बिल्डको म्याद सकिएको छ। हेर्ने र ब्याकअप अझै काम गर्छ।</string>
@@ -842,6 +780,5 @@
     <string name="notification_channel_reminders_description">ब्याकअप र अन्य गैर-जरुरी सञ्चालन सम्झनाहरू।</string>
 
     <string name="item_library_choose_suggestion">लाइब्रेरीबाट छान्नुहोस् (ऐच्छिक)</string>
-    <string name="item_library_general_suggestions">सामान्य सुझावहरू</string>
 
 </resources>
