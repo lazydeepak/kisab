@@ -48,6 +48,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.LinearLayoutCompat
@@ -162,6 +163,7 @@ import java.time.OffsetDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import java.io.File
 import java.time.format.DateTimeFormatter
 import java.math.BigDecimal
 import java.text.DecimalFormatSymbols
@@ -398,6 +400,7 @@ class FarmActivity : AppCompatActivity() {
 
     private lateinit var settingsDataNoFarmText: TextView
     private lateinit var settingsExportBackupButton: Button
+    private lateinit var settingsShareBackupButton: Button
     private lateinit var settingsImportBackupButton: Button
     private lateinit var settingsAboutSection: View
     private lateinit var settingsAboutVersionText: TextView
@@ -492,6 +495,7 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var entryQuantityInput: EditText
     private lateinit var addEntryButton: Button
     private lateinit var exportBackupButton: Button
+    private lateinit var shareBackupButton: Button
     private lateinit var importBackupButton: Button
     private lateinit var farmerOverviewMonthButton: Button
     private lateinit var farmWorkProductionButton: Button
@@ -1075,6 +1079,7 @@ class FarmActivity : AppCompatActivity() {
         deletePartyButton = findViewById(R.id.deletePartyButton)
         settingsDataNoFarmText = findViewById(R.id.settingsDataNoFarmText)
         settingsExportBackupButton = findViewById(R.id.settingsExportBackupButton)
+        settingsShareBackupButton = findViewById(R.id.settingsShareBackupButton)
         settingsImportBackupButton = findViewById(R.id.settingsImportBackupButton)
         settingsAboutSection = findViewById(R.id.settingsAboutSection)
         settingsAboutVersionText = findViewById(R.id.settingsAboutVersionText)
@@ -1166,6 +1171,7 @@ class FarmActivity : AppCompatActivity() {
         entryQuantityInput = findViewById(R.id.entryQuantityInput)
         addEntryButton = findViewById(R.id.addEntryButton)
         exportBackupButton = findViewById(R.id.exportBackupButton)
+        shareBackupButton = findViewById(R.id.shareBackupButton)
         importBackupButton = findViewById(R.id.importBackupButton)
         farmerOverviewMonthButton = findViewById(R.id.farmerOverviewMonthButton)
         farmWorkProductionButton = findViewById(R.id.farmWorkProductionButton)
@@ -1356,6 +1362,7 @@ class FarmActivity : AppCompatActivity() {
         }
         addEntryButton.setOnClickListener { addEntry() }
         exportBackupButton.setOnClickListener { exportBackup() }
+        shareBackupButton.setOnClickListener { shareBackup() }
         importBackupButton.setOnClickListener { importBackup() }
         shellTitle.setOnClickListener { showFarmSwitcherDialog() }
         shellFarmSwitchIcon.setOnClickListener { showFarmSwitcherDialog() }
@@ -1422,6 +1429,7 @@ class FarmActivity : AppCompatActivity() {
             showSupplierPaymentDialog(partyId)
         }
         settingsExportBackupButton.setOnClickListener { exportBackup() }
+        settingsShareBackupButton.setOnClickListener { shareBackup() }
         settingsImportBackupButton.setOnClickListener { importBackup() }
         settingsAboutUpdateButton.setOnClickListener { checkForPrivateAppUpdate() }
         settingsNotificationsActionButton.setOnClickListener { onNotificationsActionClicked() }
@@ -4054,6 +4062,11 @@ class FarmActivity : AppCompatActivity() {
             hint = string(R.string.quick_sale_rate)
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
         }
+        val lastRateText = TextView(this).apply {
+            textSize = 13f
+            setTextColor(getColor(R.color.textSecondary))
+            setPadding(0, dp(2), 0, dp(2))
+        }
         val unitText = TextView(this).apply {
             textSize = 13f
             setTextColor(getColor(R.color.textSecondary))
@@ -4113,6 +4126,7 @@ class FarmActivity : AppCompatActivity() {
         content.addView(quantityInput)
         content.addView(unitText)
         content.addView(rateInput)
+        content.addView(lastRateText)
         content.addView(summaryTile)
         content.addView(paymentGroup)
         content.addView(partialInput)
@@ -4123,18 +4137,28 @@ class FarmActivity : AppCompatActivity() {
         fun selectedCustomer(): Party? = selectableCustomers.getOrNull(customerSpinner.selectedItemPosition)
         fun selectedProduct(): FarmProduct? = products.getOrNull(productSpinner.selectedItemPosition)
         fun refreshRateSuggestion() {
-            if (rateEdited) return
             val customerId = selectedCustomer()?.id
             val productId = selectedProduct()?.id ?: return
             val currentFarm = service.loadFarm(farmId) ?: return
-            val suggested = if (customerId != null) {
-                ProductSaleHistory.latestRateForCustomerAndProduct(currentFarm, customerId, productId)
-                    ?: ProductSaleHistory.latestRateForProduct(currentFarm, productId)
+            val latest = if (customerId != null) {
+                ProductSaleHistory.latestSaleRateForCustomerAndProduct(currentFarm, customerId, productId)
+                    ?: ProductSaleHistory.latestSaleRateForProduct(currentFarm, productId)
             } else {
-                ProductSaleHistory.latestRateForProduct(currentFarm, productId)
-            } ?: return
+                ProductSaleHistory.latestSaleRateForProduct(currentFarm, productId)
+            }
+            lastRateText.text = if (latest != null) {
+                string(
+                    R.string.quick_sale_last_rate_format,
+                    formatMoney(currentFarmCurrency(), latest.rateMinor),
+                    timePresentation.displayDate(presentationLocale, deviceZone, latest.occurredAt) +
+                        timePresentation.bsDateSuffix(presentationLocale, deviceZone, latest.occurredAt),
+                )
+            } else {
+                ""
+            }
+            if (rateEdited || latest == null) return
             suppressRateEdit = true
-            rateInput.setText(moneyFormatter.toEditFieldValue(presentationLocale, currentFarmCurrency(), suggested))
+            rateInput.setText(moneyFormatter.toEditFieldValue(presentationLocale, currentFarmCurrency(), latest.rateMinor))
             rateInput.setSelection(rateInput.text?.length ?: 0)
             suppressRateEdit = false
         }
@@ -6141,6 +6165,7 @@ class FarmActivity : AppCompatActivity() {
         val farm = currentFarmId?.let { service.loadFarm(it) }
         settingsDataNoFarmText.visibility = if (farm == null) View.VISIBLE else View.GONE
         settingsExportBackupButton.visibility = if (farm == null) View.GONE else View.VISIBLE
+        settingsShareBackupButton.visibility = if (farm == null) View.GONE else View.VISIBLE
         settingsImportBackupButton.visibility = View.VISIBLE
         settingsAboutVersionText.text = string(R.string.settings_about_version_format, appVersionName())
         settingsAboutUpdateStatusText.text = if (BuildConfig.PRIVATE_UPDATE_MANIFEST_URL.isBlank()) {
@@ -7139,14 +7164,36 @@ class FarmActivity : AppCompatActivity() {
         val backupContent = FarmBackupCodec.encode(farm)
         pendingExportFarmId = farmId
         pendingExportContent = backupContent
-        val safeName = farm.name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
-            .takeIf { it.isNotBlank() } ?: string(R.string.backup_filename_fallback)
+        val safeName = backupFileSafeName(farm.name)
         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "application/octet-stream"
             putExtra(Intent.EXTRA_TITLE, string(R.string.backup_filename_format, safeName))
         }
         createBackupDocumentLauncher.launch(intent)
+    }
+
+    private fun backupFileSafeName(farmName: String): String =
+        farmName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+            .takeIf { it.isNotBlank() } ?: string(R.string.backup_filename_fallback)
+
+    private fun shareBackup() {
+        val farmId = currentFarmId ?: return showMissingFarmMessage()
+        val farm = service.loadFarm(farmId) ?: return showMissingFarmMessage()
+        val backupContent = FarmBackupCodec.encode(farm)
+        val file = File(File(cacheDir, "backups").apply { mkdirs() }, string(R.string.backup_filename_format, backupFileSafeName(farm.name)))
+        runCatching {
+            file.writeText(backupContent, Charsets.UTF_8)
+            val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "application/json"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(intent, string(R.string.share_backup_action)))
+        }.onFailure {
+            showToast(R.string.share_backup_failed)
+        }
     }
 
     internal fun createBackupContentForCurrentFarm(): String? {

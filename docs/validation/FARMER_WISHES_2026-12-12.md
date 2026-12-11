@@ -20,8 +20,8 @@
 | W2 | "A khata I can show" — send party statement via WhatsApp/SMS | Khata screen exists; no share intent at all | **Phase 1 — implemented with this record** |
 | W3 | "Speak, don't type" + photo of bill | No speech recognition, no camera/attach anywhere | **Phase 6 (spike first)** |
 | W4 | "Who owes me, and when do I ask?" — due-date reminders | Notification foundation exists for backup reminders only; no due dates, no scheduling | **Phase 4** |
-| W5 | "Remember my last price" — per product/party rate memory + trend | Item library suggests products/supplies; no rate memory | **Phase 3** |
-| W6 | "Backup I can't lose" — send backup to family phone today | File export/import exists; no send-to-device flow | **Phase 3 (reuse Phase 1 share)** |
+| W5 | "Remember my last price" — per product/party rate memory + trend | Quick-sale rate prefill from last sale already existed (`ProductSaleHistory`); no visible hint/trend | **Phase 3 — implemented** (last-rate hint added; prefill pre-existed) |
+| W6 | "Backup I can't lose" — send backup to family phone today | File export/import exists; no send-to-device flow | **Phase 3 — implemented** (backup-file share via Phase 1 chooser pattern) |
 | W7 | "Season finished — tell me in farmer words" — one-tap season story | Hisab reports exist (M8); no single season summary | **Phase 5** |
 | W8 | "Interest without an argument" — sawa/byaj inside khata | Toolbox calculators exist; khata shows principal balances only | **Phase 4 (with due dates)** |
 
@@ -69,6 +69,16 @@ Gregorian — deliberate, to avoid silent date-entry errors).
   labels in en+ne; no stored-data migration.
 
 ### Phase 3 — Price memory + backup-file share
+
+**Status: implemented 2026-12-12.** Price memory: the quick-sale rate
+prefill (`ProductSaleHistory.latestRateForCustomerAndProduct` /
+`latestRateForProduct`) already existed; this phase adds the visible
+"Last rate: … on …" hint (with BS date) under the rate field, backed by
+new `LatestSaleRate` detail (rate + date + party) with domain tests.
+Backup share: "Share backup" buttons beside Export in both settings
+surfaces write the same `FarmBackupCodec` envelope to cache and send it
+via `ACTION_SEND`/`FileProvider` (application/json) to a family phone.
+Remaining: rate *trend* (last three rates) — hint shows the latest only.
 
 - Quick-sale: prefill/suggest the last rate for the chosen product+party
   from existing trade facts (no new storage).

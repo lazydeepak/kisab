@@ -11,6 +11,8 @@
     <string name="transaction_amount_hint">रकम</string>
     <string name="delete_transaction_action">मेटाउनुहोस्</string>
     <string name="export_backup_action">ब्याकअप निर्यात गर्नुहोस्</string>
+    <string name="share_backup_action">ब्याकअप पठाउनुहोस्</string>
+    <string name="share_backup_failed">ब्याकअप पठाउन सकिएन</string>
     <string name="import_backup_action">ब्याकअप आयात गर्नुहोस्</string>
 
     <string name="overview_income_format">आम्दानी: %1$s</string>
@@ -23,6 +25,7 @@
     <string name="quick_sale_product">उत्पादन</string>
     <string name="quick_sale_quantity">मात्रा</string>
     <string name="quick_sale_rate">प्रति एकाइ दर</string>
+    <string name="quick_sale_last_rate_format">पछिल्लो दर: %1$s, %2$s मा</string>
     <string name="quick_sale_total_format">जम्मा: %1$s</string>
     <string name="quick_sale_paid">पूरै पैसा आयो</string>
     <string name="quick_sale_credit">उधार</string>
