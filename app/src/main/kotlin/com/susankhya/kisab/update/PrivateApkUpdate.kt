@@ -237,13 +237,8 @@ class ApkDownloader(
 }
 
 class ApkInstaller(private val context: Context) {
-    fun hasInstallPermission(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.packageManager.canRequestPackageInstalls()
-        } else {
-            true
-        }
-    }
+    fun hasInstallPermission(): Boolean =
+        context.packageManager.canRequestPackageInstalls()
 
     fun openSettingsForInstallPermission() {
         val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {

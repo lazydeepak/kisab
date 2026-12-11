@@ -21,12 +21,16 @@ Accepted as-is for the current release; revisit with the next styling pass.
 Source: `docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md`.
 
 - **S1** — Add Farm screen: CREATE FARM dips below the IME top while the
-  farm-name field is focused. The form is a scrollable `ScrollView`, so the
-  button is reachable; not fixed because it matches standard scrollable-form
-  UX. Revisit if a farmer reports it.
-- **S2** — A handful of icon/utility views in `activity_shell.xml` use
-  hardcoded small paddings (4/6/8/9dp) instead of the `spacing_*` scale.
-  Clean-up candidate for a dedicated styling pass; no functional impact.
+  farm-name field is focused. Addressed 2026-12-12 by setting
+  `windowSoftInputMode="adjustResize"` on `FarmActivity` (the scrollable
+  form now resizes instead of panning). **Pending maintainer device
+  acceptance** — automated gates cannot validate IME layout; check on a
+  physical device that dialogs, bottom navigation, and record flows behave
+  with the keyboard open, and revert the manifest attribute if regressed.
+- **S2** — Resolved 2026-12-12: small paddings (4/6/8/9dp, 27 attributes
+  across six layout files) now use the `spacing_*` scale
+  (`spacing_6dp`/`spacing_9dp` added; previously unused spacing tokens
+  removed). Values unchanged.
 
 ## Account / Email OTP workstream — deferred / follow-up (post-PR #64)
 - F4 Bilingual review (Nepali): APPROVED 2026-09-13 by session authority. Confirmed new email/OTP strings (`values-ne:699-712`); pre-existing warning/critical title duplication (`values-ne:810/815`) accepted as-is for this release; `presentationLocale`/`deviceZone` unverified (no date tokens in `%1$s` message); 4 benign `SetTextI18n` (`FarmActivity.kt:3244,3388,4410,5287`) remain benign. Evidence: `docs/validation/ACCOUNT_BILINGUAL_GAP_RECONCILIATION.md`.
@@ -39,4 +43,4 @@ Source is consolidated on `main` at 0.3.0/code 6 with an annotated `v0.3.0` tag,
 
 ## Lint warning reduction (post-consolidation)
 
-`lintDebug` reports 0 errors but ~195 warnings under AGP 9.3 (UnusedResources remainder, ButtonStyle, Autofill, ApplySharedPref, …). Reduce opportunistically in dedicated styling/cleanup passes; do not mass-delete resources without a per-resource reference audit (some are reached dynamically or via tools attributes). Evidence: [consolidated repo audit](validation/CONSOLIDATED_REPO_AUDIT_2026-12-12.md).
+`lintDebug` reports 0 errors but ~100 warnings under AGP 9.3 (down from ~195 after the 2026-12-12 reduction: UnusedResources, Autofill, ObsoleteSdkInt, DisableBaselineAlignment, and InlinedApi all brought to zero with per-resource reference audits). Remaining categories are intentional or separate decisions: ButtonStyle/ButtonOrder (accepted design-system buttons and dialog order), ApplySharedPref (deliberate `commit()` durability), UseKtx (style churn), SetTextI18n (needs format-string + human Nepali review), dependency/toolchain version notices (separate upgrade PRs), and structural layout notes (TooDeepLayout/TooManyViews/Overdraw/UseCompoundDrawables). Evidence: [consolidated repo audit](validation/CONSOLIDATED_REPO_AUDIT_2026-12-12.md).

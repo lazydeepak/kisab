@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 8-based scale + 4/2 for tight cases; matches observed dominant values: 8dp (89×), 16dp (36×), 12dp (25×), 4dp (25×), 24dp (10×) -->
-    <dimen name="spacing_2dp">2dp</dimen>
+    <!-- Spacing scale adopted for small paddings; semantic card/section/button tokens follow. -->
     <dimen name="spacing_4dp">4dp</dimen>
+    <dimen name="spacing_6dp">6dp</dimen>
     <dimen name="spacing_8dp">8dp</dimen>
-    <dimen name="spacing_10dp">10dp</dimen>
-    <dimen name="spacing_12dp">12dp</dimen>
-    <dimen name="spacing_16dp">16dp</dimen>
-    <dimen name="spacing_20dp">20dp</dimen>
-    <dimen name="spacing_24dp">24dp</dimen>
-    <dimen name="spacing_32dp">32dp</dimen>
+    <dimen name="spacing_9dp">9dp</dimen>
 
     <dimen name="card_padding">16dp</dimen>
     <dimen name="card_inner_padding">12dp</dimen>

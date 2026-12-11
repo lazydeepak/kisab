@@ -1,13 +1,12 @@
 package com.susankhya.kisab.notifications
 
-import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
 
 object NotificationPermission {
-    val PERMISSION: String = Manifest.permission.POST_NOTIFICATIONS
+    val PERMISSION: String = "android.permission.POST_NOTIFICATIONS"
 
     fun requiresRuntimePermission(): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
