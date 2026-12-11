@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.os.Build
+import android.speech.RecognizerIntent
 import android.provider.Settings
 import android.net.Uri
 import android.os.Bundle
@@ -572,6 +573,8 @@ class FarmActivity : AppCompatActivity() {
 
     private lateinit var createBackupDocumentLauncher: ActivityResultLauncher<Intent>
     private lateinit var openBackupDocumentLauncher: ActivityResultLauncher<Array<String>>
+    private lateinit var voiceInputLauncher: ActivityResultLauncher<Intent>
+    private var voiceTarget: EditText? = null
     private lateinit var pickContactLauncher: ActivityResultLauncher<Intent>
     private lateinit var languagePreferences: AppLanguagePreferences
     private lateinit var textSizePreferences: AppTextSizePreferences
@@ -653,6 +656,19 @@ class FarmActivity : AppCompatActivity() {
         backupFreshnessStore = SharedPreferencesBackupFreshnessStore(applicationContext)
         backupFreshness = BackupFreshnessChecker(backupFreshnessStore, clock)
         createFarmCurrencyCode = FarmCurrencies.defaultFor(Locale.getDefault())
+
+        voiceInputLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val target = voiceTarget
+            voiceTarget = null
+            if (result.resultCode == RESULT_OK && target != null) {
+                val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+                if (!spoken.isNullOrBlank()) {
+                    val normalized = normalizeSpokenNumberText(spoken)
+                    target.setText(normalized)
+                    target.setSelection(normalized.length)
+                }
+            }
+        }
 
         createBackupDocumentLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK) {
@@ -3803,6 +3819,25 @@ class FarmActivity : AppCompatActivity() {
         refresh()
     }
 
+    /**
+     * Voice dictation into [target] via the system recognizer intent in the
+     * app's presentation language. Intent-based (no RECORD_AUDIO permission;
+     * the system recognizer handles the microphone). Where no recognizer is
+     * available the launch fails gracefully with a toast.
+     */
+    private fun launchVoiceInput(target: EditText) {
+        voiceTarget = target
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, presentationLocale.toLanguageTag())
+            putExtra(RecognizerIntent.EXTRA_PROMPT, string(R.string.voice_input_prompt))
+        }
+        runCatching { voiceInputLauncher.launch(intent) }.onFailure {
+            voiceTarget = null
+            showToast(R.string.voice_not_available)
+        }
+    }
+
     private fun sharePartyKhata() {
         val farmId = currentFarmId ?: return
         val partyId = khataPartyId ?: return
@@ -4289,9 +4324,19 @@ class FarmActivity : AppCompatActivity() {
             hint = string(R.string.quick_sale_quantity)
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
         }
+        val quantityVoiceButton = Button(this).apply {
+            text = string(R.string.voice_input_action)
+            minHeight = dp(44)
+            setOnClickListener { launchVoiceInput(quantityInput) }
+        }
         val rateInput = EditText(this).apply {
             hint = string(R.string.quick_sale_rate)
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+        }
+        val rateVoiceButton = Button(this).apply {
+            text = string(R.string.voice_input_action)
+            minHeight = dp(44)
+            setOnClickListener { launchVoiceInput(rateInput) }
         }
         val lastRateText = TextView(this).apply {
             textSize = 13f
@@ -4391,8 +4436,10 @@ class FarmActivity : AppCompatActivity() {
         content.addView(labelText(R.string.transaction_activity_label))
         content.addView(saleActivitySpinner)
         content.addView(quantityInput)
+        content.addView(quantityVoiceButton)
         content.addView(unitText)
         content.addView(rateInput)
+        content.addView(rateVoiceButton)
         content.addView(lastRateText)
         content.addView(dueButton)
         content.addView(interestInput)

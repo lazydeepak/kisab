@@ -30,6 +30,9 @@
     <string name="interest_rate_hint">ब्याज दर %/वर्ष (ऐच्छिक)</string>
     <string name="error_interest_rate_invalid">ब्याज दर ० देखि १०० बीच लेख्नुहोस्</string>
     <string name="quick_sale_last_rate_format">पछिल्लो दर: %1$s, %2$s मा</string>
+    <string name="voice_input_action">बोल्नुहोस्</string>
+    <string name="voice_input_prompt">अहिले बोल्नुहोस्</string>
+    <string name="voice_not_available">यस डिभाइसमा भ्वाइस इनपुट उपलब्ध छैन</string>
     <string name="quick_sale_total_format">जम्मा: %1$s</string>
     <string name="quick_sale_paid">पूरै पैसा आयो</string>
     <string name="quick_sale_credit">उधार</string>

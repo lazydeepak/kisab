@@ -133,6 +133,17 @@ are a possible follow-up, not in this slice.
 
 ### Phase 6 — Voice entry spike, then photo attach
 
+**Status: voice implemented 2026-12-12 (quick-sale fields); photo attach
+is the next slice.** Spike findings: the intent-based recognizer
+(`ACTION_RECOGNIZE_SPEECH`, app presentation language) needs no
+RECORD_AUDIO permission and degrades gracefully where no speech service
+exists — chosen over the direct SpeechRecognizer API (permission +
+device-dependent on-device packs). Caveat: recognition quality/offline
+behavior depends on the device's speech service (some devices use a
+network recognizer); dictation is always user-initiated and the farmer
+edits before saving. Devanagari digits in transcripts are normalized to
+ASCII for numeric fields (pure helper + tests).
+
 - **Spike first:** `ne-NP` speech recognition availability/offline
   behavior on target devices (on-device recognizer API 31+ vs
   network recognizer — charter is offline-first; a network-only path
