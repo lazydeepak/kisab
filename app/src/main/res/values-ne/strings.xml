@@ -50,6 +50,7 @@
     <string name="quick_sale_no_products">बिक्री राख्न पहिलो उत्पादन थप्नुहोस्।</string>
     <string name="quick_sale_product_name">उत्पादनको नाम</string>
     <string name="quick_sale_product_name_required">उत्पादनको नाम लेख्नुहोस्।</string>
+    <string name="quick_sale_product_name_exists">यो नाम भएको उत्पादन पहिले नै छ।</string>
     <string name="quick_sale_product_added">उत्पादन थपियो</string>
     <string name="quick_sale_quantity_invalid">सही सकारात्मक मात्रा लेख्नुहोस्।</string>
     <string name="quick_sale_rate_invalid">सही सकारात्मक दर लेख्नुहोस्।</string>
@@ -310,8 +311,8 @@
     <string name="today_expenses_label">खर्च</string>
     <string name="today_credit_sales_label">उधार बिक्री</string>
     <string name="today_money_attention_title">पैसाको अवस्था (खाता)</string>
-    <string name="today_receivable_label">लिन बाँकी (ग्राहकबाट)</string>
-    <string name="today_payable_label">तिर्न बाँकी (आपूर्तिकर्तालाई)</string>
+    <string name="today_receivable_label">लिन बाँकी</string>
+    <string name="today_payable_label">तिर्न बाँकी</string>
     <string name="today_view_khata_action">खाता हेर्नुहोस्</string>
     <string name="today_khata_settled">सबै हिसाब चुक्ता छ (लिन वा तिर्न बाँकी केही छैन)।</string>
     <string name="today_farm_status_title">फार्मको स्थिति</string>
@@ -346,6 +347,8 @@
     <string name="farm_work_sold_label">बेचेको: %1$s</string>
     <string name="farm_work_allocated_label">प्रयोग: %1$s</string>
     <string name="farm_work_unexplained_label">नखुलेको: %1$s</string>
+    <string name="farm_work_over_allocated_label">बढी आवंटन: %1$s</string>
+    <string name="farm_work_unit_mismatch">रेकर्डमा इकाई मिलेको छैन</string>
     <string name="farm_work_all_explained">सबै उत्पादनको हिसाब मिल्यो</string>
     <string name="farm_work_record_production_action">उत्पादन लेख्नुहोस्</string>
     <string name="farm_work_explain_production_action">प्रयोग देखाउनुहोस्</string>
@@ -369,7 +372,7 @@
     <string name="settings_action">सेटिङहरू</string>
 
     <string name="parties_section">पार्टीहरू</string>
-    <string name="parties_empty">अहिलेसम्म कुनै पार्टी छैन। तपाईंले व्यवहार गर्ने व्यक्ति र व्यवसायहरू थप्नुहोस्।</string>
+    <string name="parties_empty">अहिलेसम्म कुनै पार्टी छैन।</string>
     <string name="add_party_action">पार्टी थप्नुहोस्</string>
     <string name="khata_search_hint">नाम वा फोन नम्बर खोज्नुहोस्…</string>
     <string name="khata_filter_all">सबै</string>
@@ -392,6 +395,7 @@
     <string name="party_role_label">भूमिका</string>
     <string name="party_contact_label">सम्पर्क</string>
     <string name="party_contact_hint">फोन नम्बर वा अन्य सम्पर्क</string>
+    <string name="select_from_contacts">सम्पर्क सूचीबाट छान्नुहोस्</string>
     <string name="party_notes_label">टिप्पणी</string>
     <string name="party_notes_hint">ऐच्छिक टिप्पणी</string>
     <string name="party_role_customer">ग्राहक</string>
@@ -406,6 +410,7 @@
     <string name="delete_party_action">मेटाउनुहोस्</string>
     <string name="toast_party_saved">पार्टी बचत भयो</string>
     <string name="toast_party_deleted">पार्टी मेटाइयो</string>
+    <string name="toast_contact_picker_failed">सम्पर्क खोल्न सकिएन</string>
 
     <string name="trade_type_sale">बिक्री</string>
     <string name="trade_type_purchase">खरिद</string>
@@ -510,9 +515,9 @@
     <string name="overview_receivable_format">प्राप्त गर्न बाँकी: %1$s</string>
     <string name="overview_payable_format">तिर्न बाँकी: %1$s</string>
     <string name="overview_position_as_of_format">सम्मको स्थिति: %1$s</string>
-    <string name="overview_cash_empty">यस अवधिमा कुनै नगद आम्दानी वा खर्च छैन।</string>
-    <string name="overview_trade_empty">यस अवधिमा कुनै बिक्री, खरिद वा भुक्तानी छैन।</string>
-    <string name="overview_position_empty">यस अवधिको अन्त्यमा प्राप्त गर्नुपर्ने वा तिर्नुपर्ने कुनै रकम छैन।</string>
+    <string name="overview_cash_empty">कुनै नगद आम्दानी वा खर्च छैन।</string>
+    <string name="overview_trade_empty">अहिलेसम्म कुनै बिक्री वा खरिद छैन।</string>
+    <string name="overview_position_empty">कुनै बकाया रकम छैन।</string>
     <string name="overview_trend_empty">यस अवधिमा अहिलेसम्म कुनै मासिक कारोबार छैन।</string>
     <string name="trend_row_format">%1$s | आम्दानी %2$s | खर्च %3$s | बिक्री %4$s | खरिद %5$s | प्राप्त %6$s | गरिएको %7$s</string>
 
@@ -838,5 +843,8 @@
     <string name="notification_channel_updates_description">महत्वपूर्ण किसाब संस्करण र अद्यावधिक सूचनाहरू।</string>
     <string name="notification_channel_reminders_name">सम्झनाहरू</string>
     <string name="notification_channel_reminders_description">ब्याकअप र अन्य गैर-जरुरी सञ्चालन सम्झनाहरू।</string>
+
+    <string name="item_library_choose_suggestion">लाइब्रेरीबाट छान्नुहोस् (ऐच्छिक)</string>
+    <string name="item_library_general_suggestions">सामान्य सुझावहरू</string>
 
 </resources>

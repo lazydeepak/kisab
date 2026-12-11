@@ -2,6 +2,7 @@ import java.security.MessageDigest
 
 plugins {
     id("com.android.application")
+    id("org.jetbrains.kotlin.android")
 }
 
 val releaseKeystorePath = providers.environmentVariable("KISAB_KEYSTORE_PATH")
@@ -16,8 +17,8 @@ val hasReleaseSigning = listOf(
     releaseKeyPassword
 ).all { it.isPresent && it.get().isNotBlank() }
 
-val appVersionCode = 5
-val appVersionName = "0.2.2"
+val appVersionCode = 6
+val appVersionName = "0.3.0"
 val configuredUpdateManifestUrl = providers.gradleProperty("kisab.privateUpdateManifestUrl")
     .orNull
     ?.trim()
@@ -151,9 +152,14 @@ val evidenceFile = layout.buildDirectory.file("reports/verification/local-ci-evi
 
 // Verified Git commit identity for this build. Deterministic: the repository is always a
 // git checkout (local dev and CI), so HEAD is well-defined and stable for a clean tree.
-val gitCommitSha = providers.exec {
-    commandLine("git", "rev-parse", "HEAD")
-}.standardOutput.asText.get().trim()
+val gitCommitSha = runCatching {
+    val execResult = providers.exec {
+        commandLine("git", "rev-parse", "HEAD")
+        isIgnoreExitValue = true
+    }
+    val sha = execResult.standardOutput.asText.get().trim()
+    if (sha.isNotEmpty() && !sha.startsWith("fatal")) sha else "local-dev"
+}.getOrElse { "local-dev" }
 
 // Runs before the gates so a failed/new verification can never leave a stale "passed" artifact.
 // The task is forced to always run (never up-to-date) and deletes any previously written evidence.
@@ -226,7 +232,6 @@ tasks.register("verifyLocal") {
 }
 
 dependencies {
-    implementation("com.susankhya.foundation:foundation-session-android:0.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.activity:activity-ktx:1.9.0")
