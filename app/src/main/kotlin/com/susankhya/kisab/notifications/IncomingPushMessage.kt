@@ -9,7 +9,12 @@ data class IncomingPushMessage(
     val title: String,
     val body: String,
     /** Stable id for notification collapse; optional. */
-    val collapseKey: String? = null
+    val collapseKey: String? = null,
+    /**
+     * Locally-created reminders only (never parsed from wire data): the party
+     * whose khata the tap should open, for [NotificationType.DUE_REMINDER].
+     */
+    val partyId: String? = null
 ) {
     companion object {
         private const val MAX_TEXT = 200

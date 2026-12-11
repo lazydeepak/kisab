@@ -1249,6 +1249,13 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
 
+                    <TextView
+                        android:id="@+id/partyKhataInterestText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_8dp"
+                        android:visibility="gone" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -1457,6 +1464,16 @@
                         android:imeOptions="actionDone"
                         android:inputType="textCapWords" />
 
+                    <EditText
+                        android:id="@+id/tradeInterestInput"
+                        android:autofillHints="none"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_8dp"
+                        android:hint="@string/interest_rate_hint"
+                        android:imeOptions="actionNext"
+                        android:inputType="numberDecimal" />
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -1485,6 +1502,14 @@
                             android:minHeight="48dp"
                             android:text="@string/change_date_time_action" />
                     </LinearLayout>
+
+                    <Button
+                        android:id="@+id/tradeDueDateButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_8dp"
+                        android:minHeight="48dp"
+                        android:text="@string/due_date_not_set" />
 
                     <TextView
                         android:id="@+id/tradeValidationMessageText"
@@ -2290,6 +2315,33 @@
 
                     <RadioButton
                         android:id="@+id/notificationRemindersOffRadio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/setting_off" />
+                </RadioGroup>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/settings_notifications_category_payments"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/notificationPaymentsRadioGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/notificationPaymentsOnRadio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/setting_on" />
+
+                    <RadioButton
+                        android:id="@+id/notificationPaymentsOffRadio"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/setting_off" />

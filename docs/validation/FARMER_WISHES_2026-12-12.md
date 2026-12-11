@@ -90,15 +90,23 @@ Remaining: rate *trend* (last three rates) — hint shows the latest only.
 
 ### Phase 4 — Due dates, reminders, interest in khata
 
-**Status: domain implemented 2026-12-12 (schema v15); UI + WorkManager
-reminders are the immediate follow-up slice.** Maintainer decisions:
-per-trade due dates, **per-trade** interest rates (not party-level),
-WorkManager scheduling. Schema 15 adds optional `dueAt` +
-`interestAnnualRateBps` (0 = interest-free) to each trade; v14 data and
-backups decode with null/0 defaults, backup envelope unchanged.
-`partyInterestProjection` computes simple interest per trade over its
-outstanding-principal timeline (settlements stop accrual on the paid
-portion) — informational only, never mutates balances.
+**Status: implemented 2026-12-12 (schema v15 + UI + WorkManager).**
+Maintainer decisions: per-trade due dates, **per-trade** interest rates
+(not party-level), WorkManager scheduling. Schema 15 adds optional
+`dueAt` + `interestAnnualRateBps` (0 = interest-free) to each trade;
+v14 data and backups decode with null/0 defaults, backup envelope
+unchanged. `partyInterestProjection` computes simple interest per trade
+over its outstanding-principal timeline (settlements stop accrual on the
+paid portion) — informational only, never mutates balances. Editors
+(quick sale, supplier purchase, generic trade editor) accept optional
+due date (picker, long-press to clear) and interest %; khata shows the
+interest estimate and shared statements include it. Due reminders fire
+at 09:00 local on the due date via unique WorkManager work per trade
+(replace on edit, cancel on settle/delete, re-checked at fire time),
+posted through the existing notification coordinator/deep-link to the
+party khata, gated by the new Payment reminders category (default on).
+Deferred within this phase: low-stock projection reminders (needs usage-rate
+analysis to avoid false alarms) — see BACKLOG.
 
 - **Decision needed first:** where due dates live (optional due date on
   Trade/Settlement vs party-level terms) and the interest model (flat

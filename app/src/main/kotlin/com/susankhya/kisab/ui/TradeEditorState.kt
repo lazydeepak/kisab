@@ -32,7 +32,11 @@ data class TradeEditorState(
     val paidText: String,
     val description: String,
     val occurredAt: OffsetDateTime,
-    val activity: FarmActivityType? = null
+    val activity: FarmActivityType? = null,
+    /** Optional due date carried in editor state (picker-updated, dirty-tracked). */
+    val dueAt: OffsetDateTime? = null,
+    /** Raw interest-percent text ("" = interest-free); parsed to bps on save. */
+    val interestRateText: String = ""
 ) {
     companion object {
         fun create(type: TradeType, occurredAt: OffsetDateTime): TradeEditorState =

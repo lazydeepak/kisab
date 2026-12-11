@@ -37,6 +37,7 @@ enum class FarmUiError(@param:StringRes val resourceId: Int) {
     BACKUP_TOO_LARGE_OR_UNREADABLE(R.string.error_backup_too_large_or_unreadable),
     CURRENT_FARM_MISSING(R.string.error_current_farm_missing),
     PRODUCT_NAME_EXISTS(R.string.quick_sale_product_name_exists),
+    INTEREST_RATE_INVALID(R.string.error_interest_rate_invalid),
     UNEXPECTED(R.string.error_unexpected);
 
     companion object {

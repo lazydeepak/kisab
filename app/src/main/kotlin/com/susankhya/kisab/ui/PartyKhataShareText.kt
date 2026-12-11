@@ -37,11 +37,13 @@ fun buildPartyKhataShareText(
     subtitle: String,
     balanceLine: String,
     entries: List<KhataShareEntryLine>,
+    interestLines: List<String> = emptyList(),
 ): String {
     val builder = StringBuilder()
     builder.append(title)
     if (subtitle.isNotBlank()) builder.append("\n").append(subtitle)
     builder.append("\n").append(balanceLine)
+    for (line in interestLines) builder.append("\n").append(line)
     for (entry in entries) {
         builder.append("\n\n")
         builder.append(entry.actionText)

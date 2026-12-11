@@ -32,6 +32,7 @@ object NotificationChannels {
     fun channelIdFor(type: NotificationType): String = when (type) {
         NotificationType.APP_UPDATE -> UPDATES_ID
         NotificationType.BACKUP_REMINDER -> REMINDERS_ID
+        NotificationType.DUE_REMINDER -> REMINDERS_ID
         NotificationType.GENERAL_OPERATIONAL_NOTICE -> UPDATES_ID
     }
 }
