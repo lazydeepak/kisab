@@ -364,6 +364,16 @@
     <string name="share_khata_action">खाता पठाउनुहोस्</string>
     <string name="khata_share_title_format">%1$s — खाता विवरण</string>
     <string name="share_failed">खाता पठाउन सकिएन</string>
+    <string name="share_action">पठाउनुहोस्</string>
+    <string name="season_summary_action">सिजन सारांश</string>
+    <string name="season_share_title_format">%1$s — वि.सं. %2$s</string>
+    <string name="season_cash_in_format">नगद आम्दानी: %1$s</string>
+    <string name="season_cash_out_format">नगद खर्च: %1$s</string>
+    <string name="season_net_cash_format">खुद नगद: %1$s</string>
+    <string name="season_activity_line_format">%1$s: बिक्री %2$s · खरिद %3$s · खुद नगद %4$s</string>
+    <string name="season_no_data">यस वि.सं. वर्षमा कुनै अभिलेख छैन।</string>
+    <string name="season_prev_year">अघिल्लो वि.सं. वर्ष</string>
+    <string name="season_next_year">अर्को वि.सं. वर्ष</string>
     <string name="khata_entry_sold_format">बेचेको: %1$s</string>
     <string name="khata_entry_bought_format">किनेको: %1$s</string>
     <string name="khata_entry_received_format">पैसा पाएको: %1$s</string>

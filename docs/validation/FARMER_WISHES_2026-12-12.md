@@ -22,7 +22,7 @@
 | W4 | "Who owes me, and when do I ask?" — due-date reminders | Notification foundation exists for backup reminders only; no due dates, no scheduling | **Phase 4** |
 | W5 | "Remember my last price" — per product/party rate memory + trend | Quick-sale rate prefill from last sale already existed (`ProductSaleHistory`); no visible hint/trend | **Phase 3 — implemented** (last-rate hint added; prefill pre-existed) |
 | W6 | "Backup I can't lose" — send backup to family phone today | File export/import exists; no send-to-device flow | **Phase 3 — implemented** (backup-file share via Phase 1 chooser pattern) |
-| W7 | "Season finished — tell me in farmer words" — one-tap season story | Hisab reports exist (M8); no single season summary | **Phase 5** |
+| W7 | "Season finished — tell me in farmer words" — one-tap season story | Hisab reports exist (M8); no single season summary | **Phase 5 — implemented** (BS-year dialog + share text) |
 | W8 | "Interest without an argument" — sawa/byaj inside khata | Toolbox calculators exist; khata shows principal balances only | **Phase 4 (with due dates)** |
 
 Already right for this farmer (keep): offline-first, muri/pathi/mana grain
@@ -118,6 +118,14 @@ analysis to avoid false alarms) — see BACKLOG.
   notification scheduling tests fakes; device check for notification timing.
 
 ### Phase 5 — Season summary
+
+**Status: implemented 2026-12-12.** Hisab screen gains a Season summary
+dialog (BS year with prev/next navigation): overall sold/bought/cash-in/
+cash-out/net-cash plus per-activity lines, reusing
+`farmActivityBreakdown` on BS-window-filtered facts (settlements count in
+the season they were paid, attributed to their trade's activity). The
+same builder produces the share text. Production quantities per product
+are a possible follow-up, not in this slice.
 
 - One-tap season story (per activity/crop: spent, earned, net) reusing
   Phase 1 share text; season boundary definition depends on Phase 2
