@@ -105,6 +105,9 @@ object FarmStateValidator {
     fun validateTrade(farm: FarmState, trade: Trade) {
         require(trade.id.isNotBlank()) { "Trade id is required" }
         require(trade.totalMinor > 0) { "Trade total must be positive" }
+        require(trade.interestAnnualRateBps in 0..TradeDraft.MAX_INTEREST_BPS) {
+            "Interest rate must be between 0 and 100 percent"
+        }
         require(trade.occurredAt.format(DATE_TIME_FORMATTER).isNotBlank()) { "Trade date/time is required" }
         val paidMinor = farm.settlements.paidMinorFor(trade.id)
         require(paidMinor <= trade.totalMinor) { "Trade total cannot be less than the settled amount" }

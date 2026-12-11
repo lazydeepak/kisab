@@ -481,7 +481,45 @@ class FarmPersistenceCodecRoundTripTest {
     }
 
     @Test
-    fun schemaVersion14IsCurrent() {
-        assertEquals(14, FarmPersistenceCodec.CURRENT_SCHEMA_VERSION)
+    fun tradeWithDueDateAndInterestRoundTrips() {
+        val trade = Trade(
+            id = "t1", type = TradeType.SALE, partyId = "ram",
+            totalMinor = 10000, description = "Milk",
+            occurredAt = OffsetDateTime.of(2026, 8, 15, 8, 0, 0, 0, ZoneOffset.UTC),
+            dueAt = OffsetDateTime.of(2026, 9, 15, 0, 0, 0, 0, ZoneOffset.UTC),
+            interestAnnualRateBps = 1200,
+        )
+        val farm = FarmState(id = "f1", name = "Farm", trades = mutableListOf(trade))
+        val decoded = FarmPersistenceCodec.decode(FarmPersistenceCodec.encode(farm))
+
+        assertEquals(1, decoded.trades.size)
+        assertEquals(trade.dueAt, decoded.trades[0].dueAt)
+        assertEquals(1200, decoded.trades[0].interestAnnualRateBps)
+        assertEquals(15, decoded.schemaVersion)
+    }
+
+    @Test
+    fun schema14TradeDecodesWithNullDueDateAndZeroRate() {
+        val fieldSep = "\u001F"
+        val recordSep = "\u001D"
+        val tradeRow = listOf(
+            "t1", "SALE", "ram", "10000", "Milk", "2026-08-15T08:00:00Z", "",
+        ).joinToString(recordSep)
+        val fields = listOf(
+            "14", "f1", "Farm", "", "NPR", "", "", tradeRow,
+            "", "", "", "", "", "", "", "", "", "",
+        )
+        assertEquals(18, fields.size)
+        val decoded = FarmPersistenceCodec.decode(fields.joinToString(fieldSep))
+
+        assertEquals(1, decoded.trades.size)
+        assertNull(decoded.trades[0].dueAt)
+        assertEquals(0, decoded.trades[0].interestAnnualRateBps)
+        assertEquals(15, decoded.schemaVersion)
+    }
+
+    @Test
+    fun schemaVersion15IsCurrent() {
+        assertEquals(15, FarmPersistenceCodec.CURRENT_SCHEMA_VERSION)
     }
 }

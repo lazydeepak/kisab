@@ -312,7 +312,9 @@ class FarmSliceService(private val store: FarmStore = InMemoryFarmStore()) {
         initialPaymentMinor: Long?,
         occurredAt: String,
         description: String,
-        activity: FarmActivityType? = null
+        activity: FarmActivityType? = null,
+        dueAt: String? = null,
+        interestAnnualRateBps: Int = 0
     ): Trade {
         val farm = getFarm(farmId)
         val supplier = farm.parties.firstOrNull { it.id == supplierId }
@@ -323,8 +325,10 @@ class FarmSliceService(private val store: FarmStore = InMemoryFarmStore()) {
         require(supply.unit == unit) { "Supply unit does not match" }
         require(amountMinor > 0) { "Purchase amount must be positive" }
         if (initialPaymentMinor != null) require(initialPaymentMinor in 0..amountMinor) { "Initial payment is out of range" }
-        val trade = TradeDraft(TradeType.PURCHASE, supplierId, amountMinor, description.ifBlank { supply.name }, occurredAt, activity)
-            .toTrade("trade-${UUID.randomUUID()}")
+        val trade = TradeDraft(
+            TradeType.PURCHASE, supplierId, amountMinor, description.ifBlank { supply.name }, occurredAt, activity,
+            dueAt = dueAt, interestAnnualRateBps = interestAnnualRateBps,
+        ).toTrade("trade-${UUID.randomUUID()}")
         val settlement = initialPaymentMinor?.takeIf { it > 0 }?.let { amount ->
             Settlement("settlement-${UUID.randomUUID()}", trade.id, amount, trade.occurredAt, "", true)
         }
@@ -473,7 +477,9 @@ class FarmSliceService(private val store: FarmStore = InMemoryFarmStore()) {
         rateMinor: Long,
         initialPaymentMinor: Long?,
         occurredAt: String,
-        activity: FarmActivityType? = null
+        activity: FarmActivityType? = null,
+        dueAt: String? = null,
+        interestAnnualRateBps: Int = 0
     ): Trade {
         val farm = getFarm(farmId)
         val product = farm.products.firstOrNull { it.id == productId }
@@ -493,7 +499,9 @@ class FarmSliceService(private val store: FarmStore = InMemoryFarmStore()) {
             totalMinor = totalMinor,
             description = product.name,
             occurredAt = occurredAt,
-            activity = activity
+            activity = activity,
+            dueAt = dueAt,
+            interestAnnualRateBps = interestAnnualRateBps
         ).toTrade("trade-${UUID.randomUUID()}")
         if (initialPaymentMinor != null && initialPaymentMinor < 0) {
             throw IllegalArgumentException("Initial payment cannot be negative")
@@ -814,6 +822,13 @@ class FarmSliceService(private val store: FarmStore = InMemoryFarmStore()) {
     fun partyLedgerSummary(farmId: String, partyId: String): PartyLedgerSummary =
         getFarm(farmId).partyLedgerSummary(partyId)
 
+    fun partyInterestProjection(
+        farmId: String,
+        partyId: String,
+        asOf: java.time.OffsetDateTime,
+    ): PartyInterestProjection =
+        getFarm(farmId).partyInterestProjection(partyId, asOf)
+
     /**
      * M5-05: the derived Farm Financial Overview for the whole farm. Purely
      * computed from the persisted facts on every call with a stable clock and
@@ -907,7 +922,7 @@ data class FarmState(
 
     companion object {
         const val DEFAULT_CURRENCY_CODE = "NPR"
-        const val CURRENT_FARM_SCHEMA_VERSION = 14
+        const val CURRENT_FARM_SCHEMA_VERSION = 15
     }
 }
 
