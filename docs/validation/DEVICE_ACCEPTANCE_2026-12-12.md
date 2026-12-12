@@ -107,9 +107,11 @@ guard incidents after that point.
 
 ## Remaining manual micro-checks
 
-M5 transfer to a second device, M9 Nepali voice quality (incl. airplane
-mode), M10 capture launch from the supplier-purchase dialog, and the
-M11 linguistic sign-off.
+M5 transfer to a second device and M9 Nepali voice quality (incl. airplane
+mode), plus the M11 linguistic sign-off. (M10 supplier-dialog camera
+launch verified 2026-12-12 in the same session as this kit refresh:
+ADD PHOTO in the supplier-purchase dialog launched the system camera
+and cancelled cleanly back to the dialog.)
 
 ## Notes
 

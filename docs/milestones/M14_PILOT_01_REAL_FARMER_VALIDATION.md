@@ -4,14 +4,14 @@
 
 **M14 DISPOSITION: IN PROGRESS — pilot kit complete, rehearsal PASS, facilitated sessions pending**
 
-**Session count: 0 / 3. P01 execution is BLOCKED on a human participant**: the device (`ZA22374XPC`) is staged at the protocol start state with production-signed v0.2.2 (code 5), and `PILOT_01_SESSION_P01.md` is ready for facilitation — it must be conducted by a human facilitator per protocol §3 and may not be simulated. M15 is separately **PASS** (generic cash entry, PR #51); the M14 setup/re-check device pass is **PASS** (PR #52).
+**Session count: 0 / 3. P01 execution is BLOCKED on a human participant**: the device (`ZA22374XPC`) carries the v0.3.0 candidate build (annotated tag on `main`; production-signed v0.2.2 was the previous baseline) with acceptance-test data from the 2026‑12‑12 device smoke — the facilitator runs the protocol §4a clean-start reset before P01, and `PILOT_01_SESSION_P01.md` is ready for facilitation — it must be conducted by a human facilitator per protocol §3 and may not be simulated. M15 is separately **PASS** (generic cash entry, PR #51); the M14 setup/re-check device pass is **PASS** (PR #52).
 
 M14 is a field-validation milestone, not a development milestone. Released **v0.2.2 (code 5)** is the immutable baseline. This record defines the scope; execution evidence accumulates in:
 
-- `docs/validation/PILOT_01_PROTOCOL_v0.2.2.md` — refreshed protocol (supersedes the v0.2.0 draft)
+- `docs/validation/PILOT_01_PROTOCOL_v0.3.0.md` — current protocol (supersedes v0.2.2, retained as history; v0.2.2 superseded the v0.2.0 draft)
 - `docs/validation/PILOT_01_SESSION_TEMPLATE.md` — per-participant anonymized session record
 - `docs/validation/PILOT_01_REHEARSAL_v0.2.2.md` — facilitator dry-run against the released build (PASS, with findings F1–F6)
-- `docs/validation/PILOT_01_RESULTS_v0.2.2.md` — consolidated results (**to be created after ≥3 sessions**)
+- `docs/validation/PILOT_01_RESULTS_v0.3.0.md` — consolidated results (**to be created after ≥3 sessions**)
 
 ## 1. Why this milestone
 
@@ -48,7 +48,7 @@ The repository's own records state that no real user has ever participated in va
 | M9 physical debt closed/rescheduled | PARTIAL — mechanism checks executed in rehearsal (dark mode, landscape, saved-size relaunch, Nepali render, mana workflow); human-legibility confirmation moves into sessions |
 | Results record + ranked M15 candidates | PENDING |
 
-M14 reaches final PASS only when the pending rows are satisfied by genuine sessions recorded in `PILOT_01_RESULTS_v0.2.2.md`.
+M14 reaches final PASS only when the pending rows are satisfied by genuine sessions recorded in `PILOT_01_RESULTS_v0.3.0.md`.
 
 ## 5. Known pre-session observations carried forward
 
@@ -61,6 +61,6 @@ After M15 landed (`37c4099`), a device re-check confirmed the pilot environment 
 ## 7. Files
 
 - `docs/milestones/M14_PILOT_01_REAL_FARMER_VALIDATION.md` (this record)
-- `docs/validation/PILOT_01_PROTOCOL_v0.2.2.md`
+- `docs/validation/PILOT_01_PROTOCOL_v0.3.0.md` (v0.2.2 retained as history)
 - `docs/validation/PILOT_01_SESSION_TEMPLATE.md`
 - `docs/validation/PILOT_01_REHEARSAL_v0.2.2.md`

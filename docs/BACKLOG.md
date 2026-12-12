@@ -4,14 +4,14 @@ Deferred/future work. Active styling, English/Nepali validation, account plannin
 
 ## Pilot rehearsal findings — pending session evidence (M15 candidates-in-waiting)
 
-These are facilitator briefings, not approved fixes. Each must be confirmed or refuted by observed participant behavior during PILOT-01 sessions before any code changes.
+These are facilitator briefings, not approved fixes. Each must be confirmed or refuted by observed participant behavior during PILOT-01 sessions before any code changes. Code status below is as of 2026‑12‑12 (v0.3.0 kit refresh); session evidence still decides dispositions.
 
-- **F1** — IME covers SAVE button in record sheets. (Origin: M14 §5 / `PILOT_01_REHEARSAL_v0.2.2.md`)
-- **F2** — ADD PRODUCT ↔ DELETE neutral-button swap on the production dialog. (Origin: M14 §5)
-- **F3** — Duplicate product rejected silently, no user feedback. (Origin: M14 §5)
-- **F4** — Supplier is mandatory for cash buys; friction unverified with real users. (Origin: M14 §5)
-- **F5** — Supplier-present cash purchases invisible in Today expenses tile. (Origin: M14 §5)
-- **F6** — Over-production shown as "All accounted for" in allocation summary. (Origin: M14 §5)
+- **F1** — IME covers SAVE button in record sheets. (Origin: M14 §5 / `PILOT_01_REHEARSAL_v0.2.2.md`) Code status: mitigated — `adjustResize` shipped (PR #70), Moto visual smoke PASS; farmer recovery observation still pending.
+- **F2** — ADD PRODUCT ↔ DELETE neutral-button swap on the production dialog. (Origin: M14 §5) Code status: mitigated — production delete reworked to target the current session's record (consolidation); observe in T4b.
+- **F3** — Duplicate product rejected silently, no user feedback. (Origin: M14 §5) Code status: shipped — inline "already exists" error; confirm comprehension in session.
+- **F4** — Supplier is mandatory for cash buys; friction unverified with real users. (Origin: M14 §5) Code status: unchanged by design; T8 expectation probe decides.
+- **F5** — Supplier-present cash purchases invisible in Today expenses tile. (Origin: M14 §5) Code status: unchanged by accounting design (Today expenses = cashbook transactions; supplier payments are settlements); T8 probe decides.
+- **F6** — Over-production shown as "All accounted for" in allocation summary. (Origin: M14 §5) Code status: addressed — unit-mismatch and over-allocated states are now distinct (consolidation); comprehension via T4/T13.
 
 Source of truth for scope and disposition: `docs/milestones/M14_PILOT_01_REAL_FARMER_VALIDATION.md` §5.
 
