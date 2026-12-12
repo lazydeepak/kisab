@@ -115,6 +115,7 @@ import com.susankhya.kisab.persistence.FarmBackupCodec
 import com.susankhya.kisab.persistence.FarmBackupException
 import com.susankhya.kisab.persistence.FarmBackupFileAdapter
 import com.susankhya.kisab.persistence.SharedPreferencesAppLanguagePreferences
+import com.susankhya.kisab.persistence.SharedPreferencesDateCalendarPreferences
 import com.susankhya.kisab.persistence.SharedPreferencesAppAppearancePreferences
 import com.susankhya.kisab.persistence.SharedPreferencesAppTextSizePreferences
 import com.susankhya.kisab.persistence.SharedPreferencesBackupFreshnessStore
@@ -472,6 +473,12 @@ class FarmActivity : AppCompatActivity() {
     private lateinit var languageFollowDeviceRadio: RadioButton
     private lateinit var languageEnglishRadio: RadioButton
     private lateinit var languageNepaliRadio: RadioButton
+    private lateinit var calendarBothRadio: RadioButton
+    private lateinit var calendarBsPrimaryRadio: RadioButton
+    private lateinit var calendarGregorianOnlyRadio: RadioButton
+    private lateinit var dateCalendarPreferences: DateCalendarPreferences
+    private var dateCalendarDisplay: DateCalendarDisplay = DateCalendarDisplay.BOTH
+    private var calendarCheckSuppressed = false
 
     private lateinit var createFarmContainer: androidx.appcompat.widget.LinearLayoutCompat
     private lateinit var farmDetailsContainer: androidx.appcompat.widget.LinearLayoutCompat
@@ -659,6 +666,8 @@ class FarmActivity : AppCompatActivity() {
         )
         backupFileAdapter = AndroidStorageAccessFrameworkBackupFileAdapter(applicationContext)
         languagePreferences = SharedPreferencesAppLanguagePreferences(applicationContext)
+        dateCalendarPreferences = SharedPreferencesDateCalendarPreferences(applicationContext)
+        dateCalendarDisplay = dateCalendarPreferences.load()
         textSizePreferences = SharedPreferencesAppTextSizePreferences(applicationContext)
         backupFreshnessStore = SharedPreferencesBackupFreshnessStore(applicationContext)
         backupFreshness = BackupFreshnessChecker(backupFreshnessStore, clock)
@@ -1185,6 +1194,9 @@ class FarmActivity : AppCompatActivity() {
         languageFollowDeviceRadio = findViewById(R.id.languageFollowDeviceRadio)
         languageEnglishRadio = findViewById(R.id.languageEnglishRadio)
         languageNepaliRadio = findViewById(R.id.languageNepaliRadio)
+        calendarBothRadio = findViewById(R.id.calendarBothRadio)
+        calendarBsPrimaryRadio = findViewById(R.id.calendarBsPrimaryRadio)
+        calendarGregorianOnlyRadio = findViewById(R.id.calendarGregorianOnlyRadio)
         createFarmContainer = findViewById(R.id.createFarmContainer)
         farmDetailsContainer = findViewById(R.id.farmDetailsContainer)
         farmNameInput = findViewById(R.id.farmNameInput)
@@ -1725,6 +1737,17 @@ class FarmActivity : AppCompatActivity() {
         languageRadios.forEach { (radio, language) ->
             radio.setOnClickListener {
                 if (!languageCheckSuppressed) onLanguageSelected(language)
+            }
+        }
+
+        val calendarRadios = listOf(
+            calendarBothRadio to DateCalendarDisplay.BOTH,
+            calendarBsPrimaryRadio to DateCalendarDisplay.BS_PRIMARY,
+            calendarGregorianOnlyRadio to DateCalendarDisplay.GREGORIAN_ONLY,
+        )
+        calendarRadios.forEach { (radio, display) ->
+            radio.setOnClickListener {
+                if (!calendarCheckSuppressed) onCalendarDisplaySelected(display)
             }
         }
 
@@ -3674,7 +3697,7 @@ class FarmActivity : AppCompatActivity() {
                 PartyLedgerEntryType.PAYMENT_RECEIVED -> string(R.string.khata_entry_received_format, formatMoney(currency, entry.amountMinor))
                 PartyLedgerEntryType.PAYMENT_MADE -> string(R.string.khata_entry_paid_format, formatMoney(currency, entry.amountMinor))
             }
-            val dateFormatted = (if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
+            val gregorianDate = if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
                 string(
                     R.string.today_time_format,
                     string(R.string.today_label),
@@ -3682,7 +3705,10 @@ class FarmActivity : AppCompatActivity() {
                 )
             } else {
                 timePresentation.displayDateTime(presentationLocale, deviceZone, entry.occurredAt)
-            }) + timePresentation.bsDateSuffix(presentationLocale, deviceZone, entry.occurredAt)
+            }
+            val dateFormatted = timePresentation.formatWithCalendar(
+                presentationLocale, deviceZone, entry.occurredAt, dateCalendarDisplay, gregorianDate,
+            )
             val detail = buildString {
                 append(actionFormatted)
                 append("  ·  ").append(dateFormatted)
@@ -3761,8 +3787,10 @@ class FarmActivity : AppCompatActivity() {
         tradeDueDateButton.text = if (dueAt != null) {
             string(
                 R.string.due_date_set_format,
-                timePresentation.displayDate(presentationLocale, deviceZone, dueAt) +
-                    timePresentation.bsDateSuffix(presentationLocale, deviceZone, dueAt),
+                timePresentation.formatWithCalendar(
+                    presentationLocale, deviceZone, dueAt, dateCalendarDisplay,
+                    timePresentation.displayDate(presentationLocale, deviceZone, dueAt),
+                ),
             )
         } else {
             string(R.string.due_date_not_set)
@@ -3997,7 +4025,7 @@ class FarmActivity : AppCompatActivity() {
                 PartyLedgerEntryType.PAYMENT_RECEIVED -> string(R.string.khata_entry_received_format, formatMoney(currency, entry.amountMinor))
                 PartyLedgerEntryType.PAYMENT_MADE -> string(R.string.khata_entry_paid_format, formatMoney(currency, entry.amountMinor))
             }
-            val dateText = (if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
+            val gregorianDate = if (timePresentation.isToday(deviceZone, entry.occurredAt, now)) {
                 string(
                     R.string.today_time_format,
                     string(R.string.today_label),
@@ -4005,7 +4033,10 @@ class FarmActivity : AppCompatActivity() {
                 )
             } else {
                 timePresentation.displayDateTime(presentationLocale, deviceZone, entry.occurredAt)
-            }) + timePresentation.bsDateSuffix(presentationLocale, deviceZone, entry.occurredAt)
+            }
+            val dateText = timePresentation.formatWithCalendar(
+                presentationLocale, deviceZone, entry.occurredAt, dateCalendarDisplay, gregorianDate,
+            )
             val descriptionParts = mutableListOf<String>()
             if (entry.description.isNotBlank()) descriptionParts += entry.description
             if (entry.sourceType == PartyLedgerEntryType.SALE) {
@@ -4485,8 +4516,10 @@ class FarmActivity : AppCompatActivity() {
             button.text = if (due != null) {
                 string(
                     R.string.due_date_set_format,
-                    timePresentation.displayDate(presentationLocale, deviceZone, due) +
-                        timePresentation.bsDateSuffix(presentationLocale, deviceZone, due),
+                    timePresentation.formatWithCalendar(
+                        presentationLocale, deviceZone, due, dateCalendarDisplay,
+                        timePresentation.displayDate(presentationLocale, deviceZone, due),
+                    ),
                 )
             } else {
                 string(R.string.due_date_not_set)
@@ -4619,8 +4652,10 @@ class FarmActivity : AppCompatActivity() {
                 string(
                     R.string.quick_sale_last_rate_format,
                     formatMoney(currentFarmCurrency(), latest.rateMinor),
-                    timePresentation.displayDate(presentationLocale, deviceZone, latest.occurredAt) +
-                        timePresentation.bsDateSuffix(presentationLocale, deviceZone, latest.occurredAt),
+                    timePresentation.formatWithCalendar(
+                        presentationLocale, deviceZone, latest.occurredAt, dateCalendarDisplay,
+                        timePresentation.displayDate(presentationLocale, deviceZone, latest.occurredAt),
+                    ),
                 )
             } else {
                 ""
@@ -4905,8 +4940,10 @@ class FarmActivity : AppCompatActivity() {
             button.text = if (due != null) {
                 string(
                     R.string.due_date_set_format,
-                    timePresentation.displayDate(presentationLocale, deviceZone, due) +
-                        timePresentation.bsDateSuffix(presentationLocale, deviceZone, due),
+                    timePresentation.formatWithCalendar(
+                        presentationLocale, deviceZone, due, dateCalendarDisplay,
+                        timePresentation.displayDate(presentationLocale, deviceZone, due),
+                    ),
                 )
             } else {
                 string(R.string.due_date_not_set)
@@ -6502,7 +6539,10 @@ class FarmActivity : AppCompatActivity() {
         val currency = farm.currencyCode
 
         // Date header
-        todayDateText.text = timePresentation.displayDate(presentationLocale, deviceZone, now)
+        todayDateText.text = timePresentation.formatWithCalendar(
+            presentationLocale, deviceZone, now, dateCalendarDisplay,
+            timePresentation.displayDate(presentationLocale, deviceZone, now),
+        )
 
         // 1. Today Hero Card
         val hasDailyProduction = overview.production.isNotEmpty()
@@ -6706,6 +6746,7 @@ class FarmActivity : AppCompatActivity() {
         renderAccountSettingsSection()
         renderNotificationsSettings()
         syncLanguageSelection()
+        syncCalendarSelection()
         syncTextSizeSelection()
         syncAppearanceSelection()
     }
@@ -7647,6 +7688,23 @@ class FarmActivity : AppCompatActivity() {
         if (languagePreferences.load() == language) return
         languagePreferences.save(language)
         applyAppLanguage(language)
+    }
+
+    private fun onCalendarDisplaySelected(display: DateCalendarDisplay) {
+        if (dateCalendarPreferences.load() == display) return
+        dateCalendarPreferences.save(display)
+        dateCalendarDisplay = display
+        render()
+    }
+
+    private fun syncCalendarSelection() {
+        calendarCheckSuppressed = true
+        val selected = dateCalendarPreferences.load()
+        dateCalendarDisplay = selected
+        calendarBothRadio.isChecked = selected == DateCalendarDisplay.BOTH
+        calendarBsPrimaryRadio.isChecked = selected == DateCalendarDisplay.BS_PRIMARY
+        calendarGregorianOnlyRadio.isChecked = selected == DateCalendarDisplay.GREGORIAN_ONLY
+        calendarCheckSuppressed = false
     }
 
     private fun syncLanguageSelection() {

@@ -57,7 +57,10 @@ khata rows and in shared khata text (Gregorian date retained alongside;
 stored data unchanged). Years after 2083 are dataset projections and may
 shift by a day when the official panchanga is published. Remaining:
 BS in other transaction lists and a BS date picker (edit flows still
-Gregorian — deliberate, to avoid silent date-entry errors).
+Gregorian — deliberate, to avoid silent date-entry errors). A Settings →
+Calendar preference (Both / BS first / Gregorian only, default Both) now
+controls khata/share/due/hint/today-header/reminder presentation
+(2026-12-12).
 
 - Pure Kotlin BS↔AD converter over a **verified** month-length table.
   Verification gate before any UI: unit tests against known reference

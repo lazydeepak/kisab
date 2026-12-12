@@ -2154,6 +2154,39 @@
                 </RadioGroup>
 
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/settings_calendar_section"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/calendarRadioGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/calendarBothRadio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_calendar_both" />
+
+                    <RadioButton
+                        android:id="@+id/calendarBsPrimaryRadio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_calendar_bs_primary" />
+
+                    <RadioButton
+                        android:id="@+id/calendarGregorianOnlyRadio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_calendar_gregorian_only" />
+                </RadioGroup>
+
+                <TextView
                     android:id="@+id/settingsAppearanceSection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

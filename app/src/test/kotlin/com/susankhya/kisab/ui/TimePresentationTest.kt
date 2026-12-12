@@ -87,4 +87,48 @@ class TimePresentationTest {
         val nextDay = OffsetDateTime.parse("2024-01-02T00:10:00Z")
         assertFalse(presentation.isToday(zone, stored, nextDay))
     }
+
+    @Test
+    fun formatWithCalendarModesCombineBaseAndBsLabels() {
+        val stored = OffsetDateTime.parse("2026-12-12T00:00:00Z") // 26 Mangsir 2083 in Kathmandu
+        assertEquals(
+            "BASE · 26 Mangsir 2083",
+            presentation.formatWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.BOTH, "BASE"),
+        )
+        assertEquals(
+            "26 Mangsir 2083 · BASE",
+            presentation.formatWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.BS_PRIMARY, "BASE"),
+        )
+        assertEquals(
+            "BASE",
+            presentation.formatWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.GREGORIAN_ONLY, "BASE"),
+        )
+        assertEquals(
+            "२६ मंसिर २०८३ · BASE",
+            presentation.formatWithCalendar(
+                Locale.forLanguageTag("ne"), kathmandu, stored, DateCalendarDisplay.BS_PRIMARY, "BASE",
+            ),
+        )
+    }
+
+    @Test
+    fun formatWithCalendarFallsBackToBaseOutsideBsRange() {
+        val stored = OffsetDateTime.parse("1940-01-01T00:00:00Z")
+        assertEquals(
+            "BASE",
+            presentation.formatWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.BS_PRIMARY, "BASE"),
+        )
+        assertEquals(
+            "BASE",
+            presentation.formatWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.BOTH, "BASE"),
+        )
+    }
+
+    @Test
+    fun dateCalendarDisplayDefaultsToBoth() {
+        assertEquals(DateCalendarDisplay.BOTH, DateCalendarDisplay.fromValue(null))
+        assertEquals(DateCalendarDisplay.BOTH, DateCalendarDisplay.fromValue("garbage"))
+        assertEquals(DateCalendarDisplay.BS_PRIMARY, DateCalendarDisplay.fromValue("bs_primary"))
+        assertEquals(DateCalendarDisplay.GREGORIAN_ONLY, DateCalendarDisplay.fromValue("gregorian_only"))
+    }
 }

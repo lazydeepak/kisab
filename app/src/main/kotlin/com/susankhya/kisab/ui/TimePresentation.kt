@@ -36,6 +36,32 @@ class TimePresentation {
         return " · $bsLabel"
     }
 
+    /**
+     * Combines a Gregorian-formatted [baseFormatted] date with its Bikram
+     * Sambat equivalent according to [mode]:
+     * - [DateCalendarDisplay.BOTH]: `"<base> · <BS>"` (null BS → base)
+     * - [DateCalendarDisplay.BS_PRIMARY]: `"<BS> · <base>"` (null BS → base)
+     * - [DateCalendarDisplay.GREGORIAN_ONLY]: [baseFormatted] unchanged
+     */
+    fun formatWithCalendar(
+        locale: Locale,
+        zoneId: ZoneId,
+        stored: OffsetDateTime,
+        mode: DateCalendarDisplay,
+        baseFormatted: String,
+    ): String {
+        if (mode == DateCalendarDisplay.GREGORIAN_ONLY) return baseFormatted
+        val bsLabel = BikramSambatCalendar.formatGregorian(
+            stored.atZoneSameInstant(zoneId).toLocalDate(),
+            locale,
+        ) ?: return baseFormatted
+        return when (mode) {
+            DateCalendarDisplay.BOTH -> "$baseFormatted · $bsLabel"
+            DateCalendarDisplay.BS_PRIMARY -> "$bsLabel · $baseFormatted"
+            DateCalendarDisplay.GREGORIAN_ONLY -> baseFormatted
+        }
+    }
+
     fun shortTime(locale: Locale, zoneId: ZoneId, stored: OffsetDateTime): String =
         stored.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).withZone(zoneId))
 

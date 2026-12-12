@@ -621,6 +621,10 @@
 
     <string name="settings_farm_currency_section">फार्म मुद्रा</string>
     <string name="settings_language_section">भाषा</string>
+    <string name="settings_calendar_section">पात्रो</string>
+    <string name="settings_calendar_both">ग्रेगोरियन + वि.सं. दुवै</string>
+    <string name="settings_calendar_bs_primary">वि.सं. पहिले</string>
+    <string name="settings_calendar_gregorian_only">ग्रेगोरियन मात्र</string>
     <string name="settings_no_farm_text">फार्मको मुद्रा सेट गर्न गृह ट्याबमा फार्म सिर्जना गर्नुहोस्।</string>
     <string name="language_follow_device">उपकरणको भाषा अनुसरण गर्नुहोस्</string>
     <string name="language_english">अङ्ग्रेजी</string>

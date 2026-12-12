@@ -626,6 +626,10 @@ Unexplained: %4$s %5$s</string>
 
     <string name="settings_farm_currency_section">Farm currency</string>
     <string name="settings_language_section">Language</string>
+    <string name="settings_calendar_section">Calendar</string>
+    <string name="settings_calendar_both">Gregorian + Bikram Sambat</string>
+    <string name="settings_calendar_bs_primary">Bikram Sambat first</string>
+    <string name="settings_calendar_gregorian_only">Gregorian only</string>
     <string name="settings_no_farm_text">Create a farm on the Home tab to set its currency.</string>
     <string name="language_follow_device">Follow the device language</string>
     <string name="language_english">English</string>
