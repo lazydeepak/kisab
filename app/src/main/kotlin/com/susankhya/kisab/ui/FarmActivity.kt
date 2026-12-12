@@ -3864,12 +3864,14 @@ class FarmActivity : AppCompatActivity() {
         val prevButton = Button(this).apply {
             text = "‹"
             contentDescription = string(R.string.season_prev_year)
-            minWidth = dp(48)
+            layoutParams = LinearLayout.LayoutParams(dp(48), LinearLayout.LayoutParams.WRAP_CONTENT)
+            minWidth = 0
         }
         val nextButton = Button(this).apply {
             text = "›"
             contentDescription = string(R.string.season_next_year)
-            minWidth = dp(48)
+            layoutParams = LinearLayout.LayoutParams(dp(48), LinearLayout.LayoutParams.WRAP_CONTENT)
+            minWidth = 0
         }
         headerRow.addView(prevButton)
         headerRow.addView(yearLabel)
@@ -3917,7 +3919,7 @@ class FarmActivity : AppCompatActivity() {
             )
         }
         fun refresh() {
-            yearLabel.text = string(R.string.season_share_title_format, farm.name, bsYear)
+            yearLabel.text = string(R.string.season_year_label_format, bsYear)
             summaryText.text = buildText()
         }
         prevButton.setOnClickListener {
