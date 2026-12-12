@@ -68,6 +68,19 @@ dirty-check lifecycle after save/cancel/recreate paths. Logged in
 BACKLOG for investigation; not a blocker for the flows above, but
 worth fixing before wider pilot (farmers will hit it).
 
+**Resolution (same day, re-verified on device):** root cause was the party
+editor lifecycle — `closePartyEditor()` nulls `editingPartyId` but never
+cleared the form inputs or reset the role spinner, so
+`isPartyEditorDirty()` kept comparing leftover values against empty
+baselines and read dirty forever (its discard action also didn't clear
+the form, hence re-firing). Fix: the hide path (`setPartyEditorVisible(false)`,
+the single choke point for save/cancel/delete/navigation-away) now clears
+name/contact/notes, resets role to CUSTOMER, and nulls `editingPartyId`;
+the dirty check is extracted to a pure function with regression tests
+(`PartyEditorDirtyTest`). Re-verified on this Moto: after saving a second
+party ("Tester2"), NEW SALE opens the trade editor directly and More
+navigation proceeds — no discard dialog in either case.
+
 ## Remaining manual micro-checks
 
 M5 transfer to a second device, M6 aged-trade interest line, M7 toggle-Off
