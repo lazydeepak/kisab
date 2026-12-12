@@ -5,6 +5,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.susankhya.kisab.R
 import com.susankhya.kisab.domain.FarmSliceService
+import com.susankhya.kisab.persistence.SharedPreferencesDateCalendarPreferences
 import com.susankhya.kisab.persistence.SharedPreferencesFarmStore
 import com.susankhya.kisab.persistence.SharedPreferencesNotificationPreferences
 import com.susankhya.kisab.ui.MoneyFormatter
@@ -48,8 +49,11 @@ class DueReminderWorker(
             applicationContext.resources.configuration.locales.get(0),
         )
         val timePresentation = TimePresentation()
-        val dueLabel = timePresentation.displayDate(locale, zone, dueAt) +
-            timePresentation.bsDateSuffix(locale, zone, dueAt)
+        val dueLabel = timePresentation.formatWithCalendar(
+            locale, zone, dueAt,
+            SharedPreferencesDateCalendarPreferences(applicationContext).load(),
+            timePresentation.displayDate(locale, zone, dueAt),
+        )
         val amountLabel = MoneyFormatter().format(locale, farm.currencyCode, outstanding)
         val posted = NotificationCoordinator(
             applicationContext,
