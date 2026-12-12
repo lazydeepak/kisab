@@ -54,6 +54,18 @@ Source record and phased plan: [Farmer wishes](validation/FARMER_WISHES_2026-12-
 - **Voice entry (W3a)** — Phase 6 implemented 2026-12-12 for quick-sale quantity/rate fields (intent-based recognizer in the app language, Devanagari-digit normalization, graceful no-recognizer toast). Remaining: voice into trade-editor description/amount fields, device-quality verification across target phones.
 - **Photo attach (W3b)** — Phase 6 implemented 2026-12-12: one receipt photo per trade (schema v16 reference, app-private `photos/` files, capture/view/replace/remove in editors, khata marker). Caveat by design: photos are **not** included in backupfiles — they stay on the device (embedding rejected: 256 KB backup cap). Remaining: none for v1; multi-photo/backup-embedding are future decisions.
 
+## Spurious discard-guard prompts (device-observed 2026-12-12)
+
+During Moto acceptance, the "Discard changes?" guard fired on several
+navigations where no editor was visibly open (first NEW SALE after party
+save; leaving Khata after quick-sale cancel; Settings/Khata tab taps;
+party-row and khata-entry taps). DISCARD always proceeded and no data was
+lost (all created records persisted correctly), but farmers will hit
+this friction. Investigate editor-state lifecycle: trade/settlement/party
+baselines after save/cancel and state restoration after activity
+recreation (language change, external activities). Evidence:
+[device acceptance record](validation/DEVICE_ACCEPTANCE_2026-12-12.md).
+
 ## Lint warning reduction (post-consolidation)
 
 `lintDebug` reports 0 errors but ~100 warnings under AGP 9.3 (down from ~195 after the 2026-12-12 reduction: UnusedResources, Autofill, ObsoleteSdkInt, DisableBaselineAlignment, and InlinedApi all brought to zero with per-resource reference audits). Remaining categories are intentional or separate decisions: ButtonStyle/ButtonOrder (accepted design-system buttons and dialog order), ApplySharedPref (deliberate `commit()` durability), UseKtx (style churn), SetTextI18n (needs format-string + human Nepali review), dependency/toolchain version notices (separate upgrade PRs), and structural layout notes (TooDeepLayout/TooManyViews/Overdraw/UseCompoundDrawables). Evidence: [consolidated repo audit](validation/CONSOLIDATED_REPO_AUDIT_2026-12-12.md).
