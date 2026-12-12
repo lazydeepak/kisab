@@ -81,11 +81,35 @@ the dirty check is extracted to a pure function with regression tests
 party ("Tester2"), NEW SALE opens the trade editor directly and More
 navigation proceeds — no discard dialog in either case.
 
+## Round 3 — automated micro-checks (2026-12-12, same Moto)
+
+Driven over ADB against the then-current build (notification permission
+granted via `pm grant` for M7 and left granted; app language switched to
+Nepali for M9/M11 checks and restored to English afterwards; calendar
+display left on the user's found setting, Bikram Sambat first). Test
+data added on `AuditFarm`: party Tester2 (settled) plus the Round-2
+Tester flows below.
+
+| # | Result (this session) |
+|---|---|
+| M6 | **PASS** — Backdated generic sale $100.00 to Tester (2026‑09‑03, interest 12%, Unpaid): khata shows **"Estimated interest to receive: $ 3.29"** under the outstanding card — exactly 100 days × 12% on $100 (`khata-interest-2026-12-12.png`, SHA-256 `06bd0f4b…`). Due date + 1200 bps also verified in the persisted on-device payload. |
+| M7 | **PASS (toggle cycle)** — Payment reminders OFF (pref file confirms `category_PAYMENT_REMINDERS=false`): re-saving the overdue $100 trade posted **no** notification after 60 s (0 Kisab records). Back ON + re-save: `Payment due: Tester` posted again within 60 s. Tap-through to khata was verified in Round 2. |
+| M9 | **PARTIAL → launch PASS** — With app language Nepali, quick-sale Speak launches the recognizer in **Nepali (Nepal)** (prompt "अहिले बोल्नुहोस्" flow; dialog shows घाटो बिक्री… मात्रा / बोल्नुहोस्, prefilled rate `५५.००`, hint `पछिल्लो दर: $ ५५.००, २६ मंसिर २०८३ · …`). Back cancels cleanly. Actual Nepali transcription quality + airplane-mode behavior remain MANUAL (needs a human voice). |
+| M10 | **PASS (quick-sale dialog)** — ADD PHOTO in quick-sale launches the Motorola camera; Back returns to the dialog intact. Supplier-purchase dialog uses the identical capture helper — its launch remains a MANUAL micro-check. |
+| M11 | **PARTIAL** — Full Nepali UI walk verified again (Settings incl. Calendar section `पात्रो` with all three modes, Devanagari digits, BS-first ordering in hints). Linguistic sign-off still pending via the [review pack](NEPALI_REVIEW_PACK_2026-12-12.md). |
+
+Note on the discard guard: it fired again on the first navigation after
+the Round-2 session (Khata tab) and once more after quick-sale cancel,
+each time resolving via DISCARD with no data loss; after the PR #81 fix
+was installed mid-session it did not fire on the NEW SALE / More checks
+in the fix verification. Round-3 flows above completed without further
+guard incidents after that point.
+
 ## Remaining manual micro-checks
 
-M5 transfer to a second device, M6 aged-trade interest line, M7 toggle-Off
-suppression, M9 Nepali voice quality (incl. airplane mode), M10 capture
-from quick-sale/supplier dialogs, and the M11 linguistic sign-off.
+M5 transfer to a second device, M9 Nepali voice quality (incl. airplane
+mode), M10 capture launch from the supplier-purchase dialog, and the
+M11 linguistic sign-off.
 
 ## Notes
 
