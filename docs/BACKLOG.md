@@ -65,6 +65,11 @@ this friction. Investigate editor-state lifecycle: trade/settlement/party
 baselines after save/cancel and state restoration after activity
 recreation (language change, external activities). Evidence:
 [device acceptance record](validation/DEVICE_ACCEPTANCE_2026-12-12.md).
+**Resolved 2026-12-12:** root cause was the party editor never clearing
+its form on hide, leaving `isPartyEditorDirty()` permanently true after
+the first party save. Hide path now clears inputs/role/id (pure-logic
+regression tests added); re-verified on the Moto — no prompts after
+party save or onward navigation.
 
 ## Lint warning reduction (post-consolidation)
 

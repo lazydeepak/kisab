@@ -4146,28 +4146,33 @@ class FarmActivity : AppCompatActivity() {
         partyNotesInput.visibility = visibility
         savePartyButton.visibility = visibility
         cancelPartyButton.visibility = visibility
+        if (!visible) {
+            // Closed editor = cleared form. Without this the hidden inputs
+            // keep the last party's values and isPartyEditorDirty() stays
+            // true forever (spurious discard prompts on later navigation).
+            editingPartyId = null
+            partyNameInput.setText("")
+            partyContactInput.setText("")
+            partyNotesInput.setText("")
+            partyRoleSpinner.setSelection(
+                FarmOrdering.partyRoles.indexOf(PartyRole.CUSTOMER).coerceAtLeast(0),
+            )
+            partyValidationMessageText.visibility = View.GONE
+        }
         deletePartyButton.visibility = if (visible && editingPartyId != null) View.VISIBLE else View.GONE
-        if (!visible) partyValidationMessageText.visibility = View.GONE
     }
 
     private fun isPartyEditorDirty(): Boolean {
-        if (editingPartyId == null && partyNameInput.text?.toString()?.isBlank() != false &&
-            partyContactInput.text?.toString()?.isBlank() != false &&
-            partyNotesInput.text?.toString()?.isBlank() != false &&
-            selectedPartyRole() == PartyRole.CUSTOMER
-        ) {
-            return false
-        }
         val farmId = currentFarmId ?: return false
         val party = editingPartyId?.let { service.party(farmId, it) }
-        val baselineName = party?.name ?: ""
-        val baselineRole = party?.role ?: PartyRole.CUSTOMER
-        val baselineContact = party?.contact ?: ""
-        val baselineNotes = party?.notes ?: ""
-        return partyNameInput.text?.toString()?.trim().orEmpty() != baselineName ||
-            selectedPartyRole() != baselineRole ||
-            partyContactInput.text?.toString()?.trim().orEmpty() != baselineContact ||
-            partyNotesInput.text?.toString()?.trim().orEmpty() != baselineNotes
+        return isPartyFormDirty(
+            editingPartyId = editingPartyId,
+            name = partyNameInput.text?.toString().orEmpty(),
+            role = selectedPartyRole(),
+            contact = partyContactInput.text?.toString().orEmpty(),
+            notes = partyNotesInput.text?.toString().orEmpty(),
+            persisted = party,
+        )
     }
 
     private fun confirmDiscardPartyIfNeeded(action: () -> Unit) {
