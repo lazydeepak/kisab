@@ -387,6 +387,7 @@ Unexplained: %4$s %5$s</string>
     <string name="season_net_cash_format">Net cash: %1$s</string>
     <string name="season_activity_line_format">%1$s: Sold %2$s · Bought %3$s · Net cash %4$s</string>
     <string name="season_no_data">No records in this BS year yet.</string>
+    <string name="season_year_label_format">%1$s BS</string>
     <string name="season_prev_year">Previous BS year</string>
     <string name="season_next_year">Next BS year</string>
     <string name="khata_entry_sold_format">Sold: %1$s</string>
