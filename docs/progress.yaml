@@ -1,0 +1,883 @@
+schema: relay-beacon/progress@v1
+updated_at: '2026-12-25'
+project:
+  id: kisab
+  name: Kisab
+canonical_view: docs/CURRENT.md
+migrated_from:
+  schema: native Kisab documentation (CURRENT/BACKLOG/milestones/validation)
+  source_commit: null
+  migrated_at: '2026-12-25'
+autonomy:
+  planner_participation: on_demand
+  standing_authorization: null
+  acceptance_backlog_limit: null
+current_assignment:
+  id: KISAB-ACCOUNT-EMAIL-OTP
+  title: 'Account setup / email OTP login implementation (PR #64)'
+next_priority:
+  id: KISAB-M14-PILOT
+  state: blocked
+  reason: Awaiting live facilitator sessions with at least three consented participants (0/3 recorded).
+slot_assignments: {}
+milestones:
+- id: M13-RELEASE-OTA
+  title: M13 pilot release and signed OTA publication (v0.2.2)
+  outcome: Production-signed v0.2.2/code 5 published with live same-signer OTA upgrade preserving data
+  status: technically_accepted
+  priority:
+    value: null
+    set_by: documented_order
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  next_action: Owner acceptance pending; v0.3.0 signed publication tracked separately.
+  records:
+    record: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
+    history: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
+    decisions: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: auto_on_verify
+      state: accepted
+      by: legacy_inherited
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: M14-PILOT-01
+  title: M14 farmer pilot real validation (PILOT-01)
+  outcome: At least 3 consented live facilitator sessions recorded; findings dispositioned from evidence
+  status: blocked
+  priority:
+    value: null
+    set_by: documented_order
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  next_action: Await live facilitator sessions with at least three consented participants (recorded 0/3).
+  records:
+    record: docs/milestones/M14_PILOT_01_REAL_FARMER_VALIDATION.md
+    history: docs/milestones/M14_PILOT_01_REAL_FARMER_VALIDATION.md
+    decisions: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: auto_on_verify
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: M16-CROSS-PLATFORM
+  title: M16 cross-platform (KMP migration) preparation
+  outcome: KMP migration implemented per M16 plan (plan proposed/routed, not yet implemented in app build)
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  next_action: Plan proposed/routed in milestones/M16_CROSS_PLATFORM_KMP_MIGRATION_PLAN.md; not implemented.
+  records:
+    record: docs/milestones/M16_CROSS_PLATFORM_KMP_MIGRATION_PLAN.md
+    history: docs/milestones/M16_CROSS_PLATFORM_KMP_MIGRATION_PLAN.md
+    decisions: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: auto_on_verify
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  extensions:
+    migration: pre-v1-2026-12-25
+jobs:
+- id: KISAB-M13-SIGNED-OTA
+  milestone: M13-RELEASE-OTA
+  title: M13 production-signed v0.2.2 publication and same-signer OTA upgrade
+  objective: M13 production-signed v0.2.2 publication and same-signer OTA upgrade
+  status: technically_accepted
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: accepted
+      by: legacy_inherited
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
+    history: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Published with data preservation per validation record; Owner acceptance pending.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-V030-PUBLICATION
+  milestone: null
+  title: v0.3.0 signed publication (consolidated candidate)
+  objective: v0.3.0 signed publication (consolidated candidate)
+  status: blocked
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers:
+  - reason: No signed artifact or GitHub Release exists yet for v0.3.0/code 6
+    owner: owner
+    release_condition: Signed publication completed
+  next_action: Run release signing flow from annotated v0.3.0 tag (protected release-signing environment),
+    then update site release data and pilot manifest. Do not invent checksums or dates.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-STYLING-AUDIT
+  milestone: null
+  title: Global styling audit cycle (danger-button wiring, full-surface sweep, label contrast)
+  objective: Global styling audit cycle (danger-button wiring, full-surface sweep, label contrast)
+  status: technically_accepted
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: accepted
+      by: legacy_inherited
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md
+    history: docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Complete for this cycle per validation record; S1/S2 moved to backlog items below.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-S1-IME-DIP
+  milestone: null
+  title: S1 Add-Farm IME dip (CREATE FARM below IME top)
+  objective: S1 Add-Farm IME dip (CREATE FARM below IME top)
+  status: claimed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers:
+  - reason: Automated gates cannot validate IME layout; physical device check required
+    owner: owner
+    release_condition: Maintainer device acceptance recorded
+  next_action: Addressed 2026-12-12 via adjustResize; pending maintainer device acceptance on physical
+    device.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-S2-PADDING-DRIFT
+  milestone: null
+  title: S2 padding drift to spacing scale
+  objective: S2 padding drift to spacing scale
+  status: technically_accepted
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: accepted
+      by: legacy_inherited
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Resolved 2026-12-12 (spacing_6dp/9dp added, values unchanged); Owner acceptance pending.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-BILINGUAL-VALIDATION
+  milestone: null
+  title: English/Nepali human bilingual validation
+  objective: English/Nepali human bilingual validation
+  status: claimed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/validation/LOCALIZATION_PLURAL_FIX_VALIDATION.md
+    history: docs/validation/LOCALIZATION_PLURAL_FIX_VALIDATION.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Automated LocalizationParityTest PASS and plurals defects fixed; remaining human bilingual
+    review of meaning/terminology/dates/truncation plus logged open items.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-ACCOUNT-EMAIL-OTP
+  milestone: null
+  title: 'Account setup / email OTP login implementation (PR #64)'
+  objective: 'Account setup / email OTP login implementation (PR #64)'
+  status: claimed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/validation/ACCOUNT_EMAIL_OTP_FLOW_VALIDATION.md
+    history: docs/validation/ACCOUNT_EMAIL_OTP_FLOW_VALIDATION.md
+    decisions: []
+  conversation: null
+  blockers:
+  - reason: Maintainer acceptance/merge pending
+    owner: owner
+    release_condition: 'PR #64 merged with maintainer acceptance'
+  next_action: Implementation complete on branch feat/email-otp-account-flow; merge pending maintainer
+    acceptance. Real backend/provider integration is separate follow-up.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-ACCOUNT-BACKEND
+  milestone: null
+  title: 'Real account backend/provider integration (post-PR #64 follow-up)'
+  objective: 'Real account backend/provider integration (post-PR #64 follow-up)'
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Replace UnavailableAccountApi release placeholder with actual backend implementing AccountApi
+    contract.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-M16-KMP
+  milestone: M16-CROSS-PLATFORM
+  title: M16 cross-platform KMP migration implementation
+  objective: M16 cross-platform KMP migration implementation
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Plan proposed/routed; not yet implemented in the app build.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-FARMER-WISHES-SHIPPED
+  milestone: null
+  title: Farmer-wish shipped set W1-W8 phases 1-6 (share khata, BS dates, price hint, backup share, due
+    dates/interest, season summary, voice, photo attach)
+  objective: Farmer-wish shipped set W1-W8 phases 1-6 (share khata, BS dates, price hint, backup share,
+    due dates/interest, season summary, voice, photo attach)
+  status: technically_accepted
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: accepted
+      by: legacy_inherited
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/validation/FARMER_WISHES_2026-12-12.md
+    history: docs/validation/FARMER_WISHES_2026-12-12.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Shipped 2026-12-12 per farmer-wishes record; remaining ideas tracked in separate proposed
+    jobs. Owner acceptance pending.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-W1-BS-REMAINING
+  milestone: null
+  title: 'W1 remaining: BS dates in other transaction lists and BS date picker for edit flows'
+  objective: 'W1 remaining: BS dates in other transaction lists and BS date picker for edit flows'
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Calendar preference and core converter shipped; lists/picker remain. Post-2083 years are
+    projections pending official panchanga.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-W5-RATE-TREND
+  milestone: null
+  title: 'W5 remaining: rate trend (last three rates)'
+  objective: 'W5 remaining: rate trend (last three rates)'
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Last-rate hint shipped; trend view remains.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-W4-LOW-STOCK
+  milestone: null
+  title: 'W4 remaining: low-stock projection reminders (usage-rate based)'
+  objective: 'W4 remaining: low-stock projection reminders (usage-rate based)'
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Due-date reminders shipped; low-stock projection remains (avoid false alarms).
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-W7-PRODUCTION-QTY
+  milestone: null
+  title: 'W7 remaining idea: production quantities per product in season summary'
+  objective: 'W7 remaining idea: production quantities per product in season summary'
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Season summary share shipped; production quantities per product remain an idea.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-W3A-VOICE-TRADE-FIELDS
+  milestone: null
+  title: 'W3a remaining: voice into trade-editor description/amount fields + device-quality verification'
+  objective: 'W3a remaining: voice into trade-editor description/amount fields + device-quality verification'
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Quick-sale voice shipped; trade-editor fields and cross-device quality verification remain.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-PILOT-FINDINGS-F1-F6
+  milestone: M14-PILOT-01
+  title: Pilot rehearsal findings F1-F6 disposition from live session evidence
+  objective: Pilot rehearsal findings F1-F6 disposition from live session evidence
+  status: claimed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers:
+  - reason: Requires live PILOT-01 session evidence
+    owner: owner
+    release_condition: Sessions held and findings dispositioned
+  next_action: 'Facilitator briefings only: each finding confirmed/refuted by observed participant behavior
+    during PILOT-01 sessions before code changes (code mitigations already noted per finding in BACKLOG).'
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-M14-PILOT
+  milestone: M14-PILOT-01
+  title: M14 PILOT-01 live farmer validation sessions
+  objective: M14 PILOT-01 live farmer validation sessions
+  status: blocked
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/milestones/M14_PILOT_01_REAL_FARMER_VALIDATION.md
+    history: docs/milestones/M14_PILOT_01_REAL_FARMER_VALIDATION.md
+    decisions: []
+  conversation: null
+  blockers:
+  - reason: Participant availability blocks pilot completion
+    owner: owner
+    release_condition: At least 3 consented live sessions recorded
+  next_action: P01 staged; recorded session count 0/3. Await live facilitator sessions with at least three
+    consented participants. Do not fabricate observations.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-DISCARD-GUARD
+  milestone: null
+  title: Spurious discard-guard prompts investigation (editor-state lifecycle)
+  objective: Spurious discard-guard prompts investigation (editor-state lifecycle)
+  status: technically_accepted
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: accepted
+      by: legacy_inherited
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/validation/DEVICE_ACCEPTANCE_2026-12-12.md
+    history: docs/validation/DEVICE_ACCEPTANCE_2026-12-12.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Resolved 2026-12-12 (party editor hide clears form; regression tests added; re-verified
+    on Moto). Owner acceptance pending.
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+- id: KISAB-LINT-WARNINGS
+  milestone: null
+  title: Lint warning reduction follow-through (~100 warnings under AGP 9.3)
+  objective: Lint warning reduction follow-through (~100 warnings under AGP 9.3)
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria: []
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands: []
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Remaining categories are intentional or separate decisions (ButtonStyle/Order, ApplySharedPref
+    durability, UseKtx churn, SetTextI18n human review, toolchain notices separate PRs, structural layout
+    notes).
+  provenance:
+    derived_from: []
+  extensions:
+    migration: pre-v1-2026-12-25
+blockers:
+- id: KISAB-PARTICIPANT-AVAILABILITY
+  owner: Owner
+  reason: M14 pilot completion blocked by participant availability (0/3 consented sessions); blocks pilot
+    completion, not independent engineering or documentation.
+  next_action: Hold live facilitator sessions; write observations only from live sessions.
+pending_owner_decisions: []
+resolved_owner_decisions: []
+technical_debt: []
+decisions: []
+extensions:
+  native_current_archive: docs/native-current-2026-12-25.md
+  native_sources:
+  - docs/BACKLOG.md
+  - docs/milestones/
+  - docs/validation/
+  - docs/decisions/ (ADR-0003 validation-depth policy governing)
+  - README.md documentation index

@@ -1,37 +1,47 @@
-# Current Work
+# CURRENT — generated view
 
-Documentation reconciled 2026-09-05 against clean `docs/context-layer` at `8f3d6fc`. This is the current status router; use the [README index](../README.md) for documentation authority and navigation.
+<!-- Generated from docs/progress.yaml by scripts/progress_tool.py. Do not edit by hand. -->
 
-## Implementation and release baseline
+Project: Kisab · Schema: relay-beacon/progress@v1
 
-- M0–M6.4.1 established offline records, Party → Trade → Settlement accounting projections, calculators and the Android shell. Later M7/UX work redesigned farmer workflows; M9 added grain units/text sizing, M10 farm activities, M11 activity-aware trades, and M12 instrumentation repairs. Their milestone/design records retain scoped acceptance evidence.
-- M13 records production-signed v0.2.2/code 5 publication and live same-signer OTA upgrade with data preservation: [validation record](validation/M13_PILOT_RELEASE_OTA_VALIDATION.md). These are repository-recorded results, not a fresh check of the remote release.
-- M15 generic cash entry is implemented (`8cccf91`); [validation](validation/M15_GENERIC_CASH_ENTRY_VALIDATION.md) and the later M14 device re-check (`a12457c`) supersede its initial Received-tile re-check limitation.
-- Later commits add empty-Khata CTA repairs, sale/purchase labels and spacing, Record theme adjustments, shared button dimensions and rounded styling. These changes are beyond the published artifact evidence even though source version remained 0.2.2/code 5 at that point.
-- 2026-12-12 consolidation (branch `consolidate/kisab2`): the divergent `Kisab2` tree (`bbb3e07`, separate unrelated history, itself based on the 2026-09-12 `aistudio` tree) is imported wholesale into this repository, and the app version is bumped to 0.3.0/code 6 ([release notes](release/RELEASE_NOTES_0.3.0.md)). Main-only documentation from `9c81a53` (F4 reconciliation in this router and [BACKLOG](BACKLOG.md), plus its five validation records) is preserved. Site release URLs remain `lazydeepak/kisab`. Imported as-is with the maintainer's acceptance (AGP 8.7.0, removed `REQUEST_INSTALL_PACKAGES`, plaintext vendored session storage, unwired `shared/` scaffolding, orphan `GoogleDriveSyncService`); the 2026-12-12 consolidated-repo audit then corrected these via PR #67 (encrypted foundation session storage vendored verbatim, install permission restored) and PR #68 (AGP 9.3.0 restored, dead/duplicate artifacts removed) — see [consolidated repo audit](validation/CONSOLIDATED_REPO_AUDIT_2026-12-12.md). An annotated `v0.3.0` tag points at the resulting `main` tip; signed publication is still pending ([BACKLOG](BACKLOG.md)).
-- 2026-12-12 branch audit: all 80 remote branches classified against `main` (ancestors, PR #32 squash lineage, patch-id equivalents, and squash-identical PR tips are already in `main`); the one genuinely missing item — the Gate A production-allocation evidence section from `validation/m7-gate-a-production-allocation` — is imported into [the M7 audit record](validation/M7_FARMER_WORKFLOW_AUDIT_2026-08-16.md). No branch sweep; historical refs retained. Evidence: [branch consolidation audit](validation/BRANCH_CONSOLIDATION_AUDIT_2026-12-12.md).
+## Current assignment
 
-## Verification and Pass 3
+- **KISAB-ACCOUNT-EMAIL-OTP** — Account setup / email OTP login implementation (PR #64)
 
-Normal engineering gate: `./gradlew :app:verifyLocal` (JVM tests, lintDebug, debug APK assembly, Android-test Kotlin compilation). It does **not** run connected instrumentation, human language review, or a release/device campaign. Apply [ADR-0003](decisions/ADR-0003-agent-workflow-and-validation-depth.md) proportionally; documentation changes need documentation checks.
+## Next priority
 
-- `580462e` repairs matcher compilation and adds evidence invalidation plus `commitSha` in `app/build/reports/verification/local-ci-evidence.json`.
-- `4b770c6` and `8f3d6fc` repair GONE-view assertions; shared button dimensions are referenced by the rounded style/drawable.
-- Existing local evidence inspected during this audit reports PASS at `8f3d6fcbec37c31bdd9d4ed1e33066cdee2d8d67`, Gradle 9.6.1 / Java 21.0.12. This is retained local evidence, not a gate rerun in this documentation session. Match report commit and APK digest before reuse; a HEAD field alone does not describe uncommitted source changes.
-- Pass 3 added `button_danger_background.xml` with no reference applying it. `08e5f92` wired it to `farmDetailsResetButton`/`farmDetailsDeleteButton` and `verifyLocal` passed; targeted device visual acceptance (danger rest/pressed states, dark mode, keyboard-overlap) is recorded in [validation](validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md). The broader styling audit (full screen/dialog sweep, light-mode captures, pressed-state contrast review) remains open.
-- Prior M12/M13/RC device PASS records remain valid for their recorded candidates; they do not establish connected-test or visual PASS for later Pass 3 changes.
+- **KISAB-M14-PILOT** — M14 PILOT-01 live farmer validation sessions (blocked)
 
-## Pending workstreams
+## Counts (fully accepted = Owner accepted)
 
-| Workstream | Remaining work / completion evidence |
-| --- | --- |
-| Global styling audit | Complete for this cycle: danger-button wiring, full-surface sweep, and label-contrast rework all recorded in [validation](validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md). Two accepted MINOR items moved to [backlog](BACKLOG.md) (S1 Add-Farm IME dip, S2 padding drift). Re-open only for a future dedicated styling pass or farmer-reported issue. |
-| English/Nepali validation | Automated part rechecked 2026-09-12: `LocalizationParityTest` PASS; lint found 3 `PluralsCandidate` defects ("%1$d days" → plurals, en + ne, call sites updated) now fixed and recorded in [validation](validation/LOCALIZATION_PLURAL_FIX_VALIDATION.md). Remaining: human bilingual review must validate meaning, terminology, dates/numbers, truncation, real workflows, plus the logged open items (shared Nepali warning/critical title, four benign `SetTextI18n` sites). |
-| Account setup / email login | **Implementation complete (PR #64, branch `feat/email-otp-account-flow`, merge pending maintainer acceptance).** ADR-0004 adopted; contract (`AuthProvider.EMAIL`, `AccountApi` OTP methods + failure kinds), `FakeAccountApi` OTP lifecycle, `EmailOtpFlow`, `OnlineAccountService.persistEstablishment`, EN/NE strings, and FarmActivity UI (button + dialogs) all merged to branch. `verifyLocal` BUILD SUCCESSFUL; 638 unit tests PASS. Device smoke on Moto Edge 60 Fusion (`/tmp/account_signin.png`, `/tmp/account_otp_dialog.png`). F4 bilingual review approved (Nepali meaning, shared warning/critical title, 4 benign `SetTextI18n`). Real backend/provider integration remains separate follow-up. Validation record: `docs/validation/ACCOUNT_EMAIL_OTP_FLOW_VALIDATION.md`. Reconciliation of bilingual/open gaps (2026-09-13): `docs/validation/ACCOUNT_BILINGUAL_GAP_RECONCILIATION.md`. F4 bilingual review approved by session authority; duplication at `values-ne/810/815` accepted for this release. |
-| M16 Cross-platform preparation | Plan proposed/routed ([M16 plan](milestones/M16_CROSS_PLATFORM_KMP_MIGRATION_PLAN.md)); not yet implemented in the app build. Session storage is self-contained: the encrypted foundation implementation (`foundation-session-android` 0.1.1) is vendored verbatim under `com.susankhya.foundation.session`, so local builds need no private package access. The unwired `shared/` KMP scaffolding imported by the consolidation was removed by the repo-audit cleanup (PR #68) pending a real wiring step. Automated verification gate (`:app:verifyLocal`) passes (644 unit tests, lint 0 errors). |
-| Farmer-wish features | Shareable khata shipped 2026-12-12 (plain-text statement via system share sheet); BS dates core shipped 2026-12-12 (verified BS 2000–2090 converter, BS suffix in khata rows + shared text, Calendar display preference (Both/BS first/Gregorian only) shipped 2026-12-12; picker/other lists deferred); price-memory hint + backup-file share shipped 2026-12-12 (quick-sale last-rate hint; Share backup in settings). Remaining wishes planned in phases — none open in the farmer-wishes record (photo attach shipped 2026-12-12: schema v16 per-trade receipt photos, capture/view/replace/remove; voice dictation in quick-sale fields + season summary shipped 2026-12-12: BS-year dialog + share text on the Hisab screen; due dates/interest/reminders shipped 2026-12-12: schema v15, editor fields, khata interest estimate, WorkManager due reminders): [farmer wishes record](validation/FARMER_WISHES_2026-12-12.md). Moto smoke 2026-12-12 passed launch/navigation/season/settings checks (one header-wrap defect found and fixed); interactive items (IME, voice, camera, reminder delivery) remain maintainer checks in the [device acceptance record](validation/DEVICE_ACCEPTANCE_2026-12-12.md), with new strings queued in the [Nepali review pack](validation/NEPALI_REVIEW_PACK_2026-12-12.md). Round-2 automated device pass (2026-12-12) verified share/BS/price-hint/season/voice-launch/photo-cycle/reminder-delivery on the Moto and found+fixed a spurious discard-guard anomaly (party editor close now clears its form; re-verified on device); remaining micro-checks are listed in the acceptance record. Round-3 micro-checks passed on the Moto 2026-12-12 (aged-trade interest $3.29 visual, reminder toggle suppression cycle, Nepali voice launch, dialog camera launch). |
-| M14 farmer pilot | P01 staged per [session record](validation/PILOT_01_SESSION_P01.md); recorded session count remains 0/3. Await live facilitator sessions with at least three consented participants. Pilot kit refreshed for v0.3.0 (protocol/runsheet/template + F1–F6 code-status mapping, 2026‑12‑12). Do not fabricate observations or alter the staged device environment. |
+- Jobs: 19 · fully_accepted: 0 · claimed: 4 · verified: 0 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 8 · blocked: 2
 
-Human/device validation continues alongside unrelated engineering. Participant availability blocks pilot completion, not documentation or other independent engineering. A named release gate can still require specific device/human evidence before release approval.
+## Promotable now (dependency-satisfied, documented order)
 
-For M14 use the [milestone](milestones/M14_PILOT_01_REAL_FARMER_VALIDATION.md), [protocol](validation/PILOT_01_PROTOCOL_v0.3.0.md) and [session template](validation/PILOT_01_SESSION_TEMPLATE.md). Write observations only from live sessions; consolidate the planned results after ≥3 sessions. Deferred pilot findings remain in [BACKLOG](BACKLOG.md).
+- (none)
+
+## Blocked
+
+- **KISAB-V030-PUBLICATION** — Run release signing flow from annotated v0.3.0 tag (protected release-signing environment), then update site release data and pilot manifest. Do not invent chec
+- **KISAB-M14-PILOT** — P01 staged; recorded session count 0/3. Await live facilitator sessions with at least three consented participants. Do not fabricate observations.
+
+## Awaiting Owner acceptance (not fully accepted)
+
+- **KISAB-M13-SIGNED-OTA** (technically_accepted) — M13 production-signed v0.2.2 publication and same-signer OTA upgrade
+- **KISAB-STYLING-AUDIT** (technically_accepted) — Global styling audit cycle (danger-button wiring, full-surface sweep, label contrast)
+- **KISAB-S1-IME-DIP** (claimed) — S1 Add-Farm IME dip (CREATE FARM below IME top)
+- **KISAB-S2-PADDING-DRIFT** (technically_accepted) — S2 padding drift to spacing scale
+- **KISAB-BILINGUAL-VALIDATION** (claimed) — English/Nepali human bilingual validation
+- **KISAB-ACCOUNT-EMAIL-OTP** (claimed) — Account setup / email OTP login implementation (PR #64)
+- **KISAB-FARMER-WISHES-SHIPPED** (technically_accepted) — Farmer-wish shipped set W1-W8 phases 1-6 (share khata, BS dates, price hint, backup share, due dates/interest, season summary, voice, photo
+- **KISAB-PILOT-FINDINGS-F1-F6** (claimed) — Pilot rehearsal findings F1-F6 disposition from live session evidence
+- **KISAB-DISCARD-GUARD** (technically_accepted) — Spurious discard-guard prompts investigation (editor-state lifecycle)
+
+## Milestones
+
+- **M13-RELEASE-OTA** (technically_accepted) — M13 pilot release and signed OTA publication (v0.2.2) · fully accepted 0/1
+- **M14-PILOT-01** (blocked) — M14 farmer pilot real validation (PILOT-01) · fully accepted 0/2
+- **M16-CROSS-PLATFORM** (proposed) — M16 cross-platform (KMP migration) preparation · fully accepted 0/1
+
+Updated from register updated_at: 2026-12-25. Full record: docs/progress.yaml.
+Worker duty: update the register + job history with verification measures before reporting complete.

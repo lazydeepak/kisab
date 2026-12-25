@@ -35,7 +35,8 @@ Use [current status and QA](docs/CURRENT.md) for the implementation baseline, re
 | Document | Authority / use |
 | --- | --- |
 | [Product charter](docs/charter/Kisab-Product-Charter.md) | Goal, current scope, ownership boundary and architecture overview |
-| [Current work](docs/CURRENT.md) | Current status, verification limits and active workstreams |
+| [Current work](docs/CURRENT.md) | Generated current view from the progress register |
+| [Progress register](docs/progress.yaml) | Canonical execution state (Relay Beacon format v1): milestones, jobs, acceptance state |
 | [Backlog](docs/BACKLOG.md) | Deferred work and pilot observations awaiting evidence |
 | [Boundary ADR](docs/decisions/ADR-0001-kisab-v1-boundary.md) | Product/foundation ownership decision |
 | [Multiplatform ADR](docs/decisions/ADR-0002-post-v0.2.0-multiplatform-direction.md) | Accepted but frozen direction; not an implemented backend |

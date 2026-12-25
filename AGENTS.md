@@ -6,7 +6,7 @@ Kisab is a standalone offline-first Android farm ledger app (`com.susankhya.kisa
 
 - Code, tests, schema, and Git history are implementation ground truth. Documentation may lag; verify against it before substantive work.
 - Check Git state first: current branch, dirty files, recent log. Do not assume state from summaries.
-- Current work is routed through `docs/CURRENT.md`. Start there. If it conflicts with Git reality, fix the router or report the discrepancy — do not silently pick one.
+- Current work is routed through `docs/progress.yaml` (canonical execution register) and its generated view `docs/CURRENT.md` — start there. The pre-v1 native router is archived at `docs/native-current-2026-12-25.md`. If registers conflict with Git reality, fix the router or report the discrepancy — do not silently pick one.
 - Old milestone and validation records under `docs/milestones/` and `docs/validation/` describe completed or scoped work, not current requirements. Treat them as evidence and context only.
 - Archives and project history are investigation-only. Do not mine them for active tasks.
 
@@ -31,3 +31,21 @@ Load architecture, design, decision, and localization documents only when releva
 - Deferred/future work: `docs/BACKLOG.md`
 - Product charter: `docs/charter/Kisab-Product-Charter.md`
 - Build, signing, and release operations: `README.md` and `docs/release/`
+
+## Relay Beacon managed development
+
+Execution state is managed in `docs/progress.yaml` (Relay Beacon progress
+format v1; adapter map: `.relay-beacon/manifest.yaml`). `docs/CURRENT.md`
+is generated — never hand-edit it; regenerate with
+`python3 scripts/progress_tool.py generate` and validate with
+`python3 scripts/progress_tool.py check` (requires PyYAML) after register
+edits. ADR-0003 validation-depth policy still governs how much validation
+a change needs (documentation changes need documentation checks); this
+register does not replace maintainer acceptance, device/human validation,
+or release gates. Nothing is fully accepted until the maintainer accepts
+it. Agents fill roles (Planner/Worker/Reviewer) as assignments — never
+inferred from agent type. Raw conversation archive:
+`.relay-beacon/conversations/` (gitignored bodies, committed index).
+Durable state changes follow the multi-agent rule above: committed (this
+adoption traveled as a PR branch for maintainer acceptance) and reconciled
+before handoff.

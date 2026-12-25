@@ -27,3 +27,7 @@ keystores/
 
 # Website build output (regenerate with: cd site && npm run build)
 dist/
+
+# Relay Beacon conversation archive: raw bodies local only, index tracked.
+.relay-beacon/conversations/*.jsonl
+.relay-beacon/conversations/**/*.jsonl
