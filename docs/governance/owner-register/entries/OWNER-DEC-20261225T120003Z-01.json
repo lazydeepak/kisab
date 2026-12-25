@@ -1,0 +1,38 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-DEC-20261225T120003Z-01",
+  "kind": "decision",
+  "title": "ADR-0003: Agent Workflow and Validation Depth",
+  "owner_statement": "Use this workflow for future feature, UI/UX, release, and validation work:\n\n1. Maintainer states what they want.\n2. Codex prepares bounded agent work: scope, non-goals, acceptance criteria, files to respect, and what not to touch.\n3. Agent implements or upgrades within that scope.\n4. Codex reviews the agent output for fit, risk, scope creep, and unnecessary validation.\n5. Maintainer accepts or rejects function and UI/UX.\n6. Only after maintainer acceptance, Codex prepares a targeted validation prompt.\n7. Agent validates at the approved depth.\n\nImplementation comes before validation. Maintainer acceptance comes before any broad validation campaign.",
+  "owner_channel": "planner",
+  "owner_date": "2026-08-15",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-25T12:00:03Z",
+  "provenance": {
+    "type": "repository_decision",
+    "reference": "docs/decisions/ADR-0003-agent-workflow-and-validation-depth.md (ADR status Accepted; imported 2026-12-25 into repo owner register)",
+    "verification": "repository_decision"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "ADR-0003: Agent Workflow and Validation Depth"
+    ],
+    "paths": [],
+    "environment": null,
+    "exclusions": []
+  },
+  "constraints": [],
+  "valid_from": "2026-08-15",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml"
+  ],
+  "runtime_reference": null
+}
