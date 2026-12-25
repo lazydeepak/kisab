@@ -1,0 +1,51 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261225T093714Z-01",
+  "kind": "approval",
+  "title": "KISAB-REPO-AUDIT publication: push branch and open PR to main",
+  "owner_statement": "Owner approval received via Planner relay (Relay 2a2ae45a60054a3f8df7d832, 2026-12-25T09:36:54Z): record the KISAB-REPO-AUDIT authorization, push branch docs/repo-audit-2026-12-25 to lazydeepak/kisab, and open a pull request targeting main. No merge, release, or deployment is authorized by this approval.",
+  "owner_channel": "planner",
+  "owner_date": "2026-12-25",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-25T09:37:14Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Planner relay 2a2ae45a60054a3f8df7d832 (2026-12-25T09:36:54Z) conveying Owner approval received for KISAB-REPO-AUDIT push and PR only; recorded by Worker in the same session. No direct Owner-channel quote is available in this session.",
+    "verification": "owner_quote_recorded"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "push branch docs/repo-audit-2026-12-25 to origin lazydeepak/kisab",
+      "open pull request from docs/repo-audit-2026-12-25 targeting main"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261225T093714Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/validation/REPO_AUDIT_2026-12-25.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "merge the pull request",
+      "release signing, publication, or deployment",
+      "implementation changes beyond the recorded audit fix pass"
+    ]
+  },
+  "constraints": [
+    "Push and pull request only; merge requires a separate decision"
+  ],
+  "valid_from": "2026-12-25",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/validation/REPO_AUDIT_2026-12-25.md"
+  ],
+  "runtime_reference": null
+}

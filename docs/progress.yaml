@@ -875,25 +875,27 @@ jobs:
   slot: null
   depends_on: []
   authorization:
-    ref: null
-    text: 'Session direction to audit the project and continue ("go on") after the audit report, 2026-12-25; read-only scope with the normal verifyLocal gate only.'
+    ref: OWNER-APR-20261225T093714Z-01
+    text: 'Owner approval received via Planner relay 2a2ae45a60054a3f8df7d832 (2026-12-25T09:36:54Z): push docs/repo-audit-2026-12-25 and open PR targeting main only; no merge, release, or deployment. Prior session direction remains the audit scope.'
     scope_in:
     - docs/progress.yaml
     - docs/CURRENT.md
     - docs/validation/REPO_AUDIT_2026-12-25.md
+    - docs/governance/owner-register/entries/OWNER-APR-20261225T093714Z-01.json
     - .github/workflows/
     - scripts/
     scope_out:
     - code changes
     - device/instrumentation validation campaigns
     - release signing or publication
-    - pushing or merging this filing (separate maintainer step)
+    - merging this filing (separate decision required)
   acceptance:
     criteria:
     - { text: Normal gate passes on audited HEAD, measure: './gradlew :app:verifyLocal evidence commitSha == HEAD', expected: 'BUILD SUCCESSFUL; evidence status passed' }
     - { text: Secrets scan clean, measure: 'gitleaks detect --source . --redact --no-banner', expected: 'no leaks found' }
     - { text: Workflow and shell lint clean, measure: 'actionlint; shellcheck scripts/release-preflight.sh', expected: 'exit 0 for both' }
     - { text: Findings and non-coverage recorded, measure: 'docs/validation/REPO_AUDIT_2026-12-25.md', expected: 'record present and matches measured results; Owner acceptance pending' }
+    - { text: Publication authorized and recorded, measure: 'owner-register entry + git ls-remote origin docs/repo-audit-2026-12-25 + PR head check', expected: 'entry present and check-progress ok; remote HEAD == PR head SHA; PR open targeting main; not merged' }
     technical:
       mode: planner_required
       state: pending
@@ -916,10 +918,11 @@ jobs:
     decisions: []
   conversation: null
   blockers: []
-  next_action: Fix pass committed locally on docs/repo-audit-2026-12-25 (c11bc86, 8bc7164; not pushed);
-    Owner/maintainer review and acceptance pending. Remaining lint warnings stay tracked under
-    KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME deprecation, and detekt/ktlint/dependency-check
-    adoption are separate Owner decisions. Nothing fully accepted until Owner accepts.
+  next_action: Publication authorized by OWNER-APR-20261225T093714Z-01 (push + PR only, no merge);
+    branch pushed for PR targeting main — Planner technical review and Owner acceptance pending.
+    Remaining lint warnings stay tracked under KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME
+    deprecation, and detekt/ktlint/dependency-check adoption are separate Owner decisions. Nothing
+    fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions: {}

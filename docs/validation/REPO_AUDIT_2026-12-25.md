@@ -124,3 +124,55 @@ maintainer acceptance still pending):
   intentional/separate categories under `KISAB-LINT-WARNINGS`.
   `detekt`/`ktlint`/`dependency-check`/`trufflehog` adoption remains an
   Owner decision (not installed or wired by this pass).
+
+## Publication authorization — 2026-12-25
+
+Owner approval received and recorded before publication:
+
+- **Authorization entry:** `OWNER-APR-20261225T093714Z-01`
+  (`docs/governance/owner-register/entries/OWNER-APR-20261225T093714Z-01.json`,
+  kind `approval`, channel `planner`, provenance `conversation` /
+  `owner_quote_recorded`, via Planner relay `2a2ae45a60054a3f8df7d832`,
+  2026-12-25T09:36:54Z). Scope: push `docs/repo-audit-2026-12-25` to
+  `origin` (`lazydeepak/kisab`) and open a PR targeting `main` only.
+  Exclusions: merge, release signing/publication/deployment, and
+  implementation changes beyond the recorded fix pass.
+- **Register update (same governed change):** `KISAB-REPO-AUDIT`
+  `authorization.ref` set to the entry above, publication criterion
+  added (remote HEAD == PR head SHA, PR open targeting `main`, not
+  merged), and `next_action` updated. `docs/CURRENT.md` regenerated
+  with `scripts/progress_tool.py generate` (never hand-edited);
+  `python3 scripts/progress_tool.py check` must pass before push.
+- **Commits in this PR** (base `main` `33aaeaa`):
+  `1ddbfbe6771050a83750164b473621c8916aa43b` (audit filing),
+  `c11bc863ca6d3b988fa9e7c5608439a4802d7ef5` (fix(ci)),
+  `8bc71645279dce20b5c9d8d79bf0f3c282571fb1` (fix(deps)),
+  `509bb54da49753f2b54ee99335900d0ff65a4780` (fix-pass evidence),
+  plus this publication-record commit (docs/register only).
+- **Verification bound to `509bb54`** (executable verified HEAD;
+  `8bc7164..509bb54` and the publication commit are docs-only, so
+  the evidence carries forward): `./gradlew :app:verifyLocal
+  :app:verifyReleaseMetadata` BUILD SUCCESSFUL; evidence JSON
+  `passed`, `commitSha == 509bb54…`, Gradle 9.6.1 / Java 21.0.12;
+  682 unit tests, 0 failures/errors/skipped; Lint 100 warnings,
+  0 errors; debug APK 7,932,291 bytes, SHA-256
+  `fc4e51af52814fb2c3286e1235460e61fa09958a2ee5b4e09e18cf73bca64bc4`;
+  `actionlint`/`shellcheck` clean; `zizmor` 1 informational
+  (`superfluous-actions`, deferred below); `lychee --offline` 61 OK /
+  0 errors; `gitleaks` no leaks; `progress_tool.py check` ok.
+- **Security improvements in this PR:** SHA-pinned `ci.yml` actions;
+  `persist-credentials: false` on all six flagged checkouts;
+  `rc-sign.yml` template-injection values moved to `env:`; dependency
+  bumps listed in the fix-pass section above.
+- **Remaining 100 Lint warnings (0 errors):** ButtonStyle 31, UseKtx
+  28, ApplySharedPref 20, SetTextI18n 6, UseCompatLoadingForDrawables
+  4, ButtonOrder 4, plus 7 singles — tracked under
+  `KISAB-LINT-WARNINGS`; no unrelated lint cleanup in this PR.
+- **Deliberately deferred (separate Owner decisions):** compileSdk
+  36 → 37; `SOFT_INPUT_ADJUST_RESIZE` deprecation
+  (`FarmActivity.kt:7394`, needs device validation per ADR-0003);
+  `superfluous-actions` on `softprops/action-gh-release`;
+  `detekt`/`ktlint`/`dependency-check`/`trufflehog` adoption.
+- **Acceptance gaps:** Planner technical review pending; Owner
+  acceptance pending. Nothing fully accepted until the Owner accepts.
+  Merge requires a separate decision (excluded above).
