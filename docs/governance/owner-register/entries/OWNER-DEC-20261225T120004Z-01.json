@@ -1,0 +1,38 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-DEC-20261225T120004Z-01",
+  "kind": "decision",
+  "title": "ADR-0004: Email Login Method and Lifecycle (Email OTP)",
+  "owner_statement": "### Authentication method: Email OTP\n- Person authenticates with a 6-digit numeric OTP delivered by email.\n- No password hash storage, no password-reset surface, no weak-password\n  policy in scope. Email password and magic-link can be added later as\n  additional provider options; they are out of scope for this decision.\n- OTP is a provider credential only; it never becomes the Kisab\n  `accountId`. Reuse the existing `AuthProvider.EMAIL` (new enum value) \u2192\n  `AccountApi` \u2192 `OnlineAccountService.establish` path unmodified in its\n  rollback and linking behavior.\n\n### Backend exchange (client contract addition)\nExtends `AccountApi` (still no real backend in-repo; contract + fake only):\n\n1. `requestEmailOtp(email)` \u2192 `EmailOtpRequested { requestId, expiresAtEpochMillis }`\n   - Server sends the 6-digit code by email; it is never returned to the client.\n   - Response carries a server-gated `requestId` used for verification.\n2. `verifyEmailOtpAndEstablish(requestId, otp, localUserId?)` \u2192\n   `EstablishAccountResponse` (exact current response shape: `accountId`,\n   `sessionId`, `accessToken`, optional `refreshToken`).\n   - All existing error kinds apply; add `OTP_EXPIRED` and `OTP_RATE_LIMITED`\n     to `AccountApiFailureKind` so the UI can differentiate expiry/cooldown\n     from `INVALID_CREDENTIAL`.\n\n### Lifecycle rules (must be implemented with the feature)\n- Code + request: valid for 10 minutes from issuance; single-use.\n- Resend cooldown: 60 seconds per email; button hidden/disabled until then.\n- Attempt limit: 5 per request; on the 5th failed attempt the request is\n  invalidated server-side and the user restarts (`requestEmailOtp`).\n- Client state: OTP values never persist; the active `requestId`/tokens live\n  only in memory during the verification dialog and in keystore-backed\n  `KisabSessionStorageAdapter` afterwards.\n- Session recovery: refresh token (when present) restores a session through\n  the existing storage path; no re-verification needed until expiry.\n- Sign-o",
+  "owner_channel": "planner",
+  "owner_date": "2026-09-12",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-25T12:00:04Z",
+  "provenance": {
+    "type": "repository_decision",
+    "reference": "docs/decisions/ADR-0004-email-otp-method-and-lifecycle.md (ADR status Accepted; imported 2026-12-25 into repo owner register)",
+    "verification": "repository_decision"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "ADR-0004: Email Login Method and Lifecycle (Email OTP)"
+    ],
+    "paths": [],
+    "environment": null,
+    "exclusions": []
+  },
+  "constraints": [],
+  "valid_from": "2026-09-12",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml"
+  ],
+  "runtime_reference": null
+}

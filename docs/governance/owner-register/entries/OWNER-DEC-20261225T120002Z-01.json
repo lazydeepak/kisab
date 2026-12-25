@@ -1,0 +1,38 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-DEC-20261225T120002Z-01",
+  "kind": "decision",
+  "title": "ADR-0002: Post-v0.2.0 Multiplatform Direction",
+  "owner_statement": "Kisab will eventually become a multi-client product with:\n\n- Android;\n- Web;\n- iPhone;\n- iPad;\n- macOS;\n- Windows.\n\nAll clients will access one authoritative backend through APIs. No client will access the authoritative database directly.\n\nOffline-capable clients, including Android and any future suitable Apple or Windows clients, will keep a local store and synchronize with the backend. The backend remains the authoritative shared system of record, while local stores support low-connectivity use and fast field workflows.\n\nServBay is the approved initial local development environment for the first backend and web prototype. It is not a production hosting decision.\n\nFuture client, backend, web, sync, and contract surfaces will have component-specific CI/CD once those components exist. This ADR does not create those components or pipelines.",
+  "owner_channel": "planner",
+  "owner_date": "2026-08-15",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-25T12:00:02Z",
+  "provenance": {
+    "type": "repository_decision",
+    "reference": "docs/decisions/ADR-0002-post-v0.2.0-multiplatform-direction.md (ADR status Accepted; imported 2026-12-25 into repo owner register)",
+    "verification": "repository_decision"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "ADR-0002: Post-v0.2.0 Multiplatform Direction"
+    ],
+    "paths": [],
+    "environment": null,
+    "exclusions": []
+  },
+  "constraints": [],
+  "valid_from": "2026-08-15",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml"
+  ],
+  "runtime_reference": null
+}

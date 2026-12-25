@@ -47,3 +47,8 @@ self-accepts work. Adapter map: `.relay-beacon/manifest.yaml`.
   register records that blocker explicitly.
 - Runtime enforcement (host prompting/promotion, conversation recording)
   is Relay Beacon product work; adoption here is documentation + validation.
+
+
+## Owner register (2026-12-25, later, PR branch)
+
+Created `docs/governance/owner-register/` (schema `relay-owner-register-entry/v1`) with 4 entries imported from accepted ADRs ADR-0001..0004 in `docs/decisions/` (provenance `repository_decision`; dates from each ADR file's first commit). ADR-0003 maintainer-acceptance/validation-depth policy still governs execution. Validation via `scripts/progress_tool.py check`.

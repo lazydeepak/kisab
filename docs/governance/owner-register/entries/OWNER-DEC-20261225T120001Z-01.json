@@ -1,0 +1,38 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-DEC-20261225T120001Z-01",
+  "kind": "decision",
+  "title": "ADR-0001: Kisab v1 Product Boundary",
+  "owner_statement": "Kisab will own farm domain concepts and the first user journey for v1. The foundation will remain responsible for technical concerns such as secure session persistence and platform integration only.",
+  "owner_channel": "planner",
+  "owner_date": "2026-07-31",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-25T12:00:01Z",
+  "provenance": {
+    "type": "repository_decision",
+    "reference": "docs/decisions/ADR-0001-kisab-v1-boundary.md (ADR status Accepted; imported 2026-12-25 into repo owner register)",
+    "verification": "repository_decision"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "ADR-0001: Kisab v1 Product Boundary"
+    ],
+    "paths": [],
+    "environment": null,
+    "exclusions": []
+  },
+  "constraints": [],
+  "valid_from": "2026-07-31",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml"
+  ],
+  "runtime_reference": null
+}
