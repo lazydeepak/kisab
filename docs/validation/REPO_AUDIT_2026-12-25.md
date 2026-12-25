@@ -77,3 +77,50 @@ No code changes were made by this audit. Suggested follow-ups, each as
 its own job/PR with maintainer acceptance: refresh `KISAB-LINT-WARNINGS`
 counts (107), dependency-update PR, SHA-pin `ci.yml` actions, and an
 Owner decision on adopting `detekt`/`zizmor`/`lychee`/dependency-check.
+
+## Fix pass — 2026-12-25 (same day, branch `docs/repo-audit-2026-12-25`)
+
+The suggestions above were then actioned locally (commits `c11bc86`
+and `8bc7164`, on top of the filing commit `1ddbfbe`; not pushed —
+maintainer acceptance still pending):
+
+- **`fix(ci)` (`c11bc86`):** `ci.yml` actions SHA-pinned to the exact
+  commits their tags resolve to (`checkout@v4` → `11d5960…`,
+  `setup-java@v4` → `cf277c6…`, `setup-android@v3` → `9fc6c4e…`, the
+  latter two matching release-workflow practice; `upload-artifact` was
+  already pinned). Added `persist-credentials: false` to all six
+  checkouts `zizmor` flagged (`artipacked`, medium): `ci.yml` ×1,
+  `rc-sign.yml` ×2, `release.yml` ×3. Moved the seven interpolated
+  `${{ … }}` values in `rc-sign.yml` `run:` blocks to `env:` passing
+  (`template-injection`, informational).
+- **`fix(deps)` (`8bc7164`):** bumped to the Lint-flagged versions —
+  `appcompat` 1.7.0 → 1.8.0, `activity-ktx` 1.9.0 → 1.13.1,
+  `work-runtime-ktx` 2.10.1 → 2.12.0, `kotlinx-coroutines` 1.9.0 →
+  1.11.0 (android + test), test-only `org.json` 20240303 → 20261213.
+  The compileSdk 36 → 37 notice was **not** taken (toolchain-level
+  change; separate decision).
+- **New audit layers run for the fix pass:** `zizmor` 1.33.1 went from
+  33 findings (6 medium, 8 informational, 19 suppressed) to 1
+  informational (`superfluous-actions` on
+  `softprops/action-gh-release` in `release.yml` — deferred: replacing
+  it with `gh release` changes release-flow behavior). `lychee` 0.24.2
+  `--offline` over `docs/**/*.md`, `README.md`, `AGENTS.md`: 61 OK,
+  0 errors (17 external excluded under `--offline`). `actionlint`
+  re-run clean after edits.
+- **Final clean-tree measures at `8bc7164`:** `./gradlew
+  :app:verifyLocal :app:verifyReleaseMetadata` BUILD SUCCESSFUL
+  (exit 0); 682 unit tests, 0 failures/errors/skipped; Lint 100
+  warnings, 0 errors (only stale-dependency notice left is
+  compileSdk 37); evidence JSON `passed` with commitSha == HEAD,
+  debug APK 7,932,291 bytes, SHA-256
+  `722d6bda563b117ca78e12e4f9c5a43c91ff3c22e31ef3cd16ce4b889caede56`;
+  `gitleaks` re-run: no leaks. `progress_tool.py check` re-run after
+  this record update.
+- **Deliberately deferred:** the `SOFT_INPUT_ADJUST_RESIZE` deprecation
+  (`FarmActivity.kt:7394`) — replacing legacy adjustResize with
+  window-insets handling changes dialog IME behavior and needs device
+  validation (none attached; ADR-0003), so it stays a visible warning,
+  not a suppression. The remaining 100 Lint warnings are the tracked
+  intentional/separate categories under `KISAB-LINT-WARNINGS`.
+  `detekt`/`ktlint`/`dependency-check`/`trufflehog` adoption remains an
+  Owner decision (not installed or wired by this pass).

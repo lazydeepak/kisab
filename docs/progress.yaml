@@ -916,9 +916,10 @@ jobs:
     decisions: []
   conversation: null
   blockers: []
-  next_action: Owner/maintainer review of the audit record; disposition findings (lint-warning follow-through,
-    dependency updates, ci.yml SHA pinning, missing detekt/zizmor/lychee tooling) as separate jobs. Nothing
-    fully accepted until Owner accepts.
+  next_action: Fix pass committed locally on docs/repo-audit-2026-12-25 (c11bc86, 8bc7164; not pushed);
+    Owner/maintainer review and acceptance pending. Remaining lint warnings stay tracked under
+    KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME deprecation, and detekt/ktlint/dependency-check
+    adoption are separate Owner decisions. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions: {}
