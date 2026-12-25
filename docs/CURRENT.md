@@ -14,7 +14,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 
 ## Counts (fully accepted = Owner accepted)
 
-- Jobs: 20 · fully_accepted: 0 · claimed: 4 · verified: 1 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 8 · blocked: 2
+- Jobs: 20 · fully_accepted: 0 · claimed: 4 · verified: 0 · technically_accepted: 6 · active: 0 · ready: 0 · proposed: 8 · blocked: 2
 
 ## Promotable now (dependency-satisfied, documented order)
 
@@ -36,7 +36,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 - **KISAB-FARMER-WISHES-SHIPPED** (technically_accepted) — Farmer-wish shipped set W1-W8 phases 1-6 (share khata, BS dates, price hint, backup share, due dates/interest, season summary, voice, photo
 - **KISAB-PILOT-FINDINGS-F1-F6** (claimed) — Pilot rehearsal findings F1-F6 disposition from live session evidence
 - **KISAB-DISCARD-GUARD** (technically_accepted) — Spurious discard-guard prompts investigation (editor-state lifecycle)
-- **KISAB-REPO-AUDIT** (verified) — Repository audit 2026-12-25: read-only gate, lint, secrets, APK, and workflow review
+- **KISAB-REPO-AUDIT** (technically_accepted) — Repository audit 2026-12-25: read-only gate, lint, secrets, APK, and workflow review
 
 ## Milestones
 

@@ -867,7 +867,7 @@ jobs:
   milestone: null
   title: 'Repository audit 2026-12-25: read-only gate, lint, secrets, APK, and workflow review'
   objective: 'Record a reproducible read-only audit of main at 33aaeaa with host-measured verification, findings, and explicit non-coverage. Owner acceptance remains pending.'
-  status: verified
+  status: technically_accepted
   priority:
     value: null
     set_by: documented_order
@@ -898,8 +898,8 @@ jobs:
     - { text: Publication authorized and recorded, measure: 'owner-register entry + git ls-remote origin docs/repo-audit-2026-12-25 + PR head check', expected: 'entry present and check-progress ok; remote HEAD == PR head SHA; PR open targeting main; not merged' }
     technical:
       mode: planner_required
-      state: pending
-      by: null
+      state: accepted
+      by: Planner
     verification: null
     owner:
       state: pending
@@ -918,11 +918,11 @@ jobs:
     decisions: []
   conversation: null
   blockers: []
-  next_action: Publication authorized by OWNER-APR-20261225T093714Z-01 (push + PR only, no merge);
-    branch pushed for PR targeting main — Planner technical review and Owner acceptance pending.
-    Remaining lint warnings stay tracked under KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME
-    deprecation, and detekt/ktlint/dependency-check adoption are separate Owner decisions. Nothing
-    fully accepted until Owner accepts.
+  next_action: Technically accepted by Planner on the pull request 86 record (CI run 51764255482 success);
+    Owner acceptance pending — merge requires a separate decision. Remaining lint warnings stay
+    tracked under KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME deprecation, and
+    detekt/ktlint/dependency-check adoption are separate Owner decisions. Nothing fully accepted
+    until Owner accepts.
   provenance:
     derived_from: []
   extensions: {}
