@@ -863,6 +863,69 @@ jobs:
     derived_from: []
   extensions:
     migration: pre-v1-2026-12-25
+- id: KISAB-REPO-AUDIT
+  milestone: null
+  title: 'Repository audit 2026-12-25: read-only gate, lint, secrets, APK, and workflow review'
+  objective: 'Record a reproducible read-only audit of main at 33aaeaa with host-measured verification, findings, and explicit non-coverage. Owner acceptance remains pending.'
+  status: technically_accepted
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: OWNER-APR-20261225T093714Z-01
+    text: 'Owner approval received via Planner relay 2a2ae45a60054a3f8df7d832 (2026-12-25T09:36:54Z): push docs/repo-audit-2026-12-25 and open PR targeting main only; no merge, release, or deployment. Prior session direction remains the audit scope.'
+    scope_in:
+    - docs/progress.yaml
+    - docs/CURRENT.md
+    - docs/validation/REPO_AUDIT_2026-12-25.md
+    - docs/governance/owner-register/entries/OWNER-APR-20261225T093714Z-01.json
+    - .github/workflows/
+    - scripts/
+    scope_out:
+    - code changes
+    - device/instrumentation validation campaigns
+    - release signing or publication
+    - merging this filing (separate decision required)
+  acceptance:
+    criteria:
+    - { text: Normal gate passes on audited HEAD, measure: './gradlew :app:verifyLocal evidence commitSha == HEAD', expected: 'BUILD SUCCESSFUL; evidence status passed' }
+    - { text: Secrets scan clean, measure: 'gitleaks detect --source . --redact --no-banner', expected: 'no leaks found' }
+    - { text: Workflow and shell lint clean, measure: 'actionlint; shellcheck scripts/release-preflight.sh', expected: 'exit 0 for both' }
+    - { text: Findings and non-coverage recorded, measure: 'docs/validation/REPO_AUDIT_2026-12-25.md', expected: 'record present and matches measured results; Owner acceptance pending' }
+    - { text: Publication authorized and recorded, measure: 'owner-register entry + git ls-remote origin docs/repo-audit-2026-12-25 + PR head check', expected: 'entry present and check-progress ok; remote HEAD == PR head SHA; PR open targeting main; not merged' }
+    technical:
+      mode: planner_required
+      state: accepted
+      by: Planner
+    verification: null
+    owner:
+      state: pending
+      by: null
+  verify_commands:
+  - './gradlew :app:verifyLocal'
+  - './gradlew -q :app:verifyReleaseMetadata'
+  - python3 scripts/progress_tool.py check
+  - actionlint
+  - shellcheck scripts/release-preflight.sh
+  - gitleaks detect --source . --redact --no-banner
+  - git diff --check 0b79d08..33aaeaa
+  records:
+    record: docs/validation/REPO_AUDIT_2026-12-25.md
+    history: docs/validation/REPO_AUDIT_2026-12-25.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: Technically accepted by Planner on the pull request 86 record (CI run 51764255482 success);
+    Owner acceptance pending — merge requires a separate decision. Remaining lint warnings stay
+    tracked under KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME deprecation, and
+    detekt/ktlint/dependency-check adoption are separate Owner decisions. Nothing fully accepted
+    until Owner accepts.
+  provenance:
+    derived_from: []
+  extensions: {}
 blockers:
 - id: KISAB-PARTICIPANT-AVAILABILITY
   owner: Owner
