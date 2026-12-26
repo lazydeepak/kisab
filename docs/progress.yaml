@@ -552,7 +552,7 @@ jobs:
   milestone: null
   title: 'W5 remaining: rate trend (last three rates)'
   objective: 'W5 remaining: rate trend (last three rates)'
-  status: proposed
+  status: claimed
   priority:
     value: null
     set_by: documented_order
@@ -560,12 +560,33 @@ jobs:
   slot: null
   depends_on: []
   authorization:
-    ref: null
-    text: null
-    scope_in: []
-    scope_out: []
+    ref: OWNER-APR-20261226T021140Z-01
+    text: 'Owner stated "Go ahead" in direct session 2026-12-26 for the bounded display-only W5 slice as presented; local implementation only, publication requires separate authorization.'
+    scope_in:
+    - app/src/main/kotlin/com/susankhya/kisab/domain/ProductSaleHistory.kt
+    - app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt
+    - app/src/main/kotlin/com/susankhya/kisab/ui/RecentRatesText.kt
+    - app/src/main/res/values/strings.xml
+    - app/src/main/res/values-ne/strings.xml
+    - app/src/test/kotlin/com/susankhya/kisab/domain/ProductSaleHistoryTest.kt
+    - app/src/test/kotlin/com/susankhya/kisab/ui/RecentRatesTextTest.kt
+    - docs/governance/owner-register/entries/OWNER-APR-20261226T021140Z-01.json
+    - docs/progress.yaml
+    - docs/CURRENT.md
+    - docs/BACKLOG.md
+    scope_out:
+    - schema, storage, codec, or migration changes
+    - changes to the existing latest-rate hint text or rate prefill behavior
+    - supplier or trade-editor surfaces, graphs, notifications, or backend work
+    - push, pull request, merge, release, or deployment (separate authorization required)
+    - KISAB-W1-BS-REMAINING, KISAB-W4-LOW-STOCK, or KISAB-W7-PRODUCTION-QTY implementation
   acceptance:
-    criteria: []
+    criteria:
+    - { text: Customer-first last-three scope and ordering, measure: 'ProductSaleHistoryTest recentSaleRatesForContext cases', expected: 'customer rates win when present, product fallback otherwise, newest-first cap 3, product-isolated' }
+    - { text: Unit homogeneity suppression, measure: 'mixed-unit and mixed custom-label fixtures', expected: 'context returns empty so no trend line; latest hint unchanged' }
+    - { text: Trend formatter assembly, measure: 'RecentRatesTextTest', expected: 'empty below two entries; exact label plus newest-first rate/date join at two or more' }
+    - { text: No regression to latest hint or prefill, measure: 'existing ProductSaleHistoryTest latest cases plus focused test run', expected: 'all pre-existing latest-rate tests pass unchanged' }
+    - { text: Normal gate passes, measure: './gradlew :app:verifyLocal evidence commitSha == HEAD', expected: 'BUILD SUCCESSFUL; evidence status passed; lint 0 errors' }
     technical:
       mode: planner_required
       state: pending
@@ -574,14 +595,18 @@ jobs:
     owner:
       state: pending
       by: null
-  verify_commands: []
+  verify_commands:
+  - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.domain.ProductSaleHistoryTest --tests com.susankhya.kisab.ui.RecentRatesTextTest'
+  - './gradlew :app:verifyLocal'
+  - python3 scripts/progress_tool.py check
   records:
     record: docs/BACKLOG.md
     history: docs/BACKLOG.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261226T021140Z-01.json
   conversation: null
   blockers: []
-  next_action: Last-rate hint shipped; trend view remains.
+  next_action: Implemented locally on feat/w5-rate-trend; awaiting Planner technical review and Owner acceptance. Display-only last-three-rates line with customer-first fallback and homogeneous-unit suppression; existing hint and prefill unchanged. Publication requires separate authorization. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions:

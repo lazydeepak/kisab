@@ -4648,7 +4648,7 @@ class FarmActivity : AppCompatActivity() {
             } else {
                 ProductSaleHistory.latestSaleRateForProduct(currentFarm, productId)
             }
-            lastRateText.text = if (latest != null) {
+            val hintText = if (latest != null) {
                 string(
                     R.string.quick_sale_last_rate_format,
                     formatMoney(currentFarmCurrency(), latest.rateMinor),
@@ -4660,6 +4660,17 @@ class FarmActivity : AppCompatActivity() {
             } else {
                 ""
             }
+            val trendText = buildRecentRatesText(
+                string(R.string.quick_sale_recent_rates_label),
+                ProductSaleHistory.recentSaleRatesForContext(currentFarm, customerId, productId).map { entry ->
+                    formatMoney(currentFarmCurrency(), entry.rateMinor) to
+                        timePresentation.formatWithCalendar(
+                            presentationLocale, deviceZone, entry.occurredAt, dateCalendarDisplay,
+                            timePresentation.displayDate(presentationLocale, deviceZone, entry.occurredAt),
+                        )
+                },
+            )
+            lastRateText.text = if (trendText.isEmpty()) hintText else hintText + "\n" + trendText
             if (rateEdited || latest == null) return
             suppressRateEdit = true
             rateInput.setText(moneyFormatter.toEditFieldValue(presentationLocale, currentFarmCurrency(), latest.rateMinor))
