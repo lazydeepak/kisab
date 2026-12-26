@@ -1,0 +1,49 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-DEN-20261226T020327Z-01",
+  "kind": "restriction",
+  "title": "KISAB-W1-BS-REMAINING implementation not authorized (Owner denial)",
+  "owner_statement": "Owner explicitly stated: \"Do not authorize KISAB-W1-BS-REMAINING implementation.\" Original decision date 2026-12-25 (exact original message ID and precise timestamp not available in this session); reiterated via Planner relay cc33ebfabb754200a39eed31, 2026-12-26T02:03:14Z. The job remains proposed with empty implementation authorization until a future explicit Owner approval supersedes this denial.",
+  "owner_channel": "planner",
+  "owner_date": "2026-12-25",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-26T02:03:27Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Original Owner decision date 2026-12-25 (exact original message ID and precise timestamp not available in this session and not fabricated here); reiterated and conveyed via Planner relay cc33ebfabb754200a39eed31 (2026-12-26T02:03:14Z); recorded by Worker at 2026-12-26T02:03:27Z. No direct Owner-channel quote is available in this session beyond the relayed statement.",
+    "verification": "owner_quote_recorded"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "implement KISAB-W1-BS-REMAINING (BS Slices A+B display and Slice C picker)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-DEN-20261226T020327Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "read-only design qualification already completed (no new implementation)"
+    ]
+  },
+  "constraints": [
+    "W1 implementation remains unauthorized. No implementation commits, pushes, or pull requests are authorized by this restriction. Recording this restriction does not grant implementation or publication authority.",
+    "Supersede only by a future explicit Owner approval recorded in this register"
+  ],
+  "valid_from": "2026-12-25",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}
