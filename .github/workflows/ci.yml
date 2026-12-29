@@ -50,6 +50,6 @@ jobs:
         with:
           name: kisab-debug-verification-${{ github.sha }}
           path: |
-            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/private/debug/app-private-debug.apk
             app/build/reports/verification/local-ci-evidence.json
           if-no-files-found: error

@@ -1,0 +1,53 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-DEC-20261229T122637Z-01",
+  "kind": "decision",
+  "title": "Play monetization revised plan: free with ads first, premium deferred (Nepal merchant ineligible)",
+  "owner_statement": "Owner stated in direct session on 2026-12-29: \"review again and if u recommend then i accept\", delegating the recommendation to a second review. After re-review, the Worker recommendation was revised: launch on Google Play as free with ads; defer any paid premium (remove-ads) because Google Play merchant registration is not supported for Nepal payments profiles (developer registration supported, merchant registration not supported per Google Play Console Help supported-locations table, checked 2026-12-29), so Play Billing premium cannot be sold from a Nepal profile today. Premium may be revisited only if merchant eligibility opens, an eligible foreign payments profile/entity is established, or another policy-compliant payment route is explicitly decided. This entry records the decision and creates the tracking job; it does not authorize code implementation.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T12:26:37Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner conditional acceptance in this Worker session on 2026-12-29 (\"review again and if u recommend then i accept\") following the Worker's re-review, which revised the earlier one-time-premium recommendation after verifying Nepal merchant ineligibility; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "adopt revised Play monetization plan: free app with ads at Play launch; premium remove-ads deferred pending merchant eligibility or an explicitly decided compliant payment route",
+      "create tracking job KISAB-PLAY-MONETIZATION for phased store readiness (S1 store-build separation, S2 ads, S3 premium when eligible, S4 console pack)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-DEC-20261229T122637Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md",
+      "docs/release/GOOGLE_PLAY_SUBMISSION_CHECKLIST.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "code implementation of ads, billing, or flavor separation under this entry (per-slice go required)",
+      "release signing, publication to Play, or deployment",
+      "external account creation (Play Console merchant, AdMob) by the Worker"
+    ]
+  },
+  "constraints": [
+    "Premium must not be implemented against Play Billing from a Nepal payments profile while merchant registration remains unsupported",
+    "Core ledger features remain free; any future premium differentiates only ads removal or later online services"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/release/GOOGLE_PLAY_SUBMISSION_CHECKLIST.md"
+  ],
+  "runtime_reference": null
+}

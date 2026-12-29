@@ -1020,6 +1020,68 @@ jobs:
   provenance:
     derived_from: []
   extensions: {}
+- id: KISAB-PLAY-MONETIZATION
+  milestone: null
+  title: 'Google Play monetization: free with ads at launch, premium deferred (Nepal merchant ineligible)'
+  objective: 'Prepare Play Store release in phases: S1 store/private build separation, S2 free ads, S3 premium remove-ads only when a compliant payment route exists, S4 Play Console pack.'
+  status: claimed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: OWNER-APR-20261229T122736Z-01
+    text: 'Owner "go on" in direct session 2026-12-29 after the S1-separate-go offer, authorizing S1 local implementation only under OWNER-DEC-20261229T122637Z-01 plan. S2/S3 remain unauthorized; publication requires separate authorization.'
+    scope_in:
+    - app/build.gradle.kts
+    - app/src/main/AndroidManifest.xml
+    - app/src/private/AndroidManifest.xml
+    - app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt
+    - .github/workflows/ci.yml
+    - .github/workflows/rc-sign.yml
+    - .github/workflows/release.yml
+    - docs/release/GOOGLE_PLAY_SUBMISSION_CHECKLIST.md
+    - docs/release/GOOGLE_PLAY_PUBLISHING_PREPARATION.md
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json
+    - docs/progress.yaml
+    - docs/CURRENT.md
+    - docs/BACKLOG.md
+    scope_out:
+    - S2 ads SDK or placements (needs Owner AdMob account/IDs)
+    - S3 premium or Play Billing (blocked on merchant eligibility)
+    - push, pull request, merge, release, or deployment (separate authorization required)
+  acceptance:
+    criteria:
+    - { text: S1 store build separation, measure: 'play-variant bundle manifest and gate run', expected: 'store variant has no REQUEST_INSTALL_PACKAGES, private expiry disabled by default, self-update paths gated off; private variant unchanged' }
+    - { text: S2 free ads, measure: 'device/internal-track checks', expected: 'banners only at approved placements (never inside ledger entries or save flows), hidden when offline/no-fill, consent honoured' }
+    - { text: S3 premium only when eligible, measure: 'merchant eligibility re-check against Google supported-locations table', expected: 'no Play Billing premium shipped from an ineligible Nepal payments profile' }
+    - { text: S4 console pack, measure: 'checklist docs/release/GOOGLE_PLAY_SUBMISSION_CHECKLIST.md', expected: 'developer account, signing, listing assets, privacy policy URL, content rating, data safety incl. ads, target audience, internal track done' }
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: accepted
+      by: Owner
+  verify_commands:
+  - python3 scripts/progress_tool.py check
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-DEC-20261229T122637Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T144314Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T144859Z-01.json
+  conversation: null
+  blockers: []
+  next_action: S1 implemented on feat/play-store-s1 (private/play channel flavors, permission split, STORE_BUILD gating, private-variant gate and release workflows); publication authorized by OWNER-APR-20261229T144314Z-01. Owner acceptance for S1 recorded 2026-12-29 under OWNER-APR-20261229T144859Z-01, merging via pull request 91; Planner technical review pending. S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route. Nothing fully accepted until Planner technical acceptance is also recorded.
+  provenance:
+    derived_from: []
+  extensions: {}
 blockers:
 - id: KISAB-PARTICIPANT-AVAILABILITY
   owner: Owner

@@ -1,0 +1,49 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T144314Z-01",
+  "kind": "approval",
+  "title": "Publish feat/play-store-s1 PR (S1 store separation, no merge)",
+  "owner_statement": "Owner stated \"continue\" in direct session on 2026-12-29 immediately after the Worker offered to publish the locally completed S1 branch, authorizing push of feat/play-store-s1 and opening a pull request targeting main. No merge, release, or deployment is authorized by this entry. S2 ads and S3 premium remain unauthorized.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T14:43:14Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner message \"continue\" in this Worker session on 2026-12-29 in response to the S1 completion report offering publication; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "push branch feat/play-store-s1 to origin lazydeepak/kisab",
+      "open pull request from feat/play-store-s1 targeting main (no merge)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T144314Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "merge the pull request",
+      "release signing, publication to Play, or deployment",
+      "S2 ads or S3 premium implementation"
+    ]
+  },
+  "constraints": [
+    "Pull request only; merge requires a separate decision"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml"
+  ],
+  "runtime_reference": null
+}

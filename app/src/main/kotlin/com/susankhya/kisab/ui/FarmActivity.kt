@@ -6783,6 +6783,8 @@ class FarmActivity : AppCompatActivity() {
         settingsShareBackupButton.visibility = if (farm == null) View.GONE else View.VISIBLE
         settingsImportBackupButton.visibility = View.VISIBLE
         settingsAboutVersionText.text = string(R.string.settings_about_version_format, appVersionName())
+        settingsAboutUpdateButton.visibility = if (BuildConfig.STORE_BUILD) View.GONE else View.VISIBLE
+        settingsAboutUpdateStatusText.visibility = if (BuildConfig.STORE_BUILD) View.GONE else View.VISIBLE
         settingsAboutUpdateStatusText.text = if (BuildConfig.PRIVATE_UPDATE_MANIFEST_URL.isBlank()) {
             string(R.string.settings_about_update_status_unknown)
         } else {
@@ -7572,6 +7574,8 @@ class FarmActivity : AppCompatActivity() {
     }
 
     private fun checkForPrivateAppUpdate(showDialogWhenNoUpdate: Boolean = false) {
+        // Store (Play) builds never use the private self-update channel.
+        if (BuildConfig.STORE_BUILD) return
         val source = StaticManifestUpdateSource(BuildConfig.PRIVATE_UPDATE_MANIFEST_URL.takeIf { it.isNotBlank() })
         val current = VersionInfo(appVersionCode(), appVersionName())
         settingsAboutUpdateStatusText.text = string(R.string.update_status_checking)
