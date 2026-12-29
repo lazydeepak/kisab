@@ -513,7 +513,7 @@ jobs:
   milestone: null
   title: 'W1 remaining: BS dates in other transaction lists and BS date picker for edit flows'
   objective: 'W1 remaining: BS dates in other transaction lists and BS date picker for edit flows'
-  status: proposed
+  status: claimed
   priority:
     value: null
     set_by: documented_order
@@ -521,12 +521,26 @@ jobs:
   slot: null
   depends_on: []
   authorization:
-    ref: null
-    text: null
-    scope_in: []
-    scope_out: []
+    ref: OWNER-APR-20261229T120105Z-01
+    text: 'Owner delegated go/no-go to the Worker study on 2026-12-29 ("if u say ok then go"); study concluded OK for display-only Slices A+B only. Slice C picker remains unauthorized under OWNER-DEN-20261226T020327Z-01. Local implementation only; publication requires separate authorization.'
+    scope_in:
+    - app/src/main/kotlin/com/susankhya/kisab/ui/TimePresentation.kt
+    - app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt
+    - app/src/test/kotlin/com/susankhya/kisab/ui/TimePresentationTest.kt
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T120105Z-01.json
+    - docs/progress.yaml
+    - docs/CURRENT.md
+    - docs/BACKLOG.md
+    scope_out:
+    - Slice C interactive BS date picker (remains unauthorized)
+    - schema, storage, codec, or converter-table changes
+    - push, pull request, merge, release, or deployment (separate authorization required)
   acceptance:
-    criteria: []
+    criteria:
+    - { text: List rows show BS per preference, measure: 'TimePresentationTest displayDateTimeWithCalendarCombinesModesAndFallsBackOutsideRange', expected: 'BOTH appends BS, BS_PRIMARY leads, GREGORIAN_ONLY unchanged, out-of-range falls back to Gregorian base' }
+    - { text: Editor and dialog labels keep today-short form, measure: 'code inspection of update*DateTimeDisplay plus focused tests', expected: 'today entries keep Today plus short time base with BS combined; non-today shows full datetime plus BS per preference' }
+    - { text: Stored instants unchanged, measure: 'diff inspection plus full unit suite', expected: 'no picker, storage, codec, or domain change; only presentation calls change' }
+    - { text: Normal gate passes, measure: './gradlew :app:verifyLocal evidence commitSha == HEAD', expected: 'BUILD SUCCESSFUL; evidence status passed; lint 0 errors' }
     technical:
       mode: planner_required
       state: pending
@@ -535,18 +549,19 @@ jobs:
     owner:
       state: pending
       by: null
-  verify_commands: []
+  verify_commands:
+  - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.ui.TimePresentationTest --tests com.susankhya.kisab.ui.BikramSambatCalendarTest'
+  - './gradlew :app:verifyLocal'
+  - python3 scripts/progress_tool.py check
   records:
     record: docs/BACKLOG.md
     history: docs/BACKLOG.md
     decisions:
     - docs/governance/owner-register/entries/OWNER-DEN-20261226T020327Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T120105Z-01.json
   conversation: null
   blockers: []
-  next_action: Calendar preference and core converter shipped; lists/picker remain. Post-2083 years are
-    projections pending official panchanga. Owner decision OWNER-DEN-20261226T020327Z-01 recorded
-    2026-12-26 for original decision date 2026-12-25; implementation explicitly not authorized, remains proposed with empty implementation
-    authorization pending any future explicit approval.
+  next_action: Slices A+B implemented locally on feat/w1-bs-display (BS in trades/payments/recent lists and editor/dialog labels via displayDateTimeWithCalendar); Slice C picker remains unauthorized and deferred pending device/pilot usability evidence. Awaiting Planner technical review and Owner acceptance; publication requires separate authorization. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions:

@@ -1,0 +1,55 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T120105Z-01",
+  "kind": "approval",
+  "title": "KISAB-W1-BS-REMAINING Slices A+B only (supersedes denial in part; picker remains unauthorized)",
+  "owner_statement": "Owner stated in direct session on 2026-12-29: \"if u say ok then go\", delegating the go/no-go decision to the Worker's feasibility and usability study. The study concluded OK for display-only Slices A+B (BS in remaining transaction lists and editor labels, with safeguards) and defer for Slice C (interactive BS date picker). This approval therefore authorizes local implementation of Slices A+B only. It supersedes OWNER-DEN-20261226T020327Z-01 in part: the denial remains in force for Slice C and for any publication. No push, pull request, merge, release, or deployment is authorized by this entry.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T12:01:05Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner instruction \"if u say ok then go\" in this Worker session on 2026-12-29, following the Worker's read-only W1 feasibility and usability study presented in the same session (A+B feasible/usable with safeguards, C deferred); recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "implement KISAB-W1-BS-REMAINING Slice A (BS formatting in trades list, payments history, recent transactions)",
+      "implement KISAB-W1-BS-REMAINING Slice B (BS formatting in transaction editor and record-dialog date labels)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T120105Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/TimePresentation.kt",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt",
+      "app/src/test/kotlin/com/susankhya/kisab/ui/TimePresentationTest.kt"
+    ],
+    "environment": null,
+    "exclusions": [
+      "Slice C interactive BS date picker (remains unauthorized under OWNER-DEN-20261226T020327Z-01)",
+      "schema, storage, codec, or converter-table changes",
+      "push, pull request creation, merge, release, or deployment (separate authorization required)"
+    ]
+  },
+  "constraints": [
+    "Local implementation branch and commit only; publication requires separate Owner authorization",
+    "Stored instants unchanged; out-of-range dates fall back to Gregorian-only display; today-short labels kept"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}
