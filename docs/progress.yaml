@@ -387,6 +387,7 @@ jobs:
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120852Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145745Z-01.json
   conversation: null
   blockers: []
   next_action: Register reconciled to Git reality on 2026-12-29 — pull request 64 merged 2026-09-12 by
@@ -569,6 +570,7 @@ jobs:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120105Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120423Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120852Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145745Z-01.json
   conversation: null
   blockers: []
   next_action: Slices A+B implemented on feat/w1-bs-display (BS in trades/payments/recent lists and editor/dialog labels via displayDateTimeWithCalendar); publication authorized by OWNER-APR-20261229T120423Z-01. Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T120852Z-01, merging via pull request 89; Planner technical review pending. Slice C picker remains unauthorized and deferred pending device/pilot usability evidence. Nothing fully accepted until Planner technical acceptance is also recorded.
@@ -633,6 +635,7 @@ jobs:
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261226T021140Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T113514Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145745Z-01.json
   conversation: null
   blockers: []
   next_action: Implemented on feat/w5-rate-trend; Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T113514Z-01, merging via pull request 87; Planner technical review pending. Display-only last-three-rates line with customer-first fallback and homogeneous-unit suppression; existing hint and prefill unchanged. Nothing fully accepted until Planner technical acceptance is also recorded.
@@ -693,6 +696,7 @@ jobs:
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T113514Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145745Z-01.json
   conversation: null
   blockers: []
   next_action: Informational slice implemented on feat/w5-rate-trend (stock dialog last-30-days usage line; no projection or alarm, evidence insufficient for defensible rates); Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T113514Z-01, merging via pull request 87; Planner technical review pending. Nothing fully accepted until Planner technical acceptance is also recorded.
@@ -754,6 +758,7 @@ jobs:
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T113514Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145745Z-01.json
   conversation: null
   blockers: []
   next_action: Implemented on feat/w5-rate-trend (produced quantities per product in season dialog and share, same lines); Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T113514Z-01, merging via pull request 87; Planner technical review pending. Nothing fully accepted until Planner technical acceptance is also recorded.
@@ -1082,6 +1087,7 @@ jobs:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T144314Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T144859Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145745Z-01.json
   conversation: null
   blockers: []
   next_action: S1 implemented on feat/play-store-s1 (private/play channel flavors, permission split, STORE_BUILD gating, private-variant gate and release workflows); publication authorized by OWNER-APR-20261229T144314Z-01. Owner acceptance for S1 recorded 2026-12-29 under OWNER-APR-20261229T144859Z-01, merging via pull request 91; Planner technical review pending. S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route. Nothing fully accepted until Planner technical acceptance is also recorded.

@@ -1,0 +1,53 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T145745Z-01",
+  "kind": "approval",
+  "title": "Publish and merge owner-acceptance-review branch with readiness packet",
+  "owner_statement": "Owner stated \"do that for me being like me\" in direct session on 2026-12-29, instructing the Worker to act on the Owner's behalf on the three recommended next steps: (1) merge the Owner acceptance record, (2) prepare the Planner technical-review packet for EMAIL-OTP/W5/W4/W7/W1/Play-S1 (Planner acceptance itself is not recorded by the Worker), (3) prepare pilot-session and Play internal-track readiness without fabricating session evidence or performing uploads that need Owner accounts/credentials. This entry authorizes publishing and merging the docs/owner-acceptance-review branch containing the acceptance record and readiness packet. No release, deployment, or Play Console upload is authorized.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T14:57:45Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner message \"do that for me being like me\" in this Worker session on 2026-12-29, following the Worker's three-step recommendation (merge acceptance record, pilot sessions, Play free internal track); recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "publish branch docs/owner-acceptance-review and open pull request targeting main",
+      "merge the owner-acceptance-review pull request to main",
+      "record readiness packet docs/validation/READINESS_PACKET_2026-12-29.md for Planner technical review, pilot execution, and Play internal-track preparation"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T145745Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/validation/READINESS_PACKET_2026-12-29.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "Planner technical acceptance marking (remains the Planner's decision)",
+      "conducting or fabricating pilot sessions or participant evidence",
+      "Play Console upload, release signing with real credentials, publication, or deployment"
+    ]
+  },
+  "constraints": [
+    "Readiness packet recommends actions; it does not mark Planner technical acceptance, pilot completion, or Play submission",
+    "Merge is limited to the docs/owner-acceptance-review branch"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/validation/READINESS_PACKET_2026-12-29.md"
+  ],
+  "runtime_reference": null
+}
