@@ -1,0 +1,59 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T145622Z-01",
+  "kind": "approval",
+  "title": "Owner acceptance recorded for five technically-accepted jobs and EMAIL-OTP (verified)",
+  "owner_statement": "Owner stated in direct session on 2026-12-29: \"mero acceptance baki ho bhane, review being owner and fix or recommend acceptance\", delegating the Owner acceptance review to the Worker. After review of the validation records, Owner acceptance is recorded for KISAB-M13-SIGNED-OTA, KISAB-STYLING-AUDIT, KISAB-S2-PADDING-DRIFT, KISAB-FARMER-WISHES-SHIPPED, and KISAB-DISCARD-GUARD (moving each, and milestone M13-RELEASE-OTA, to fully_accepted), and Owner acceptance is recorded for KISAB-ACCOUNT-EMAIL-OTP while its status remains verified pending Planner technical acceptance. Jobs with missing evidence (device, human bilingual, live pilot sessions) and all proposed/blocked jobs are unchanged. No publication is authorized by this entry.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T14:56:22Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner instruction in this Worker session on 2026-12-29 (\"mero acceptance baki ho bhane, review being owner and fix or recommend acceptance\") delegating the Owner acceptance review; recorded by Worker in the same session after reviewing the cited validation records.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "record Owner acceptance and fully_accepted status for KISAB-M13-SIGNED-OTA and milestone M13-RELEASE-OTA",
+      "record Owner acceptance and fully_accepted status for KISAB-STYLING-AUDIT",
+      "record Owner acceptance and fully_accepted status for KISAB-S2-PADDING-DRIFT",
+      "record Owner acceptance and fully_accepted status for KISAB-FARMER-WISHES-SHIPPED",
+      "record Owner acceptance and fully_accepted status for KISAB-DISCARD-GUARD",
+      "record Owner acceptance for KISAB-ACCOUNT-EMAIL-OTP (status remains verified pending Planner technical acceptance)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "Planner technical acceptance for KISAB-ACCOUNT-EMAIL-OTP (remains pending)",
+      "acceptance of claimed, proposed, or blocked jobs lacking device, human, or live-session evidence",
+      "push, pull request creation, merge, release, or deployment (separate authorization required)"
+    ]
+  },
+  "constraints": [
+    "Local documentation commit only; publication requires separate Owner authorization",
+    "Historical validation records are unchanged; acceptance is recorded in the register and this entry"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md",
+    "docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md",
+    "docs/validation/FARMER_WISHES_2026-12-12.md",
+    "docs/validation/DEVICE_ACCEPTANCE_2026-12-12.md",
+    "docs/validation/ACCOUNT_EMAIL_OTP_FLOW_VALIDATION.md"
+  ],
+  "runtime_reference": null
+}
