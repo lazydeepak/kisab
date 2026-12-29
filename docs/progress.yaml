@@ -1020,6 +1020,49 @@ jobs:
   provenance:
     derived_from: []
   extensions: {}
+- id: KISAB-PLAY-MONETIZATION
+  milestone: null
+  title: 'Google Play monetization: free with ads at launch, premium deferred (Nepal merchant ineligible)'
+  objective: 'Prepare Play Store release in phases: S1 store/private build separation, S2 free ads, S3 premium remove-ads only when a compliant payment route exists, S4 Play Console pack.'
+  status: proposed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: null
+    scope_in: []
+    scope_out: []
+  acceptance:
+    criteria:
+    - { text: S1 store build separation, measure: 'play-variant bundle manifest and gate run', expected: 'store variant has no REQUEST_INSTALL_PACKAGES, private expiry disabled by default, self-update paths gated off; private variant unchanged' }
+    - { text: S2 free ads, measure: 'device/internal-track checks', expected: 'banners only at approved placements (never inside ledger entries or save flows), hidden when offline/no-fill, consent honoured' }
+    - { text: S3 premium only when eligible, measure: 'merchant eligibility re-check against Google supported-locations table', expected: 'no Play Billing premium shipped from an ineligible Nepal payments profile' }
+    - { text: S4 console pack, measure: 'checklist docs/release/GOOGLE_PLAY_SUBMISSION_CHECKLIST.md', expected: 'developer account, signing, listing assets, privacy policy URL, content rating, data safety incl. ads, target audience, internal track done' }
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: legacy_unmeasured
+    owner:
+      state: pending
+      by: null
+  verify_commands:
+  - python3 scripts/progress_tool.py check
+  records:
+    record: docs/BACKLOG.md
+    history: docs/BACKLOG.md
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-DEC-20261229T122637Z-01.json
+  conversation: null
+  blockers: []
+  next_action: Decision recorded 2026-12-29 (OWNER-DEC-20261229T122637Z-01) after re-review — free with ads at Play launch, premium deferred because Nepal merchant registration is unsupported. Implementation not yet authorized; S1 store-build separation is the next slice candidate pending per-slice go. S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route.
+  provenance:
+    derived_from: []
+  extensions: {}
 blockers:
 - id: KISAB-PARTICIPANT-AVAILABILITY
   owner: Owner

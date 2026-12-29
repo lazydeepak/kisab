@@ -14,7 +14,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 
 ## Counts (fully accepted = Owner accepted)
 
-- Jobs: 20 · fully_accepted: 1 · claimed: 7 · verified: 1 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 4 · blocked: 2
+- Jobs: 21 · fully_accepted: 1 · claimed: 7 · verified: 1 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 5 · blocked: 2
 
 ## Promotable now (dependency-satisfied, documented order)
 
