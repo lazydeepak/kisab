@@ -43,6 +43,35 @@ object ProductSaleHistory {
             .firstOrNull { it.detail.productId == productId }
             ?.let { LatestSaleRate(it.detail.rateMinor, it.trade.occurredAt, it.trade.partyId) }
 
+    /**
+     * Newest sale rates for a product in the caller's scope: the customer's
+     * own sales when they have any for this product, otherwise product-wide
+     * (mirrors the latest-rate fallback above). Returns at most [limit]
+     * entries, newest first. When the taken entries mix units or custom
+     * unit labels, returns empty — rates across units are not comparable,
+     * so the caller suppresses the trend display (the latest-rate hint is
+     * unaffected). Derived from existing facts only; no storage change.
+     */
+    fun recentSaleRatesForContext(
+        farm: FarmState,
+        partyId: String?,
+        productId: String,
+        limit: Int = 3
+    ): List<LatestSaleRate> {
+        val all = saleDetailsNewestFirst(farm)
+        val scoped = if (partyId != null) {
+            all.filter { it.trade.partyId == partyId && it.detail.productId == productId }
+                .ifEmpty { all.filter { it.detail.productId == productId } }
+        } else {
+            all.filter { it.detail.productId == productId }
+        }
+        val taken = scoped.take(limit)
+        if (taken.map { it.detail.unit to it.detail.customUnitLabel }.distinct().size > 1) {
+            return emptyList()
+        }
+        return taken.map { LatestSaleRate(it.detail.rateMinor, it.trade.occurredAt, it.trade.partyId) }
+    }
+
     private fun saleDetailsNewestFirst(farm: FarmState): List<SaleDetailWithTrade> {
         val tradesById = farm.trades
             .filter { it.type == TradeType.SALE }

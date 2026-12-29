@@ -49,3 +49,12 @@ inferred from agent type. Raw conversation archive:
 Durable state changes follow the multi-agent rule above: committed (this
 adoption traveled as a PR branch for maintainer acceptance) and reconciled
 before handoff.
+
+No change without its documentation update: every change lands with its
+register/history/decision-record update in the same change — at minimum
+the active job's verification evidence in `docs/progress.yaml`. If no
+documentation update can be identified for a change, the write is not
+allowed: stop for an explicit recorded maintainer/Owner waiver first.
+Never report an undocumented change complete; a self-declared "no
+documentation applies" is not a waiver. (Adopted from Relay Beacon
+DDD-DEC-06.)

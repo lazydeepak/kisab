@@ -1,0 +1,53 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T113514Z-01",
+  "kind": "approval",
+  "title": "Merge PR #87 and PR #88 (Owner acceptance for W5/W4/W7 recorded)",
+  "owner_statement": "Owner selected \"Merge both now\" in direct session on 2026-12-29 for PR #87 (feat/w5-rate-trend: KISAB-W5-RATE-TREND, KISAB-W4-LOW-STOCK informational slice, KISAB-W7-PRODUCTION-QTY) and PR #88 (docs/w1-denial-record: Owner restriction record only), including recording Owner acceptance for the W5/W4/W7 jobs. Planner technical acceptance remains pending and is not recorded by this approval. No release or deployment is authorized.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T11:35:14Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner selection \"Merge both now\" in this Worker session on 2026-12-29 in response to the merge-scope question for PR #87 and PR #88; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "merge pull request #87 (feat/w5-rate-trend) to main",
+      "merge pull request #88 (docs/w1-denial-record) to main after integrating merged main",
+      "record Owner acceptance for KISAB-W5-RATE-TREND, KISAB-W4-LOW-STOCK, and KISAB-W7-PRODUCTION-QTY"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T113514Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "KISAB-W1-BS-REMAINING implementation (remains unauthorized)",
+      "release signing, publication, or deployment",
+      "Planner technical acceptance (remains pending; not granted by this entry)"
+    ]
+  },
+  "constraints": [
+    "Merge PR #87 before PR #88, integrating updated main into the W1-record branch before its merge",
+    "Owner acceptance recorded here does not mark Planner technical acceptance"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}
