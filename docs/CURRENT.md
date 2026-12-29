@@ -14,7 +14,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 
 ## Counts (fully accepted = Owner accepted)
 
-- Jobs: 20 · fully_accepted: 1 · claimed: 7 · verified: 0 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 5 · blocked: 2
+- Jobs: 20 · fully_accepted: 1 · claimed: 6 · verified: 1 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 5 · blocked: 2
 
 ## Promotable now (dependency-satisfied, documented order)
 
@@ -32,7 +32,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 - **KISAB-S1-IME-DIP** (claimed) — S1 Add-Farm IME dip (CREATE FARM below IME top)
 - **KISAB-S2-PADDING-DRIFT** (technically_accepted) — S2 padding drift to spacing scale
 - **KISAB-BILINGUAL-VALIDATION** (claimed) — English/Nepali human bilingual validation
-- **KISAB-ACCOUNT-EMAIL-OTP** (claimed) — Account setup / email OTP login implementation (PR #64)
+- **KISAB-ACCOUNT-EMAIL-OTP** (verified) — Account setup / email OTP login implementation (PR #64)
 - **KISAB-FARMER-WISHES-SHIPPED** (technically_accepted) — Farmer-wish shipped set W1-W8 phases 1-6 (share khata, BS dates, price hint, backup share, due dates/interest, season summary, voice, photo
 - **KISAB-W5-RATE-TREND** (claimed) — W5 remaining: rate trend (last three rates)
 - **KISAB-W4-LOW-STOCK** (claimed) — W4 remaining: low-stock projection reminders (usage-rate based)

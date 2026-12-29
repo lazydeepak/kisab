@@ -353,7 +353,7 @@ jobs:
   milestone: null
   title: 'Account setup / email OTP login implementation (PR #64)'
   objective: 'Account setup / email OTP login implementation (PR #64)'
-  status: claimed
+  status: verified
   priority:
     value: null
     set_by: documented_order
@@ -375,18 +375,20 @@ jobs:
     owner:
       state: pending
       by: null
-  verify_commands: []
+  verify_commands:
+  - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.account.* --tests com.susankhya.kisab.domain.AccountLinkServiceTest --tests com.susankhya.kisab.KisabSessionAppJvmTest'
+  - python3 scripts/progress_tool.py check
   records:
     record: docs/validation/ACCOUNT_EMAIL_OTP_FLOW_VALIDATION.md
     history: docs/validation/ACCOUNT_EMAIL_OTP_FLOW_VALIDATION.md
     decisions: []
   conversation: null
-  blockers:
-  - reason: Maintainer acceptance/merge pending
-    owner: owner
-    release_condition: 'PR #64 merged with maintainer acceptance'
-  next_action: Implementation complete on branch feat/email-otp-account-flow; merge pending maintainer
-    acceptance. Real backend/provider integration is separate follow-up.
+  blockers: []
+  next_action: Register reconciled to Git reality on 2026-12-29 — pull request 64 merged 2026-09-12 by
+    lazydeepak (merge commit 9d5df0d114c69b94657908adf79e3e9c9809c53a; head ancestor of main);
+    focused account/OTP unit suites re-run green on current main. Planner technical acceptance and
+    formal Owner acceptance recording pending. Real backend/provider integration is separate
+    follow-up (KISAB-ACCOUNT-BACKEND).
   provenance:
     derived_from: []
   extensions:
