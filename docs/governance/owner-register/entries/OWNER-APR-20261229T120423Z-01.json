@@ -1,0 +1,49 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T120423Z-01",
+  "kind": "approval",
+  "title": "Publish feat/w1-bs-display PR (W1 Slices A+B, no merge)",
+  "owner_statement": "Owner stated \"go on\" in direct session on 2026-12-29 immediately after the Worker offered to publish the locally completed W1 Slices A+B branch, authorizing push of feat/w1-bs-display and opening a pull request targeting main. No merge, release, or deployment is authorized by this entry; Slice C (BS picker) remains unauthorized under OWNER-DEN-20261226T020327Z-01.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T12:04:23Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner message \"go on\" in this Worker session on 2026-12-29 in response to the W1 A+B completion report offering publication; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "push branch feat/w1-bs-display to origin lazydeepak/kisab",
+      "open pull request from feat/w1-bs-display targeting main (no merge)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T120423Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "merge the pull request",
+      "release signing, publication, or deployment",
+      "Slice C BS picker implementation"
+    ]
+  },
+  "constraints": [
+    "Pull request only; merge requires a separate decision"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml"
+  ],
+  "runtime_reference": null
+}

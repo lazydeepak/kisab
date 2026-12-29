@@ -2953,7 +2953,7 @@ class FarmActivity : AppCompatActivity() {
     private fun updateTradeDateTimeDisplay() {
         val occurredAt = tradeEditorState?.occurredAt ?: return
         val now = OffsetDateTime.now()
-        tradeDateTimeText.text = if (timePresentation.isToday(deviceZone, occurredAt, now)) {
+        val baseFormatted = if (timePresentation.isToday(deviceZone, occurredAt, now)) {
             string(
                 R.string.today_time_format,
                 string(R.string.today_label),
@@ -2962,6 +2962,9 @@ class FarmActivity : AppCompatActivity() {
         } else {
             timePresentation.displayDateTime(presentationLocale, deviceZone, occurredAt)
         }
+        tradeDateTimeText.text = timePresentation.formatWithCalendar(
+            presentationLocale, deviceZone, occurredAt, dateCalendarDisplay, baseFormatted,
+        )
     }
 
     private fun tradeEditorTitleRes(state: TradeEditorState): Int = when (state.mode) {
@@ -2988,7 +2991,7 @@ class FarmActivity : AppCompatActivity() {
     }
 
     private fun displayTradeTime(trade: Trade): String =
-        timePresentation.displayDateTime(presentationLocale, deviceZone, trade.occurredAt)
+        timePresentation.displayDateTimeWithCalendar(presentationLocale, deviceZone, trade.occurredAt, dateCalendarDisplay)
 
     private fun restoreTradeEditorFrom(bundle: Bundle?) {
         if (bundle == null) return
@@ -3340,7 +3343,7 @@ class FarmActivity : AppCompatActivity() {
     private fun updateSettlementDateTimeDisplay() {
         val occurredAt = settlementEditorState?.occurredAt ?: return
         val now = OffsetDateTime.now()
-        settlementDateTimeText.text = if (timePresentation.isToday(deviceZone, occurredAt, now)) {
+        val baseFormatted = if (timePresentation.isToday(deviceZone, occurredAt, now)) {
             string(
                 R.string.today_time_format,
                 string(R.string.today_label),
@@ -3349,6 +3352,9 @@ class FarmActivity : AppCompatActivity() {
         } else {
             timePresentation.displayDateTime(presentationLocale, deviceZone, occurredAt)
         }
+        settlementDateTimeText.text = timePresentation.formatWithCalendar(
+            presentationLocale, deviceZone, occurredAt, dateCalendarDisplay, baseFormatted,
+        )
     }
 
     private fun tradePaidDueSummary(summary: TradePaymentSummary): String =
@@ -3359,7 +3365,7 @@ class FarmActivity : AppCompatActivity() {
         )
 
     private fun displaySettlementTime(settlement: Settlement): String =
-        timePresentation.displayDateTime(presentationLocale, deviceZone, settlement.occurredAt)
+        timePresentation.displayDateTimeWithCalendar(presentationLocale, deviceZone, settlement.occurredAt, dateCalendarDisplay)
 
     private fun showSettlementEditorError(error: FarmUiError, field: View) {
         val message = string(error.resourceId)
@@ -4618,7 +4624,7 @@ class FarmActivity : AppCompatActivity() {
             setOnClickListener {
                 showRecordDateTimePicker(saleOccurredAt) { selected ->
                     saleOccurredAt = selected
-                    text = timePresentation.displayDateTime(presentationLocale, deviceZone, selected)
+                    text = timePresentation.displayDateTimeWithCalendar(presentationLocale, deviceZone, selected, dateCalendarDisplay)
                 }
             }
         }
@@ -5545,7 +5551,7 @@ class FarmActivity : AppCompatActivity() {
             setOnClickListener {
                 showRecordDateTimePicker(prodOccurredAt) { selected ->
                     prodOccurredAt = selected
-                    text = timePresentation.displayDateTime(presentationLocale, deviceZone, selected)
+                    text = timePresentation.displayDateTimeWithCalendar(presentationLocale, deviceZone, selected, dateCalendarDisplay)
                 }
             }
         }
@@ -5674,7 +5680,7 @@ class FarmActivity : AppCompatActivity() {
             setOnClickListener {
                 showRecordDateTimePicker(allocOccurredAt) { selected ->
                     allocOccurredAt = selected
-                    text = timePresentation.displayDateTime(presentationLocale, deviceZone, selected)
+                    text = timePresentation.displayDateTimeWithCalendar(presentationLocale, deviceZone, selected, dateCalendarDisplay)
                 }
             }
         }
@@ -5835,7 +5841,7 @@ class FarmActivity : AppCompatActivity() {
             setOnClickListener {
                 showRecordDateTimePicker(paymentOccurredAt) { selected ->
                     paymentOccurredAt = selected
-                    text = timePresentation.displayDateTime(presentationLocale, deviceZone, selected)
+                    text = timePresentation.displayDateTimeWithCalendar(presentationLocale, deviceZone, selected, dateCalendarDisplay)
                 }
             }
         }
@@ -6448,7 +6454,7 @@ class FarmActivity : AppCompatActivity() {
     private fun updateDateTimeDisplay() {
         val occurredAt = editorState?.occurredAt ?: return
         val now = OffsetDateTime.now()
-        transactionDateTimeText.text = if (timePresentation.isToday(deviceZone, occurredAt, now)) {
+        val baseFormatted = if (timePresentation.isToday(deviceZone, occurredAt, now)) {
             string(
                 R.string.today_time_format,
                 string(R.string.today_label),
@@ -6457,6 +6463,9 @@ class FarmActivity : AppCompatActivity() {
         } else {
             timePresentation.displayDateTime(presentationLocale, deviceZone, occurredAt)
         }
+        transactionDateTimeText.text = timePresentation.formatWithCalendar(
+            presentationLocale, deviceZone, occurredAt, dateCalendarDisplay, baseFormatted,
+        )
     }
 
     private fun showDiscardDialog(onDiscard: () -> Unit) {
@@ -8017,7 +8026,7 @@ class FarmActivity : AppCompatActivity() {
         )
 
     internal fun displayTransactionTime(transaction: FarmTransaction): String =
-        timePresentation.displayDateTime(presentationLocale, deviceZone, transaction.occurredAt)
+        timePresentation.displayDateTimeWithCalendar(presentationLocale, deviceZone, transaction.occurredAt, dateCalendarDisplay)
 
     internal fun editFieldAmount(currencyCode: String, amountMinor: Long): String =
         moneyFormatter.toEditFieldValue(presentationLocale, currencyCode, amountMinor)
