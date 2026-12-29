@@ -1074,9 +1074,10 @@ jobs:
     decisions:
     - docs/governance/owner-register/entries/OWNER-DEC-20261229T122637Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T144314Z-01.json
   conversation: null
   blockers: []
-  next_action: S1 implemented locally on feat/play-store-s1 (private/play channel flavors, permission split, STORE_BUILD gating, private-variant gate and release workflows); S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route. Awaiting Planner technical review and Owner acceptance; publication requires separate authorization. Nothing fully accepted until Owner accepts.
+  next_action: S1 implemented on feat/play-store-s1 (private/play channel flavors, permission split, STORE_BUILD gating, private-variant gate and release workflows); publication authorized by OWNER-APR-20261229T144314Z-01 and pull request opened targeting main without merge. S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route. Awaiting Planner technical review and Owner acceptance. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions: {}
