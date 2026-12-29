@@ -866,8 +866,8 @@ jobs:
 - id: KISAB-REPO-AUDIT
   milestone: null
   title: 'Repository audit 2026-12-25: read-only gate, lint, secrets, APK, and workflow review'
-  objective: 'Record a reproducible read-only audit of main at 33aaeaa with host-measured verification, findings, and explicit non-coverage. Owner acceptance remains pending.'
-  status: technically_accepted
+  objective: 'Record a reproducible read-only audit of main at 33aaeaa with host-measured verification, findings, and explicit non-coverage. Owner acceptance recorded 2026-12-29.'
+  status: fully_accepted
   priority:
     value: null
     set_by: documented_order
@@ -876,19 +876,19 @@ jobs:
   depends_on: []
   authorization:
     ref: OWNER-APR-20261225T093714Z-01
-    text: 'Owner approval received via Planner relay 2a2ae45a60054a3f8df7d832 (2026-12-25T09:36:54Z): push docs/repo-audit-2026-12-25 and open PR targeting main only; no merge, release, or deployment. Prior session direction remains the audit scope.'
+    text: 'Owner approval received via Planner relay 2a2ae45a60054a3f8df7d832 (2026-12-25T09:36:54Z): push docs/repo-audit-2026-12-25 and open PR targeting main only; no merge, release, or deployment. Merge and Owner acceptance additionally authorized 2026-12-29 by OWNER-APR-20261229T110912Z-01 (direct Owner selection). Prior session direction remains the audit scope.'
     scope_in:
     - docs/progress.yaml
     - docs/CURRENT.md
     - docs/validation/REPO_AUDIT_2026-12-25.md
     - docs/governance/owner-register/entries/OWNER-APR-20261225T093714Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
     - .github/workflows/
     - scripts/
     scope_out:
     - code changes
     - device/instrumentation validation campaigns
-    - release signing or publication
-    - merging this filing (separate decision required)
+    - release signing, publication, or deployment
   acceptance:
     criteria:
     - { text: Normal gate passes on audited HEAD, measure: './gradlew :app:verifyLocal evidence commitSha == HEAD', expected: 'BUILD SUCCESSFUL; evidence status passed' }
@@ -902,8 +902,8 @@ jobs:
       by: Planner
     verification: null
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands:
   - './gradlew :app:verifyLocal'
   - './gradlew -q :app:verifyReleaseMetadata'
@@ -915,14 +915,14 @@ jobs:
   records:
     record: docs/validation/REPO_AUDIT_2026-12-25.md
     history: docs/validation/REPO_AUDIT_2026-12-25.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
   conversation: null
   blockers: []
-  next_action: Technically accepted by Planner on the pull request 86 record (CI run 51764255482 success);
-    Owner acceptance pending — merge requires a separate decision. Remaining lint warnings stay
-    tracked under KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME deprecation, and
-    detekt/ktlint/dependency-check adoption are separate Owner decisions. Nothing fully accepted
-    until Owner accepts.
+  next_action: Fully accepted — Planner technical acceptance plus Owner acceptance recorded
+    2026-12-29 under OWNER-APR-20261229T110912Z-01; pull request 86 merged to main. Remaining lint
+    warnings stay tracked under KISAB-LINT-WARNINGS; compileSdk 37, the dialog IME deprecation, and
+    detekt/ktlint/dependency-check adoption are separate Owner decisions.
   provenance:
     derived_from: []
   extensions: {}

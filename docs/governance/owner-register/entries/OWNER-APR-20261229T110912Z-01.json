@@ -1,0 +1,63 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T110912Z-01",
+  "kind": "approval",
+  "title": "Complete all: merge PR #86, publish W5/W1 branches, implement W4 and W7 slices",
+  "owner_statement": "Owner selected all four completion actions in direct session on 2026-12-29: (1) merge PR #86 with Owner acceptance recorded, (2) publish feat/w5-rate-trend as a PR targeting main (no merge), (3) publish docs/w1-denial-record as a PR targeting main (no merge; W1 implementation remains unauthorized), (4) implement the qualified W4 informational last-30-days usage slice and the W7 produced-quantities-per-product season slice. No release or deployment is authorized.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T11:09:12Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner selection of all four options in this Worker session on 2026-12-29 in response to the completion-scope question; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "merge pull request #86 and record Owner acceptance for KISAB-REPO-AUDIT",
+      "publish branch feat/w5-rate-trend and open pull request targeting main (no merge)",
+      "publish branch docs/w1-denial-record and open pull request targeting main (no merge)",
+      "implement KISAB-W4-LOW-STOCK informational last-30-days usage slice",
+      "implement KISAB-W7-PRODUCTION-QTY produced quantities per product in season summary"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md",
+      "app/src/main/kotlin/com/susankhya/kisab/domain/FarmSupply.kt",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/SeasonSummary.kt",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/SeasonSummaryShareText.kt",
+      "app/src/main/res/values/strings.xml",
+      "app/src/main/res/values-ne/strings.xml",
+      "app/src/test/kotlin/com/susankhya/kisab/domain/FarmSupplyTest.kt",
+      "app/src/test/kotlin/com/susankhya/kisab/ui/SeasonSummaryTest.kt"
+    ],
+    "environment": null,
+    "exclusions": [
+      "KISAB-W1-BS-REMAINING implementation (explicitly remains unauthorized)",
+      "release signing, publication, or deployment",
+      "merging the newly opened W5 or W1-record pull requests"
+    ]
+  },
+  "constraints": [
+    "Only PR #86 is merged under this approval; W5 and W1-record PRs are opened without merge",
+    "W4 slice is informational display only; W7 slice is produced quantities only (no sold quantities, forecasting, or scheduling)"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}
