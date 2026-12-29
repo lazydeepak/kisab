@@ -90,6 +90,8 @@ import com.susankhya.kisab.domain.SupplyUsageDraft
 import com.susankhya.kisab.domain.ProductionRecordDraft
 import com.susankhya.kisab.domain.ProductionSession
 import com.susankhya.kisab.domain.productionForDay
+import com.susankhya.kisab.domain.supplyQuantityUsedSince
+import com.susankhya.kisab.domain.supplyUsageCountSince
 import com.susankhya.kisab.domain.ProductionAllocationDraft
 import com.susankhya.kisab.domain.ProductionAllocationType
 import com.susankhya.kisab.domain.PartyLedger
@@ -3918,7 +3920,8 @@ class FarmActivity : AppCompatActivity() {
                 summary.totals.grossSalesMinor == 0L &&
                     summary.totals.grossPurchasesMinor == 0L &&
                     summary.totals.cashInMinor == 0L &&
-                    summary.totals.cashOutMinor == 0L
+                    summary.totals.cashOutMinor == 0L &&
+                    summary.byProductProduction.isEmpty()
                 )
             ) {
                 return string(R.string.season_no_data)
@@ -3944,6 +3947,14 @@ class FarmActivity : AppCompatActivity() {
                 cashOutLine = string(R.string.season_cash_out_format, formatMoney(currency, summary.totals.cashOutMinor)),
                 netCashLine = string(R.string.season_net_cash_format, formatMoney(currency, summary.totals.netCashMinor)),
                 activityLines = activityLines,
+                productionLines = summary.byProductProduction.map { production ->
+                    string(
+                        R.string.season_production_line_format,
+                        production.productName,
+                        formatQuantity(production.quantity),
+                        supplyUnitLabel(production.unit, production.customUnitLabel),
+                    )
+                },
             )
         }
         fun refresh() {
@@ -5094,11 +5105,25 @@ class FarmActivity : AppCompatActivity() {
     private fun showSupplyStockDialog() {
         val farmId = currentFarmId ?: return showMissingFarmMessage()
         val farm = service.loadFarm(farmId) ?: return showMissingFarmMessage()
+        val usedSince = OffsetDateTime.now().minusDays(30)
         val message = if (farm.supplies.isEmpty()) string(R.string.supply_empty) else farm.supplies.sortedBy { it.name.lowercase() }.joinToString("\n\n") { supply ->
             val purchases = farm.supplyPurchaseDetails.filter { it.supplyId == supply.id }.sumOf { it.quantity }
             val used = farm.supplyUsages.filter { it.supplyId == supply.id }.sumOf { it.quantity }
+            val recentUsed = farm.supplyQuantityUsedSince(supply.id, usedSince)
+            val recentCount = farm.supplyUsageCountSince(supply.id, usedSince)
             string(R.string.supply_remaining_format, supply.name, formatQuantity(purchases.subtract(used))) +
-                "\n" + string(R.string.supply_activity_format, formatQuantity(purchases), formatQuantity(used))
+                "\n" + string(R.string.supply_activity_format, formatQuantity(purchases), formatQuantity(used)) +
+                if (recentCount > 0) {
+                    "\n" + resources.getQuantityString(
+                        R.plurals.supply_used_last_30_days_format,
+                        recentCount,
+                        formatQuantity(recentUsed),
+                        supplyUnitLabel(supply.unit, supply.customUnitLabel),
+                        recentCount,
+                    )
+                } else {
+                    ""
+                }
         }
         AlertDialog.Builder(this).setTitle(R.string.supply_stock_title).setMessage(message).setPositiveButton(R.string.action_done, null).show()
     }

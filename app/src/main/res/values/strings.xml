@@ -120,6 +120,10 @@ Remaining: %2$s</string>
 %2$s remaining</string>
     <string name="supply_activity_format">Bought: %1$s
 Used: %2$s</string>
+    <plurals name="supply_used_last_30_days_format">
+        <item quantity="one">Used in last 30 days: %1$s %2$s (%3$d record)</item>
+        <item quantity="other">Used in last 30 days: %1$s %2$s (%3$d records)</item>
+    </plurals>
     <string name="supply_unit_litre">L / litre</string>
     <string name="supply_unit_kilogram">kg / kilogram</string>
     <string name="supply_unit_piece">piece</string>
@@ -388,6 +392,7 @@ Unexplained: %4$s %5$s</string>
     <string name="season_net_cash_format">Net cash: %1$s</string>
     <string name="season_activity_line_format">%1$s: Sold %2$s · Bought %3$s · Net cash %4$s</string>
     <string name="season_no_data">No records in this BS year yet.</string>
+    <string name="season_production_line_format">Produced — %1$s: %2$s %3$s</string>
     <string name="season_year_label_format">%1$s BS</string>
     <string name="season_prev_year">Previous BS year</string>
     <string name="season_next_year">Next BS year</string>

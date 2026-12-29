@@ -86,3 +86,15 @@ fun FarmState.supplyQuantityUsed(supplyId: String): BigDecimal =
 
 fun FarmState.supplyQuantityAvailable(supplyId: String): BigDecimal =
     supplyQuantityPurchased(supplyId).subtract(supplyQuantityUsed(supplyId))
+
+/** Recorded usages of one supply at or after [since] (instant comparison). */
+fun FarmState.supplyUsagesSince(supplyId: String, since: OffsetDateTime): List<SupplyUsage> =
+    supplyUsages.filter { it.supplyId == supplyId && !it.occurredAt.isBefore(since) }
+
+/** Total recorded usage quantity of one supply at or after [since]. */
+fun FarmState.supplyQuantityUsedSince(supplyId: String, since: OffsetDateTime): BigDecimal =
+    supplyUsagesSince(supplyId, since).fold(BigDecimal.ZERO) { total, usage -> total.add(usage.quantity) }
+
+/** Number of recorded usage entries of one supply at or after [since]. */
+fun FarmState.supplyUsageCountSince(supplyId: String, since: OffsetDateTime): Int =
+    supplyUsagesSince(supplyId, since).size

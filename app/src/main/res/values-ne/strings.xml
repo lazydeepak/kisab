@@ -119,6 +119,10 @@
 %2$s बाँकी</string>
     <string name="supply_activity_format">किनेको: %1$s
 प्रयोग: %2$s</string>
+    <plurals name="supply_used_last_30_days_format">
+        <item quantity="one">पछिल्लो ३० दिनमा प्रयोग: %1$s %2$s (%3$d रेकर्ड)</item>
+        <item quantity="other">पछिल्लो ३० दिनमा प्रयोग: %1$s %2$s (%3$d रेकर्ड)</item>
+    </plurals>
     <string name="supply_unit_litre">लि. / लिटर</string>
     <string name="supply_unit_kilogram">केजी / किलो</string>
     <string name="supply_unit_piece">वटा</string>
@@ -383,6 +387,7 @@
     <string name="season_net_cash_format">खुद नगद: %1$s</string>
     <string name="season_activity_line_format">%1$s: बिक्री %2$s · खरिद %3$s · खुद नगद %4$s</string>
     <string name="season_no_data">यस वि.सं. वर्षमा कुनै अभिलेख छैन।</string>
+    <string name="season_production_line_format">उत्पादन — %1$s: %2$s %3$s</string>
     <string name="season_year_label_format">वि.सं. %1$s</string>
     <string name="season_prev_year">अघिल्लो वि.सं. वर्ष</string>
     <string name="season_next_year">अर्को वि.सं. वर्ष</string>

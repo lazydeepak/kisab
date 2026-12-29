@@ -77,4 +77,36 @@ class FarmSupplyTest {
         assertTrue(decoded.supplyPurchaseDetails.isEmpty())
         assertTrue(decoded.supplyUsages.isEmpty())
     }
+
+    @Test
+    fun usageSinceWindowIncludesBoundaryAndExcludesOtherSupplies() {
+        val service = FarmSliceService()
+        val farm = service.createFarm("Farm")
+        val feed = service.addSupply(farm.id, "Feed", ProductUnit.BAG)
+        val medicine = service.addSupply(farm.id, "Medicine", ProductUnit.BOTTLE)
+        service.addSupplyPurchase(
+            farm.id, feed.id, BigDecimal("100"), ProductUnit.BAG, 1_000,
+            TransactionCategory.FEED, "2026-07-01T08:00:00Z", "Feed purchase"
+        )
+        service.addSupplyPurchase(
+            farm.id, medicine.id, BigDecimal("10"), ProductUnit.BOTTLE, 1_000,
+            TransactionCategory.SUPPLIES, "2026-07-01T08:00:00Z", "Medicine purchase"
+        )
+        service.addSupplyUsage(farm.id, SupplyUsageDraft(feed.id, BigDecimal("5"), ProductUnit.BAG, "2026-07-01T08:00:00Z"))
+        // Exactly on the window boundary: included.
+        service.addSupplyUsage(farm.id, SupplyUsageDraft(feed.id, BigDecimal("2"), ProductUnit.BAG, "2026-08-19T08:00:00Z"))
+        service.addSupplyUsage(farm.id, SupplyUsageDraft(feed.id, BigDecimal("3"), ProductUnit.BAG, "2026-08-20T08:00:00Z"))
+        service.addSupplyUsage(farm.id, SupplyUsageDraft(medicine.id, BigDecimal("1"), ProductUnit.BOTTLE, "2026-08-20T08:00:00Z"))
+
+        val loaded = service.loadFarm(farm.id)!!
+        val since = java.time.OffsetDateTime.parse("2026-08-19T08:00:00Z")
+        assertEquals(BigDecimal("5"), loaded.supplyQuantityUsedSince(feed.id, since))
+        assertEquals(2, loaded.supplyUsageCountSince(feed.id, since))
+        assertEquals(BigDecimal("1"), loaded.supplyQuantityUsedSince(medicine.id, since))
+        assertEquals(1, loaded.supplyUsageCountSince(medicine.id, since))
+
+        val afterAll = java.time.OffsetDateTime.parse("2026-09-01T08:00:00Z")
+        assertEquals(BigDecimal.ZERO, loaded.supplyQuantityUsedSince(feed.id, afterAll))
+        assertEquals(0, loaded.supplyUsageCountSince(feed.id, afterAll))
+    }
 }

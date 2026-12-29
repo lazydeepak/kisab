@@ -615,7 +615,7 @@ jobs:
   milestone: null
   title: 'W4 remaining: low-stock projection reminders (usage-rate based)'
   objective: 'W4 remaining: low-stock projection reminders (usage-rate based)'
-  status: proposed
+  status: claimed
   priority:
     value: null
     set_by: documented_order
@@ -623,12 +623,29 @@ jobs:
   slot: null
   depends_on: []
   authorization:
-    ref: null
-    text: null
-    scope_in: []
-    scope_out: []
+    ref: OWNER-APR-20261229T110912Z-01
+    text: 'Owner selected all completion actions in direct session 2026-12-29, including the qualified W4 informational slice; no projection or notification authorized.'
+    scope_in:
+    - app/src/main/kotlin/com/susankhya/kisab/domain/FarmSupply.kt
+    - app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt
+    - app/src/main/res/values/strings.xml
+    - app/src/main/res/values-ne/strings.xml
+    - app/src/test/kotlin/com/susankhya/kisab/domain/FarmSupplyTest.kt
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
+    - docs/progress.yaml
+    - docs/CURRENT.md
+    - docs/BACKLOG.md
+    scope_out:
+    - usage-rate projection, forecasting, or low-stock notifications/alarms
+    - schema, codec, or migration changes
+    - usage date-picker or backdating changes
+    - release, deployment, or merging any new pull request
   acceptance:
-    criteria: []
+    criteria:
+    - { text: Thirty-day usage window correct, measure: 'FarmSupplyTest usageSinceWindowIncludesBoundaryAndExcludesOtherSupplies', expected: 'boundary instant included, earlier and other-supply usages excluded, counts exact' }
+    - { text: Informational line only when history exists, measure: 'stock dialog code plus focused tests', expected: 'line shown only when in-window count above zero; no alarm or projection anywhere' }
+    - { text: No stock-math regression, measure: 'existing FarmSupplyTest cases', expected: 'purchase/usage availability and round-trip tests pass unchanged' }
+    - { text: Normal gate passes, measure: './gradlew :app:verifyLocal evidence commitSha == HEAD', expected: 'BUILD SUCCESSFUL; evidence status passed; lint 0 errors' }
     technical:
       mode: planner_required
       state: pending
@@ -637,14 +654,18 @@ jobs:
     owner:
       state: pending
       by: null
-  verify_commands: []
+  verify_commands:
+  - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.domain.FarmSupplyTest'
+  - './gradlew :app:verifyLocal'
+  - python3 scripts/progress_tool.py check
   records:
     record: docs/BACKLOG.md
     history: docs/BACKLOG.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
   conversation: null
   blockers: []
-  next_action: Due-date reminders shipped; low-stock projection remains (avoid false alarms).
+  next_action: Informational slice implemented locally on feat/w5-rate-trend (stock dialog last-30-days usage line; no projection or alarm, evidence insufficient for defensible rates); awaiting Planner review and Owner acceptance. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions:
@@ -653,7 +674,7 @@ jobs:
   milestone: null
   title: 'W7 remaining idea: production quantities per product in season summary'
   objective: 'W7 remaining idea: production quantities per product in season summary'
-  status: proposed
+  status: claimed
   priority:
     value: null
     set_by: documented_order
@@ -661,12 +682,30 @@ jobs:
   slot: null
   depends_on: []
   authorization:
-    ref: null
-    text: null
-    scope_in: []
-    scope_out: []
+    ref: OWNER-APR-20261229T110912Z-01
+    text: 'Owner selected all completion actions in direct session 2026-12-29, including W7 implementation of the recommended interpretation: produced quantities per product in the season dialog and share text.'
+    scope_in:
+    - app/src/main/kotlin/com/susankhya/kisab/ui/SeasonSummary.kt
+    - app/src/main/kotlin/com/susankhya/kisab/ui/SeasonSummaryShareText.kt
+    - app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt
+    - app/src/main/res/values/strings.xml
+    - app/src/main/res/values-ne/strings.xml
+    - app/src/test/kotlin/com/susankhya/kisab/ui/SeasonSummaryTest.kt
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
+    - docs/progress.yaml
+    - docs/CURRENT.md
+    - docs/BACKLOG.md
+    scope_out:
+    - sold quantities per product, forecasting, or scheduling
+    - production-history screen or allocation/reconciliation changes
+    - schema, codec, or validator changes
+    - release, deployment, or merging any new pull request
   acceptance:
-    criteria: []
+    criteria:
+    - { text: Season production totals correct, measure: 'SeasonSummaryTest productionTotalsFoldAllInSeasonRecordsPerProduct', expected: 'in-window records folded per product (boundaries, multiple OTHER, OTHER product excluded), name-ordered' }
+    - { text: Dialog and share text identical production lines, measure: 'SeasonSummaryTest shareTextShape production cases', expected: 'production section after activity section; omitted when empty; production-only season shows lines' }
+    - { text: Money sections unchanged, measure: 'existing SeasonSummaryTest money cases', expected: 'all pre-existing totals and share-shape assertions pass unchanged' }
+    - { text: Normal gate passes, measure: './gradlew :app:verifyLocal evidence commitSha == HEAD', expected: 'BUILD SUCCESSFUL; evidence status passed; lint 0 errors' }
     technical:
       mode: planner_required
       state: pending
@@ -675,14 +714,18 @@ jobs:
     owner:
       state: pending
       by: null
-  verify_commands: []
+  verify_commands:
+  - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.ui.SeasonSummaryTest'
+  - './gradlew :app:verifyLocal'
+  - python3 scripts/progress_tool.py check
   records:
     record: docs/BACKLOG.md
     history: docs/BACKLOG.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
   conversation: null
   blockers: []
-  next_action: Season summary share shipped; production quantities per product remain an idea.
+  next_action: Implemented locally on feat/w5-rate-trend (produced quantities per product in season dialog and share, same lines); awaiting Planner review and Owner acceptance. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions:

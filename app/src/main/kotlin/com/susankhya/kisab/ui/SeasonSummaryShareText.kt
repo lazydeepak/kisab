@@ -18,7 +18,8 @@ package com.susankhya.kisab.ui
  * <activity line>
  * ...
  * ```
- * The activity section is omitted when [activityLines] is empty.
+ * The activity and production sections are omitted when their line lists
+ * are empty.
  */
 fun buildSeasonShareText(
     title: String,
@@ -28,6 +29,7 @@ fun buildSeasonShareText(
     cashOutLine: String,
     netCashLine: String,
     activityLines: List<String>,
+    productionLines: List<String> = emptyList(),
 ): String {
     val builder = StringBuilder()
     builder.append(title)
@@ -39,6 +41,10 @@ fun buildSeasonShareText(
     if (activityLines.isNotEmpty()) {
         builder.append("\n\n")
         builder.append(activityLines.joinToString("\n"))
+    }
+    if (productionLines.isNotEmpty()) {
+        builder.append("\n\n")
+        builder.append(productionLines.joinToString("\n"))
     }
     return builder.toString()
 }

@@ -14,7 +14,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 
 ## Counts (fully accepted = Owner accepted)
 
-- Jobs: 19 · fully_accepted: 0 · claimed: 5 · verified: 0 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 7 · blocked: 2
+- Jobs: 19 · fully_accepted: 0 · claimed: 7 · verified: 0 · technically_accepted: 5 · active: 0 · ready: 0 · proposed: 5 · blocked: 2
 
 ## Promotable now (dependency-satisfied, documented order)
 
@@ -35,6 +35,8 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 - **KISAB-ACCOUNT-EMAIL-OTP** (claimed) — Account setup / email OTP login implementation (PR #64)
 - **KISAB-FARMER-WISHES-SHIPPED** (technically_accepted) — Farmer-wish shipped set W1-W8 phases 1-6 (share khata, BS dates, price hint, backup share, due dates/interest, season summary, voice, photo
 - **KISAB-W5-RATE-TREND** (claimed) — W5 remaining: rate trend (last three rates)
+- **KISAB-W4-LOW-STOCK** (claimed) — W4 remaining: low-stock projection reminders (usage-rate based)
+- **KISAB-W7-PRODUCTION-QTY** (claimed) — W7 remaining idea: production quantities per product in season summary
 - **KISAB-PILOT-FINDINGS-F1-F6** (claimed) — Pilot rehearsal findings F1-F6 disposition from live session evidence
 - **KISAB-DISCARD-GUARD** (technically_accepted) — Spurious discard-guard prompts investigation (editor-state lifecycle)
 
