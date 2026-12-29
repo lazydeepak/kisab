@@ -1,0 +1,53 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T120852Z-01",
+  "kind": "approval",
+  "title": "Merge PR #89 (W1 A+B) and publish reconcile-pr64 PR",
+  "owner_statement": "Owner selected both actions in direct session on 2026-12-29: (1) merge PR #89 (feat/w1-bs-display, KISAB-W1-BS-REMAINING Slices A+B) with Owner acceptance recorded, Planner technical acceptance remaining pending; (2) publish branch docs/reconcile-pr64 and open a pull request targeting main without merging it. Slice C BS picker remains unauthorized. No release or deployment is authorized.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T12:08:52Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner selection of both actions in this Worker session on 2026-12-29 in response to the next-actions question for PR #89 and docs/reconcile-pr64; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "merge pull request #89 (feat/w1-bs-display) to main and record Owner acceptance for KISAB-W1-BS-REMAINING Slices A+B",
+      "publish branch docs/reconcile-pr64 and open pull request targeting main (no merge)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T120852Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "Slice C BS picker implementation (remains unauthorized)",
+      "merging the reconcile pull request",
+      "release signing, publication, or deployment",
+      "Planner technical acceptance (remains pending; not granted by this entry)"
+    ]
+  },
+  "constraints": [
+    "Merge PR #89 only; reconcile PR is opened without merge",
+    "Owner acceptance recorded here does not mark Planner technical acceptance"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}

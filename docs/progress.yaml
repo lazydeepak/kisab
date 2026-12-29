@@ -547,8 +547,8 @@ jobs:
       by: null
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands:
   - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.ui.TimePresentationTest --tests com.susankhya.kisab.ui.BikramSambatCalendarTest'
   - './gradlew :app:verifyLocal'
@@ -560,9 +560,10 @@ jobs:
     - docs/governance/owner-register/entries/OWNER-DEN-20261226T020327Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120105Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120423Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T120852Z-01.json
   conversation: null
   blockers: []
-  next_action: Slices A+B implemented on feat/w1-bs-display (BS in trades/payments/recent lists and editor/dialog labels via displayDateTimeWithCalendar); publication authorized by OWNER-APR-20261229T120423Z-01 and pull request opened targeting main without merge. Slice C picker remains unauthorized and deferred pending device/pilot usability evidence. Awaiting Planner technical review and Owner acceptance. Nothing fully accepted until Owner accepts.
+  next_action: Slices A+B implemented on feat/w1-bs-display (BS in trades/payments/recent lists and editor/dialog labels via displayDateTimeWithCalendar); publication authorized by OWNER-APR-20261229T120423Z-01. Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T120852Z-01, merging via pull request 89; Planner technical review pending. Slice C picker remains unauthorized and deferred pending device/pilot usability evidence. Nothing fully accepted until Planner technical acceptance is also recorded.
   provenance:
     derived_from: []
   extensions:
