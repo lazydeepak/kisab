@@ -559,9 +559,10 @@ jobs:
     decisions:
     - docs/governance/owner-register/entries/OWNER-DEN-20261226T020327Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120105Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T120423Z-01.json
   conversation: null
   blockers: []
-  next_action: Slices A+B implemented locally on feat/w1-bs-display (BS in trades/payments/recent lists and editor/dialog labels via displayDateTimeWithCalendar); Slice C picker remains unauthorized and deferred pending device/pilot usability evidence. Awaiting Planner technical review and Owner acceptance; publication requires separate authorization. Nothing fully accepted until Owner accepts.
+  next_action: Slices A+B implemented on feat/w1-bs-display (BS in trades/payments/recent lists and editor/dialog labels via displayDateTimeWithCalendar); publication authorized by OWNER-APR-20261229T120423Z-01 and pull request opened targeting main without merge. Slice C picker remains unauthorized and deferred pending device/pilot usability evidence. Awaiting Planner technical review and Owner acceptance. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions:
