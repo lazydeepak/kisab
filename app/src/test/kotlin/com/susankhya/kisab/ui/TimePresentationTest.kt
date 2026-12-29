@@ -125,6 +125,31 @@ class TimePresentationTest {
     }
 
     @Test
+    fun displayDateTimeWithCalendarCombinesModesAndFallsBackOutsideRange() {
+        val stored = OffsetDateTime.parse("2026-12-12T00:00:00Z") // 26 Mangsir 2083 in Kathmandu
+        fun normalized(value: String) = value.replace("\u202F", " ").replace("\u00A0", " ")
+
+        assertEquals(
+            "Dec 12, 2026, 5:45:00 AM · 26 Mangsir 2083",
+            normalized(presentation.displayDateTimeWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.BOTH)),
+        )
+        assertEquals(
+            "26 Mangsir 2083 · Dec 12, 2026, 5:45:00 AM",
+            normalized(presentation.displayDateTimeWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.BS_PRIMARY)),
+        )
+        assertEquals(
+            "Dec 12, 2026, 5:45:00 AM",
+            normalized(presentation.displayDateTimeWithCalendar(Locale.ENGLISH, kathmandu, stored, DateCalendarDisplay.GREGORIAN_ONLY)),
+        )
+
+        val outsideRange = OffsetDateTime.parse("1940-01-01T00:00:00Z")
+        assertEquals(
+            presentation.displayDateTime(Locale.ENGLISH, kathmandu, outsideRange),
+            presentation.displayDateTimeWithCalendar(Locale.ENGLISH, kathmandu, outsideRange, DateCalendarDisplay.BOTH),
+        )
+    }
+
+    @Test
     fun dateCalendarDisplayDefaultsToBoth() {
         assertEquals(DateCalendarDisplay.BOTH, DateCalendarDisplay.fromValue(null))
         assertEquals(DateCalendarDisplay.BOTH, DateCalendarDisplay.fromValue("garbage"))

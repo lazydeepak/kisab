@@ -62,6 +62,19 @@ class TimePresentation {
         }
     }
 
+    /**
+     * Full localized date-time combined with its Bikram Sambat equivalent
+     * according to [mode] (see [formatWithCalendar]). Convenience for list
+     * rows and editor labels that previously showed the Gregorian
+     * date-time alone.
+     */
+    fun displayDateTimeWithCalendar(
+        locale: Locale,
+        zoneId: ZoneId,
+        stored: OffsetDateTime,
+        mode: DateCalendarDisplay,
+    ): String = formatWithCalendar(locale, zoneId, stored, mode, displayDateTime(locale, zoneId, stored))
+
     fun shortTime(locale: Locale, zoneId: ZoneId, stored: OffsetDateTime): String =
         stored.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).withZone(zoneId))
 
