@@ -1,0 +1,60 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T122736Z-01",
+  "kind": "approval",
+  "title": "KISAB-PLAY-MONETIZATION S1 store-build separation (local implementation)",
+  "owner_statement": "Owner stated \"go on\" in direct session on 2026-12-29 immediately after the Worker offered S1 store-build separation as the next slice requiring a separate go, authorizing local implementation of S1 only. S2 ads and S3 premium remain unauthorized; no push, pull request, merge, release, or deployment is authorized by this entry.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T12:27:36Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner message \"go on\" in this Worker session on 2026-12-29 following the Play monetization decision record (OWNER-DEC-20261229T122637Z-01) which identified S1 as requiring a separate go; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "implement KISAB-PLAY-MONETIZATION S1 store/private build separation on a local branch (channel flavors, manifest permission split, STORE_BUILD gating, task and artifact path updates)"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md",
+      "app/build.gradle.kts",
+      "app/src/main/AndroidManifest.xml",
+      "app/src/private/AndroidManifest.xml",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt",
+      ".github/workflows/ci.yml",
+      ".github/workflows/rc-sign.yml",
+      ".github/workflows/release.yml",
+      "docs/release/GOOGLE_PLAY_SUBMISSION_CHECKLIST.md",
+      "docs/release/GOOGLE_PLAY_PUBLISHING_PREPARATION.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "S2 ads SDK or placements (needs Owner AdMob account/IDs)",
+      "S3 premium or Play Billing (blocked on merchant eligibility)",
+      "push, pull request creation, merge, release, or deployment (separate authorization required)"
+    ]
+  },
+  "constraints": [
+    "Private channel behavior unchanged: verifyLocal gate targets private debug variants and private release workflows keep signing/update flow",
+    "Local implementation branch and commit only; publication requires separate Owner authorization"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}

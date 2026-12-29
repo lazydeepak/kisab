@@ -1024,7 +1024,7 @@ jobs:
   milestone: null
   title: 'Google Play monetization: free with ads at launch, premium deferred (Nepal merchant ineligible)'
   objective: 'Prepare Play Store release in phases: S1 store/private build separation, S2 free ads, S3 premium remove-ads only when a compliant payment route exists, S4 Play Console pack.'
-  status: proposed
+  status: claimed
   priority:
     value: null
     set_by: documented_order
@@ -1032,10 +1032,26 @@ jobs:
   slot: null
   depends_on: []
   authorization:
-    ref: null
-    text: null
-    scope_in: []
-    scope_out: []
+    ref: OWNER-APR-20261229T122736Z-01
+    text: 'Owner "go on" in direct session 2026-12-29 after the S1-separate-go offer, authorizing S1 local implementation only under OWNER-DEC-20261229T122637Z-01 plan. S2/S3 remain unauthorized; publication requires separate authorization.'
+    scope_in:
+    - app/build.gradle.kts
+    - app/src/main/AndroidManifest.xml
+    - app/src/private/AndroidManifest.xml
+    - app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt
+    - .github/workflows/ci.yml
+    - .github/workflows/rc-sign.yml
+    - .github/workflows/release.yml
+    - docs/release/GOOGLE_PLAY_SUBMISSION_CHECKLIST.md
+    - docs/release/GOOGLE_PLAY_PUBLISHING_PREPARATION.md
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json
+    - docs/progress.yaml
+    - docs/CURRENT.md
+    - docs/BACKLOG.md
+    scope_out:
+    - S2 ads SDK or placements (needs Owner AdMob account/IDs)
+    - S3 premium or Play Billing (blocked on merchant eligibility)
+    - push, pull request, merge, release, or deployment (separate authorization required)
   acceptance:
     criteria:
     - { text: S1 store build separation, measure: 'play-variant bundle manifest and gate run', expected: 'store variant has no REQUEST_INSTALL_PACKAGES, private expiry disabled by default, self-update paths gated off; private variant unchanged' }
@@ -1057,9 +1073,10 @@ jobs:
     history: docs/BACKLOG.md
     decisions:
     - docs/governance/owner-register/entries/OWNER-DEC-20261229T122637Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json
   conversation: null
   blockers: []
-  next_action: Decision recorded 2026-12-29 (OWNER-DEC-20261229T122637Z-01) after re-review — free with ads at Play launch, premium deferred because Nepal merchant registration is unsupported. Implementation not yet authorized; S1 store-build separation is the next slice candidate pending per-slice go. S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route.
+  next_action: S1 implemented locally on feat/play-store-s1 (private/play channel flavors, permission split, STORE_BUILD gating, private-variant gate and release workflows); S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route. Awaiting Planner technical review and Owner acceptance; publication requires separate authorization. Nothing fully accepted until Owner accepts.
   provenance:
     derived_from: []
   extensions: {}

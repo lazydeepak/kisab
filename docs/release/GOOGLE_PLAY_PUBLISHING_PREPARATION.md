@@ -17,11 +17,12 @@ export KISAB_KEYSTORE_PASSWORD=...
 export KISAB_KEY_ALIAS=...
 export KISAB_KEY_PASSWORD=...
 
-# Build the release App Bundle with private build expiry disabled for public store release:
-./gradlew :app:bundleRelease -Pkisab.privateBuildExpiryEnabled=false
+# Build the Play release App Bundle (play flavor: private expiry off by default,
+# no REQUEST_INSTALL_PACKAGES, self-update gated off via STORE_BUILD):
+./gradlew :app:bundlePlayRelease
 ```
 
-*Note on Private Build Expiry*: Private pilot APK drops in Kisab include a 90-day build lifetime check (`app/build.gradle.kts`). For public Google Play Store releases, pass `-Pkisab.privateBuildExpiryEnabled=false` to ensure store builds never expire.
+*Note on Private Build Expiry*: Private pilot APK drops in Kisab include a 90-day build lifetime check (`app/build.gradle.kts`, private flavor). The play flavor disables expiry by default so store builds never expire; `-Pkisab.privateBuildExpiryEnabled=...` still overrides per build.
 
 ## 3. Store Listing Assets Checklist
 Before uploading to the Play Console, prepare the following metadata and graphics:

@@ -14,7 +14,7 @@ Use this checklist to track your progress when submitting Kisab (`com.susankhya.
 - [ ] App permissions verified (no restricted `REQUEST_INSTALL_PACKAGES` permission in `AndroidManifest.xml`).
 - [ ] Release App Bundle (`.aab`) generated:
   ```bash
-  ./gradlew :app:bundleRelease -Pkisab.privateBuildExpiryEnabled=false
+  ./gradlew :app:bundlePlayRelease
   ```
 - [ ] Bundle verified on a physical test device.
 

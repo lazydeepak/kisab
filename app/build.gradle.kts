@@ -50,10 +50,38 @@ android {
         versionCode = appVersionCode
         versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // Safe defaults: expiry machinery off unless a build type opts in.
+        // Safe defaults: expiry machinery off unless a flavor/build type opts in.
         buildConfigField("boolean", "PRIVATE_BUILD_EXPIRY_ENABLED", "false")
         buildConfigField("long", "PRIVATE_BUILD_EXPIRES_AT_EPOCH_MILLIS", "0L")
         buildConfigField("String", "PRIVATE_UPDATE_MANIFEST_URL", "\"$configuredUpdateManifestUrl\"")
+        buildConfigField("boolean", "STORE_BUILD", "false")
+    }
+
+    // Channel flavors: "private" is the pilot OTA channel (self-update +
+    // expiry machinery, REQUEST_INSTALL_PACKAGES via src/private manifest);
+    // "play" is the Google Play channel (no install permission, expiry off
+    // by default, STORE_BUILD gates private update UI/code paths).
+    flavorDimensions += "channel"
+
+    productFlavors {
+        create("private") {
+            dimension = "channel"
+            buildConfigField("boolean", "STORE_BUILD", "false")
+            buildConfigField(
+                "boolean",
+                "PRIVATE_BUILD_EXPIRY_ENABLED",
+                (configuredExpiryEnabled.orNull ?: true).toString()
+            )
+        }
+        create("play") {
+            dimension = "channel"
+            buildConfigField("boolean", "STORE_BUILD", "true")
+            buildConfigField(
+                "boolean",
+                "PRIVATE_BUILD_EXPIRY_ENABLED",
+                (configuredExpiryEnabled.orNull ?: false).toString()
+            )
+        }
     }
 
     signingConfigs {
@@ -72,8 +100,7 @@ android {
             // Developer/debug APKs: policy present but far in the future so daily work is not locked.
             val debugExpiry = configuredExpiryMillis.orNull
                 ?: (buildTimeEpochMillis + 365L * dayMillis)
-            val debugEnabled = configuredExpiryEnabled.orNull ?: true
-            buildConfigField("boolean", "PRIVATE_BUILD_EXPIRY_ENABLED", debugEnabled.toString())
+            // PRIVATE_BUILD_EXPIRY_ENABLED defaults are flavor-defined (see productFlavors).
             buildConfigField("long", "PRIVATE_BUILD_EXPIRES_AT_EPOCH_MILLIS", "${debugExpiry}L")
         }
         getByName("release") {
@@ -82,11 +109,10 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
             // Private/preview release drops: 90-day build lifetime unless overridden.
-            // Store/production builds can pass -Pkisab.privateBuildExpiryEnabled=false.
-            val releaseEnabled = configuredExpiryEnabled.orNull ?: true
+            // PRIVATE_BUILD_EXPIRY_ENABLED defaults are flavor-defined: private=true, play=false
+            // (still overridable with -Pkisab.privateBuildExpiryEnabled=true|false).
             val releaseExpiry = configuredExpiryMillis.orNull
                 ?: (buildTimeEpochMillis + 90L * dayMillis)
-            buildConfigField("boolean", "PRIVATE_BUILD_EXPIRY_ENABLED", releaseEnabled.toString())
             buildConfigField("long", "PRIVATE_BUILD_EXPIRES_AT_EPOCH_MILLIS", "${releaseExpiry}L")
         }
     }
@@ -119,7 +145,9 @@ tasks.register("verifyReleaseSigningInputs") {
     }
 }
 
-tasks.matching { it.name == "packageRelease" || it.name == "bundleRelease" }.configureEach {
+tasks.matching {
+    (it.name.startsWith("package") || it.name.startsWith("bundle")) && it.name.endsWith("Release")
+}.configureEach {
     dependsOn("verifyReleaseSigningInputs")
 }
 
@@ -176,12 +204,12 @@ val writeLocalVerificationEvidence = tasks.register("writeLocalVerificationEvide
     description = "Writes machine-readable evidence after all local CI gates pass."
     dependsOn(
         "invalidateLocalVerificationEvidence",
-        "testDebugUnitTest",
-        "lintDebug",
-        "assembleDebug",
-        "compileDebugAndroidTestKotlin"
+        "testPrivateDebugUnitTest",
+        "lintPrivateDebug",
+        "assemblePrivateDebug",
+        "compilePrivateDebugAndroidTestKotlin"
     )
-    val debugApk = layout.buildDirectory.file("outputs/apk/debug/app-debug.apk")
+    val debugApk = layout.buildDirectory.file("outputs/apk/private/debug/app-private-debug.apk")
     inputs.file(debugApk)
     inputs.property("versionName", appVersionName)
     inputs.property("versionCode", appVersionCode)
@@ -207,13 +235,13 @@ val writeLocalVerificationEvidence = tasks.register("writeLocalVerificationEvide
   "gradleVersion": "${gradle.gradleVersion}",
   "javaVersion": "${System.getProperty("java.version")}",
   "tasks": [
-    ":app:testDebugUnitTest",
-    ":app:lintDebug",
-    ":app:assembleDebug",
-    ":app:compileDebugAndroidTestKotlin"
+    ":app:testPrivateDebugUnitTest",
+    ":app:lintPrivateDebug",
+    ":app:assemblePrivateDebug",
+    ":app:compilePrivateDebugAndroidTestKotlin"
   ],
   "debugApk": {
-    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "path": "app/build/outputs/apk/private/debug/app-private-debug.apk",
     "sizeBytes": ${apk.length()},
     "sha256": "$digest"
   }

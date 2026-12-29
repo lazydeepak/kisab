@@ -196,7 +196,7 @@ jobs:
           KISAB_KEYSTORE_PASSWORD: ${{ secrets.KISAB_KEYSTORE_PASSWORD }}
           KISAB_KEY_ALIAS: ${{ secrets.KISAB_KEY_ALIAS }}
           KISAB_KEY_PASSWORD: ${{ secrets.KISAB_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease -Pkisab.privateUpdateManifestUrl="https://raw.githubusercontent.com/lazydeepak/kisab/main/docs/release/manifests/pilot-manifest.json"
+        run: ./gradlew :app:assemblePrivateRelease -Pkisab.privateUpdateManifestUrl="https://raw.githubusercontent.com/lazydeepak/kisab/main/docs/release/manifests/pilot-manifest.json"
 
       - name: Verify APK signing and record SHA-256
         id: verify
@@ -220,8 +220,8 @@ jobs:
         with:
           name: kisab-${{ steps.tag.outputs.tag }}-signed-apk
           path: |
-            app/build/outputs/apk/release/*-release.apk
-            app/build/outputs/apk/release/*.sha256
+            app/build/outputs/apk/private/release/*-release.apk
+            app/build/outputs/apk/private/release/*.sha256
 
   create-draft-release:
     needs: build-sign
