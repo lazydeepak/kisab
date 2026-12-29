@@ -1,0 +1,52 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261229T144859Z-01",
+  "kind": "approval",
+  "title": "Merge PR #91 (S1 store separation) with Owner acceptance recorded",
+  "owner_statement": "Owner selected \"Merge PR #91 now\" in direct session on 2026-12-29, authorizing merge of pull request #91 (feat/play-store-s1, KISAB-PLAY-MONETIZATION S1) to main with Owner acceptance recorded for S1. Planner technical acceptance remains pending and is not recorded by this approval. No release, deployment, S2 ads, or S3 premium implementation is authorized.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-29",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-29T14:48:59Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner selection \"Merge PR #91 now\" in this Worker session on 2026-12-29 in response to the merge question for PR #91; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "merge pull request #91 (feat/play-store-s1) to main",
+      "record Owner acceptance for KISAB-PLAY-MONETIZATION S1"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261229T144859Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md"
+    ],
+    "environment": null,
+    "exclusions": [
+      "S2 ads implementation (needs Owner AdMob account/IDs)",
+      "S3 premium implementation (blocked on merchant eligibility)",
+      "release signing, publication to Play, or deployment",
+      "Planner technical acceptance (remains pending; not granted by this entry)"
+    ]
+  },
+  "constraints": [
+    "Owner acceptance recorded here does not mark Planner technical acceptance or fully_accepted status"
+  ],
+  "valid_from": "2026-12-29",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}

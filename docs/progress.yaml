@@ -1064,8 +1064,8 @@ jobs:
       by: null
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands:
   - python3 scripts/progress_tool.py check
   records:
@@ -1075,9 +1075,10 @@ jobs:
     - docs/governance/owner-register/entries/OWNER-DEC-20261229T122637Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T122736Z-01.json
     - docs/governance/owner-register/entries/OWNER-APR-20261229T144314Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T144859Z-01.json
   conversation: null
   blockers: []
-  next_action: S1 implemented on feat/play-store-s1 (private/play channel flavors, permission split, STORE_BUILD gating, private-variant gate and release workflows); publication authorized by OWNER-APR-20261229T144314Z-01 and pull request opened targeting main without merge. S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route. Awaiting Planner technical review and Owner acceptance. Nothing fully accepted until Owner accepts.
+  next_action: S1 implemented on feat/play-store-s1 (private/play channel flavors, permission split, STORE_BUILD gating, private-variant gate and release workflows); publication authorized by OWNER-APR-20261229T144314Z-01. Owner acceptance for S1 recorded 2026-12-29 under OWNER-APR-20261229T144859Z-01, merging via pull request 91; Planner technical review pending. S2 needs Owner AdMob account/IDs; S3 blocked on merchant eligibility or a decided compliant payment route. Nothing fully accepted until Planner technical acceptance is also recorded.
   provenance:
     derived_from: []
   extensions: {}
