@@ -26,11 +26,21 @@ data class SeasonTotals(
     val netCashMinor: Long get() = cashInMinor - cashOutMinor
 }
 
+/** Total produced quantity of one product within the season window. */
+data class ProductProductionTotal(
+    val productId: String,
+    val productName: String,
+    val unit: com.susankhya.kisab.domain.ProductUnit,
+    val customUnitLabel: String,
+    val quantity: java.math.BigDecimal,
+)
+
 /** One BS year's story: overall totals plus the per-activity breakdown. */
 data class SeasonSummary(
     val bsYear: Int,
     val totals: SeasonTotals,
     val byActivity: List<FarmActivityTotals>,
+    val byProductProduction: List<ProductProductionTotal> = emptyList(),
 )
 
 /**
@@ -94,5 +104,21 @@ fun FarmState.seasonSummary(bsYear: Int, zone: ZoneId): SeasonSummary? {
         cashInMinor = ordered.sumOf { it.incomeMinor + it.paymentsReceivedMinor },
         cashOutMinor = ordered.sumOf { it.expenseMinor + it.paymentsMadeMinor },
     )
-    return SeasonSummary(bsYear = bsYear, totals = totals, byActivity = ordered)
+    // Produced quantities per product in the same window. Recorded units are
+    // validated to equal each product's default unit, so a plain fold is
+    // unit-safe; every record counts (including multiple OTHER sessions).
+    val byProductProduction = productionRecords
+        .filter { inSeason(it.occurredAt) }
+        .groupBy { it.productId }
+        .mapNotNull { (productId, records) ->
+            val product = products.firstOrNull { it.id == productId } ?: return@mapNotNull null
+            val quantity = records.fold(java.math.BigDecimal.ZERO) { total, record -> total.add(record.quantity) }
+            if (quantity <= java.math.BigDecimal.ZERO) {
+                null
+            } else {
+                ProductProductionTotal(productId, product.name, product.defaultUnit, product.customUnitLabel, quantity)
+            }
+        }
+        .sortedBy { it.productName.lowercase() }
+    return SeasonSummary(bsYear = bsYear, totals = totals, byActivity = ordered, byProductProduction = byProductProduction)
 }

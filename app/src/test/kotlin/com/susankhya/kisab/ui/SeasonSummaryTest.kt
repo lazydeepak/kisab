@@ -2,7 +2,11 @@ package com.susankhya.kisab.ui
 
 import com.susankhya.kisab.domain.FarmActivityType
 import com.susankhya.kisab.domain.FarmState
+import com.susankhya.kisab.domain.FarmProduct
 import com.susankhya.kisab.domain.FarmTransaction
+import com.susankhya.kisab.domain.ProductionRecord
+import com.susankhya.kisab.domain.ProductionSession
+import com.susankhya.kisab.domain.ProductUnit
 import com.susankhya.kisab.domain.Settlement
 import com.susankhya.kisab.domain.Trade
 import com.susankhya.kisab.domain.TradeType
@@ -130,5 +134,62 @@ class SeasonSummaryTest {
             activityLines = emptyList(),
         )
         assertEquals("T\n\nS\nB\nCI\nCO\nN", withoutActivities)
+
+        val withProduction = buildSeasonShareText(
+            title = "T", soldLine = "S", boughtLine = "B",
+            cashInLine = "CI", cashOutLine = "CO", netCashLine = "N",
+            activityLines = listOf("A1"),
+            productionLines = listOf("Produced — Milk: 17.5 L / litre", "Produced — Feed: 7 kg / kilogram"),
+        )
+        assertEquals("T\n\nS\nB\nCI\nCO\nN\n\nA1\n\nProduced — Milk: 17.5 L / litre\nProduced — Feed: 7 kg / kilogram", withProduction)
+
+        val productionOnlyText = buildSeasonShareText(
+            title = "T", soldLine = "S", boughtLine = "B",
+            cashInLine = "CI", cashOutLine = "CO", netCashLine = "N",
+            activityLines = emptyList(),
+            productionLines = listOf("P1"),
+        )
+        assertEquals("T\n\nS\nB\nCI\nCO\nN\n\nP1", productionOnlyText)
+    }
+
+    @Test
+    fun productionTotalsFoldAllInSeasonRecordsPerProduct() {
+        val farm = FarmState(
+            id = "farm-1",
+            name = "Demo Farm",
+            products = mutableListOf(
+                FarmProduct("milk", "Milk", ProductUnit.LITRE),
+                FarmProduct("feed", "Feed", ProductUnit.KILOGRAM),
+                FarmProduct("honey", "Honey", ProductUnit.LITRE),
+            ),
+            productionRecords = mutableListOf(
+                // 13 Apr 2026 local = last day of BS 2082 -> excluded from 2083.
+                ProductionRecord("p-old", "milk", java.math.BigDecimal("99"), ProductUnit.LITRE, at("2026-04-13T00:00:00Z")),
+                ProductionRecord("p1", "milk", java.math.BigDecimal("10"), ProductUnit.LITRE, at("2026-05-01T02:00:00Z"), ProductionSession.MORNING),
+                // Multiple OTHER records on one day all fold into the total.
+                ProductionRecord("p2", "milk", java.math.BigDecimal("5"), ProductUnit.LITRE, at("2026-05-01T03:00:00Z"), ProductionSession.OTHER),
+                ProductionRecord("p3", "milk", java.math.BigDecimal("2.5"), ProductUnit.LITRE, at("2026-05-01T04:00:00Z"), ProductionSession.OTHER),
+                ProductionRecord("p4", "feed", java.math.BigDecimal("7"), ProductUnit.KILOGRAM, at("2026-06-01T02:00:00Z")),
+            ),
+        )
+
+        val summary2083 = farm.seasonSummary(2083, zone)!!
+        assertEquals(listOf("Feed", "Milk"), summary2083.byProductProduction.map { it.productName })
+        assertEquals(java.math.BigDecimal("7"), summary2083.byProductProduction.single { it.productId == "feed" }.quantity)
+        assertEquals(java.math.BigDecimal("17.5"), summary2083.byProductProduction.single { it.productId == "milk" }.quantity)
+        assertEquals(ProductUnit.LITRE, summary2083.byProductProduction.single { it.productId == "milk" }.unit)
+        // Production-only season: all money totals zero, production present.
+        assertEquals(0, summary2083.totals.grossSalesMinor)
+        assertEquals(0, summary2083.totals.netCashMinor)
+
+        val summary2082 = farm.seasonSummary(2082, zone)!!
+        assertEquals(
+            listOf("Milk"),
+            summary2082.byProductProduction.map { it.productName },
+        )
+        assertEquals(java.math.BigDecimal("99"), summary2082.byProductProduction.single().quantity)
+
+        val empty = FarmState(id = "f", name = "Empty").seasonSummary(2083, zone)!!
+        assertTrue(empty.byProductProduction.isEmpty())
     }
 }

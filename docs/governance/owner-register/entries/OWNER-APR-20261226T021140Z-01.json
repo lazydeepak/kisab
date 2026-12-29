@@ -1,0 +1,60 @@
+{
+  "schema": "relay-owner-register-entry/v1",
+  "id": "OWNER-APR-20261226T021140Z-01",
+  "kind": "approval",
+  "title": "KISAB-W5-RATE-TREND display-only implementation (last three comparable rates)",
+  "owner_statement": "Owner stated \"Go ahead\" in direct response to the presented bounded KISAB-W5-RATE-TREND display-only slice (last three comparable rates under the existing quick-sale last-rate hint; customer-first fallback; homogeneous-or-suppress unit policy; existing hint and prefill unchanged; JVM tests and English/Nepali strings; no schema, storage, migration, merge, release, or deployment authorization). This approval covers local implementation only; push, pull request, merge, release, and deployment require separate Owner authorization.",
+  "owner_channel": "direct",
+  "owner_date": "2026-12-26",
+  "recorded_by": "Worker",
+  "recorded_at": "2026-12-26T02:11:40Z",
+  "provenance": {
+    "type": "conversation",
+    "reference": "Direct Owner message \"Go ahead\" in this Worker session on 2026-12-26, immediately following presentation of the bounded W5 display-only scope; recorded by Worker in the same session.",
+    "verification": "owner_direct"
+  },
+  "scope": {
+    "repository": "lazydeepak/kisab",
+    "projects": [
+      "Kisab"
+    ],
+    "pairs": [],
+    "actions": [
+      "implement KISAB-W5-RATE-TREND display-only recent-three-rates slice on a local branch from main"
+    ],
+    "paths": [
+      "docs/governance/owner-register/entries/OWNER-APR-20261226T021140Z-01.json",
+      "docs/progress.yaml",
+      "docs/CURRENT.md",
+      "docs/BACKLOG.md",
+      "app/src/main/kotlin/com/susankhya/kisab/domain/ProductSaleHistory.kt",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/FarmActivity.kt",
+      "app/src/main/kotlin/com/susankhya/kisab/ui/RecentRatesText.kt",
+      "app/src/main/res/values/strings.xml",
+      "app/src/main/res/values-ne/strings.xml",
+      "app/src/test/kotlin/com/susankhya/kisab/domain/ProductSaleHistoryTest.kt",
+      "app/src/test/kotlin/com/susankhya/kisab/ui/RecentRatesTextTest.kt"
+    ],
+    "environment": null,
+    "exclusions": [
+      "schema, storage, codec, or migration changes",
+      "changes to the existing latest-rate hint text or rate prefill behavior",
+      "supplier or trade-editor surfaces, graphs, notifications, or backend work",
+      "push, pull request creation, merge, release, or deployment (separate authorization required)",
+      "KISAB-W1-BS-REMAINING, KISAB-W4-LOW-STOCK, or KISAB-W7-PRODUCTION-QTY implementation"
+    ]
+  },
+  "constraints": [
+    "Local implementation branch and commit only; publication requires separate Owner authorization",
+    "Existing latest-rate hint and prefill remain unchanged; trend suppressed when top entries mix units"
+  ],
+  "valid_from": "2026-12-26",
+  "expires_at": null,
+  "review_by": null,
+  "supersedes": [],
+  "evidence": [
+    "docs/progress.yaml",
+    "docs/BACKLOG.md"
+  ],
+  "runtime_reference": null
+}
