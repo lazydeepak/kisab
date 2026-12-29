@@ -593,8 +593,8 @@ jobs:
       by: null
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands:
   - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.domain.ProductSaleHistoryTest --tests com.susankhya.kisab.ui.RecentRatesTextTest'
   - './gradlew :app:verifyLocal'
@@ -604,9 +604,10 @@ jobs:
     history: docs/BACKLOG.md
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261226T021140Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T113514Z-01.json
   conversation: null
   blockers: []
-  next_action: Implemented locally on feat/w5-rate-trend; awaiting Planner technical review and Owner acceptance. Display-only last-three-rates line with customer-first fallback and homogeneous-unit suppression; existing hint and prefill unchanged. Publication requires separate authorization. Nothing fully accepted until Owner accepts.
+  next_action: Implemented on feat/w5-rate-trend; Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T113514Z-01, merging via pull request 87; Planner technical review pending. Display-only last-three-rates line with customer-first fallback and homogeneous-unit suppression; existing hint and prefill unchanged. Nothing fully accepted until Planner technical acceptance is also recorded.
   provenance:
     derived_from: []
   extensions:
@@ -639,7 +640,7 @@ jobs:
     - usage-rate projection, forecasting, or low-stock notifications/alarms
     - schema, codec, or migration changes
     - usage date-picker or backdating changes
-    - release, deployment, or merging any new pull request
+    - release or deployment
   acceptance:
     criteria:
     - { text: Thirty-day usage window correct, measure: 'FarmSupplyTest usageSinceWindowIncludesBoundaryAndExcludesOtherSupplies', expected: 'boundary instant included, earlier and other-supply usages excluded, counts exact' }
@@ -652,8 +653,8 @@ jobs:
       by: null
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands:
   - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.domain.FarmSupplyTest'
   - './gradlew :app:verifyLocal'
@@ -663,9 +664,10 @@ jobs:
     history: docs/BACKLOG.md
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T113514Z-01.json
   conversation: null
   blockers: []
-  next_action: Informational slice implemented locally on feat/w5-rate-trend (stock dialog last-30-days usage line; no projection or alarm, evidence insufficient for defensible rates); awaiting Planner review and Owner acceptance. Nothing fully accepted until Owner accepts.
+  next_action: Informational slice implemented on feat/w5-rate-trend (stock dialog last-30-days usage line; no projection or alarm, evidence insufficient for defensible rates); Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T113514Z-01, merging via pull request 87; Planner technical review pending. Nothing fully accepted until Planner technical acceptance is also recorded.
   provenance:
     derived_from: []
   extensions:
@@ -699,7 +701,7 @@ jobs:
     - sold quantities per product, forecasting, or scheduling
     - production-history screen or allocation/reconciliation changes
     - schema, codec, or validator changes
-    - release, deployment, or merging any new pull request
+    - release or deployment
   acceptance:
     criteria:
     - { text: Season production totals correct, measure: 'SeasonSummaryTest productionTotalsFoldAllInSeasonRecordsPerProduct', expected: 'in-window records folded per product (boundaries, multiple OTHER, OTHER product excluded), name-ordered' }
@@ -712,8 +714,8 @@ jobs:
       by: null
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands:
   - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.ui.SeasonSummaryTest'
   - './gradlew :app:verifyLocal'
@@ -723,9 +725,10 @@ jobs:
     history: docs/BACKLOG.md
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T110912Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T113514Z-01.json
   conversation: null
   blockers: []
-  next_action: Implemented locally on feat/w5-rate-trend (produced quantities per product in season dialog and share, same lines); awaiting Planner review and Owner acceptance. Nothing fully accepted until Owner accepts.
+  next_action: Implemented on feat/w5-rate-trend (produced quantities per product in season dialog and share, same lines); Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T113514Z-01, merging via pull request 87; Planner technical review pending. Nothing fully accepted until Planner technical acceptance is also recorded.
   provenance:
     derived_from: []
   extensions:
