@@ -539,11 +539,14 @@ jobs:
   records:
     record: docs/BACKLOG.md
     history: docs/BACKLOG.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-DEN-20261226T020327Z-01.json
   conversation: null
   blockers: []
   next_action: Calendar preference and core converter shipped; lists/picker remain. Post-2083 years are
-    projections pending official panchanga.
+    projections pending official panchanga. Owner decision OWNER-DEN-20261226T020327Z-01 recorded
+    2026-12-26 for original decision date 2026-12-25; implementation explicitly not authorized, remains proposed with empty implementation
+    authorization pending any future explicit approval.
   provenance:
     derived_from: []
   extensions:
