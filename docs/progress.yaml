@@ -24,7 +24,7 @@ milestones:
 - id: M13-RELEASE-OTA
   title: M13 pilot release and signed OTA publication (v0.2.2)
   outcome: Production-signed v0.2.2/code 5 published with live same-signer OTA upgrade preserving data
-  status: technically_accepted
+  status: fully_accepted
   priority:
     value: null
     set_by: documented_order
@@ -34,7 +34,7 @@ milestones:
     text: null
     scope_in: []
     scope_out: []
-  next_action: Owner acceptance pending; v0.3.0 signed publication tracked separately.
+  next_action: Fully accepted 2026-12-29 under OWNER-APR-20261229T145622Z-01; v0.3.0 signed publication tracked separately.
   records:
     record: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
     history: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
@@ -47,8 +47,8 @@ milestones:
       by: legacy_inherited
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   extensions:
     migration: pre-v1-2026-12-25
 - id: M14-PILOT-01
@@ -116,7 +116,7 @@ jobs:
   milestone: M13-RELEASE-OTA
   title: M13 production-signed v0.2.2 publication and same-signer OTA upgrade
   objective: M13 production-signed v0.2.2 publication and same-signer OTA upgrade
-  status: technically_accepted
+  status: fully_accepted
   priority:
     value: null
     set_by: documented_order
@@ -136,16 +136,17 @@ jobs:
       by: legacy_inherited
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands: []
   records:
     record: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
     history: docs/validation/M13_PILOT_RELEASE_OTA_VALIDATION.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json
   conversation: null
   blockers: []
-  next_action: Published with data preservation per validation record; Owner acceptance pending.
+  next_action: Published with data preservation per validation record; Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T145622Z-01; fully accepted.
   provenance:
     derived_from: []
   extensions:
@@ -196,7 +197,7 @@ jobs:
   milestone: null
   title: Global styling audit cycle (danger-button wiring, full-surface sweep, label contrast)
   objective: Global styling audit cycle (danger-button wiring, full-surface sweep, label contrast)
-  status: technically_accepted
+  status: fully_accepted
   priority:
     value: null
     set_by: documented_order
@@ -216,16 +217,17 @@ jobs:
       by: legacy_inherited
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands: []
   records:
     record: docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md
     history: docs/validation/STYLING_DANGER_BUTTON_WIRING_VALIDATION.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json
   conversation: null
   blockers: []
-  next_action: Complete for this cycle per validation record; S1/S2 moved to backlog items below.
+  next_action: Complete for this cycle per validation record; S1/S2 moved to backlog items below. Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T145622Z-01; fully accepted.
   provenance:
     derived_from: []
   extensions:
@@ -276,7 +278,7 @@ jobs:
   milestone: null
   title: S2 padding drift to spacing scale
   objective: S2 padding drift to spacing scale
-  status: technically_accepted
+  status: fully_accepted
   priority:
     value: null
     set_by: documented_order
@@ -296,16 +298,17 @@ jobs:
       by: legacy_inherited
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands: []
   records:
     record: docs/BACKLOG.md
     history: docs/BACKLOG.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json
   conversation: null
   blockers: []
-  next_action: Resolved 2026-12-12 (spacing_6dp/9dp added, values unchanged); Owner acceptance pending.
+  next_action: Resolved 2026-12-12 (spacing_6dp/9dp added, values unchanged); Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T145622Z-01; fully accepted.
   provenance:
     derived_from: []
   extensions:
@@ -373,8 +376,8 @@ jobs:
       by: null
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands:
   - './gradlew :app:testDebugUnitTest --tests com.susankhya.kisab.account.* --tests com.susankhya.kisab.domain.AccountLinkServiceTest --tests com.susankhya.kisab.KisabSessionAppJvmTest'
   - python3 scripts/progress_tool.py check
@@ -383,12 +386,13 @@ jobs:
     history: docs/validation/ACCOUNT_EMAIL_OTP_FLOW_VALIDATION.md
     decisions:
     - docs/governance/owner-register/entries/OWNER-APR-20261229T120852Z-01.json
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json
   conversation: null
   blockers: []
   next_action: Register reconciled to Git reality on 2026-12-29 — pull request 64 merged 2026-09-12 by
     lazydeepak (merge commit 9d5df0d114c69b94657908adf79e3e9c9809c53a; head ancestor of main);
-    focused account/OTP unit suites re-run green on current main. Planner technical acceptance and
-    formal Owner acceptance recording pending. Real backend/provider integration is separate
+    focused account/OTP unit suites re-run green on current main. Owner acceptance recorded
+    2026-12-29 under OWNER-APR-20261229T145622Z-01; Planner technical acceptance pending. Real backend/provider integration is separate
     follow-up (KISAB-ACCOUNT-BACKEND).
   provenance:
     derived_from: []
@@ -477,7 +481,7 @@ jobs:
     dates/interest, season summary, voice, photo attach)
   objective: Farmer-wish shipped set W1-W8 phases 1-6 (share khata, BS dates, price hint, backup share,
     due dates/interest, season summary, voice, photo attach)
-  status: technically_accepted
+  status: fully_accepted
   priority:
     value: null
     set_by: documented_order
@@ -497,17 +501,18 @@ jobs:
       by: legacy_inherited
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands: []
   records:
     record: docs/validation/FARMER_WISHES_2026-12-12.md
     history: docs/validation/FARMER_WISHES_2026-12-12.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json
   conversation: null
   blockers: []
   next_action: Shipped 2026-12-12 per farmer-wishes record; remaining ideas tracked in separate proposed
-    jobs. Owner acceptance pending.
+    jobs. Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T145622Z-01; fully accepted.
   provenance:
     derived_from: []
   extensions:
@@ -882,7 +887,7 @@ jobs:
   milestone: null
   title: Spurious discard-guard prompts investigation (editor-state lifecycle)
   objective: Spurious discard-guard prompts investigation (editor-state lifecycle)
-  status: technically_accepted
+  status: fully_accepted
   priority:
     value: null
     set_by: documented_order
@@ -902,17 +907,18 @@ jobs:
       by: legacy_inherited
     verification: legacy_unmeasured
     owner:
-      state: pending
-      by: null
+      state: accepted
+      by: Owner
   verify_commands: []
   records:
     record: docs/validation/DEVICE_ACCEPTANCE_2026-12-12.md
     history: docs/validation/DEVICE_ACCEPTANCE_2026-12-12.md
-    decisions: []
+    decisions:
+    - docs/governance/owner-register/entries/OWNER-APR-20261229T145622Z-01.json
   conversation: null
   blockers: []
   next_action: Resolved 2026-12-12 (party editor hide clears form; regression tests added; re-verified
-    on Moto). Owner acceptance pending.
+    on Moto). Owner acceptance recorded 2026-12-29 under OWNER-APR-20261229T145622Z-01; fully accepted.
   provenance:
     derived_from: []
   extensions:
