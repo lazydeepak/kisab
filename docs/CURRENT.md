@@ -14,7 +14,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 
 ## Counts (fully accepted = Owner accepted)
 
-- Jobs: 21 · fully_accepted: 6 · claimed: 8 · verified: 1 · technically_accepted: 0 · active: 0 · ready: 0 · proposed: 4 · blocked: 2
+- Jobs: 22 · fully_accepted: 6 · claimed: 9 · verified: 1 · technically_accepted: 0 · active: 0 · ready: 0 · proposed: 4 · blocked: 2
 
 ## Promotable now (dependency-satisfied, documented order)
 
@@ -36,6 +36,7 @@ Project: Kisab · Schema: relay-beacon/progress@v1
 - **KISAB-W7-PRODUCTION-QTY** (claimed) — W7 remaining idea: production quantities per product in season summary
 - **KISAB-PILOT-FINDINGS-F1-F6** (claimed) — Pilot rehearsal findings F1-F6 disposition from live session evidence
 - **KISAB-PLAY-MONETIZATION** (claimed) — Google Play monetization: free with ads at launch, premium deferred (Nepal merchant ineligible)
+- **KISAB-CI-PUSH-CONTROL-01** (claimed) — CI push control (docs-ignore push, manual quick scope)
 
 ## Milestones
 
