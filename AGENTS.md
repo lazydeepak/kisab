@@ -63,7 +63,11 @@ edits. ADR-0003 validation-depth policy still governs how much validation
 a change needs (documentation changes need documentation checks); this
 register does not replace maintainer acceptance, device/human validation,
 or release gates. Nothing is fully accepted until the maintainer accepts
-it. Agents fill roles (Planner/Worker/Reviewer) as assignments — never
+it. Technical acceptance recorded in the register is not maintainer
+acceptance: keep `acceptance.owner.state` pending until explicit
+maintainer acceptance is recorded, report the job as technically
+accepted with maintainer acceptance pending separately, and never
+record or imply `fully_accepted` without it. Agents fill roles (Planner/Worker/Reviewer) as assignments — never
 inferred from agent type. Raw conversation archive:
 `.relay-beacon/conversations/` (gitignored bodies, committed index).
 Durable state changes follow the multi-agent rule above: committed (this
