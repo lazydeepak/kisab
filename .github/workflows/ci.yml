@@ -5,6 +5,21 @@ on:
   push:
     branches:
       - main
+    # Docs-only pushes skip the Android build (KISAB-CI-PUSH-CONTROL-01,
+    # Owner decision 2026-12-30 mirroring Bot/OdareHub/Faminity); mixed
+    # pushes and all pull_requests still run CI.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Run scope: quick (build+verify, no evidence upload) or full'
+        type: choice
+        default: full
+        options:
+          - quick
+          - full
 
 permissions:
   contents: read
@@ -46,6 +61,7 @@ jobs:
         run: ./gradlew :app:verifyLocal
 
       - name: Upload debug APK and verification evidence
+        if: ${{ inputs.scope != 'quick' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: kisab-debug-verification-${{ github.sha }}

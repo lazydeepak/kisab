@@ -1094,6 +1094,50 @@ jobs:
   provenance:
     derived_from: []
   extensions: {}
+- id: KISAB-CI-PUSH-CONTROL-01
+  title: CI push control (docs-ignore push, manual quick scope)
+  objective: Skip full Android builds for docs-only pushes and offer a limited manual run without changing the verifyLocal gate or release workflows
+  status: claimed
+  priority:
+    value: null
+    set_by: documented_order
+  role_owner: worker
+  slot: null
+  depends_on: []
+  authorization:
+    ref: null
+    text: Owner decision 2026-12-30 in chat mirroring Bot/OdareHub/Faminity CI push controls; scope limited to .github/workflows/ci.yml push paths-ignore plus workflow_dispatch scope and this register/history record
+    scope_in:
+    - push paths-ignore for '**.md' and 'docs/**'
+    - workflow_dispatch scope=quick|full (default full); quick skips only artifact upload
+    scope_out:
+    - No changes to build/verify steps, existing concurrency, or release/signing workflows
+  acceptance:
+    criteria:
+    - Docs-only pushes create no CI run; mixed pushes and PRs run full CI
+    - Manual quick dispatch parses and skips only the artifact upload step
+    - verifyLocal gate runs in every scope
+    technical:
+      mode: planner_required
+      state: pending
+      by: null
+    verification: measured
+    owner:
+      state: pending
+      by: null
+  verify_commands:
+  - python3 -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml'))"
+  - python3 scripts/progress_tool.py check
+  records:
+    record: docs/history/ci-push-control-2026-12-30.md
+    history: docs/history/ci-push-control-2026-12-30.md
+    decisions: []
+  conversation: null
+  blockers: []
+  next_action: 'Worker change implemented 2026-12-30 (YAML-verified locally); hosted verification on this commit. Planner technical acceptance and Owner acceptance pending separately. Evidence: docs/history/ci-push-control-2026-12-30.md.'
+  provenance:
+    derived_from: []
+  extensions: {}
 blockers:
 - id: KISAB-PARTICIPANT-AVAILABILITY
   owner: Owner
